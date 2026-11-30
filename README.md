@@ -2,6 +2,10 @@
 
 A one-page site for the AI and Humanity speaker series at Northeastern University (work in progress, sample content).
 
+## Online
+
+Live draft: https://r0m4k.github.io/ai-and-humanity/ (rebuilt and published from `site/` on every push to `main`).
+
 ## Run it locally
 
 ```bash
