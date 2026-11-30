@@ -165,10 +165,10 @@
   var loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
   var U = {}; ["res", "t", "warp", "streak", "seed", "sat", "lab", "bg", "B2", "C2", "T2", "bg2", "xk", "B", "C", "T"].forEach(function (k) { U[k] = gl.getUniformLocation(pr, k); });
 
-  var key = "h";
+  var key = "mc";   /* default for new visitors: NE · end meadow clean */
   try { key = localStorage.getItem("aih-ground") || key; } catch (e) {}
   var qg = new URLSearchParams(location.search).get("g"); if (qg) key = qg;
-  if (!OPTIONS[key]) key = "h";
+  if (!OPTIONS[key]) key = "mc";
   /* grain strength follows the gradient (D&S clean keeps it faint) */
   function grainFor() { var el = document.getElementById("grain"); if (el) el.style.opacity = OPTIONS[key].grain != null ? OPTIONS[key].grain : ""; }
   function tell() { grainFor(); dispatchEvent(new CustomEvent("aih-ground", { detail: OPTIONS[key] })); }

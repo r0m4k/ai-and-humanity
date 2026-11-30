@@ -42,7 +42,7 @@
   ];
   var fs;
   try { fs = JSON.parse(localStorage.getItem("aih-fonts")); } catch (e) {}
-  if (!fs || typeof fs !== "object") fs = all("inter");
+  if (!fs || typeof fs !== "object") fs = mix("inter", { card: "space", body: "newsreader" });   /* default for new visitors: Version 4 */
   PLACES.forEach(function (p) { if (!FONTS[fs[p[0]]] || (FONTS[fs[p[0]]][3] && !p[2])) fs[p[0]] = "inter"; });
   function applyFonts() {
     var custom = false;
@@ -116,7 +116,7 @@
     grid.appendChild(l); grid.appendChild(sel);
   });
   /* line objects in the blank spaces (lines.js): ten options, or none */
-  var lin = "1"; try { lin = localStorage.getItem("aih-lines") || "1"; } catch (e) {}
+  var lin = "5"; try { lin = localStorage.getItem("aih-lines") || "5"; } catch (e) {}   /* default for new visitors: 5 · Glitch sine */
   var ls = window.AIHLines ? seg(row(pl, "Lines in the blank spaces"), [["0", "None"]].concat(AIHLines.list()), function (k) { lin = k; applyLin(); }, "lines") : null;
   if (ls) ls.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:4px";
   function applyLin() {

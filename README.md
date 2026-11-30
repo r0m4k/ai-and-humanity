@@ -18,6 +18,7 @@ python3 -m http.server 8771        # then open http://localhost:8771
 
 The draft keeps three menus so design choices can still be compared on the live page. Each choice is remembered in the browser.
 
+- Defaults for new visitors: gradient **NE end meadow clean**, fonts **Version 4**, line **5 · Glitch sine**.
 - **Gradient**: the generative background (`site/ground.js`, `OPTIONS`). Also selectable by URL, e.g. `?g=mc`.
   Current `h` · Pastel blend `b` · NE end meadow `m` · NE end sky `s` · NE end meadow clean `mc` · D&S clean `c` · D&S pastel `d`.
 - **Fonts**: a font per location (section titles, card titles, body, navigation and buttons, box captions, dates), or a saved pairing:
