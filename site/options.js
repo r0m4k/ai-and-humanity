@@ -1,0 +1,138 @@
+/* AI and Humanity · review menus (bottom-left): Gradient and Fonts.
+   Gradient switches the ground scenes (ground.js). Fonts sets a font for each location on the page (styles in
+   site.css, "Font review"), from a pairing or one by one. Choices are kept in this browser.
+   Remove this file and its <script> tag once the final design is chosen. */
+(function () {
+  "use strict";
+  var root = document.documentElement, G = window.AIHGround;
+
+  /* ---- fonts: key → [menu name, CSS stack, group, wide caps?] ---- */
+  var FONTS = {
+    inter: ["Inter Tight (current)", '"Inter Tight",system-ui,sans-serif', "Sans"],
+    saira: ["Saira", '"Saira",system-ui,sans-serif', "Sans"],
+    sairaCaps: ["Saira · wide caps", '"Saira",system-ui,sans-serif', "Sans", true],
+    space: ["Space Grotesk", '"Space Grotesk",system-ui,sans-serif', "Sans"],
+    plex: ["IBM Plex Sans", '"IBM Plex Sans",system-ui,sans-serif', "Sans"],
+    dm: ["DM Sans", '"DM Sans",system-ui,sans-serif', "Sans"],
+    manrope: ["Manrope", '"Manrope",system-ui,sans-serif', "Sans"],
+    archivo: ["Archivo", '"Archivo",system-ui,sans-serif', "Sans"],
+    schibsted: ["Schibsted Grotesk", '"Schibsted Grotesk",system-ui,sans-serif', "Sans"],
+    newsreader: ["Newsreader", '"Newsreader",Georgia,serif', "Serif"],
+    fraunces: ["Fraunces", '"Fraunces",Georgia,serif', "Serif"],
+    instrument: ["Instrument Serif", '"Instrument Serif",Georgia,serif', "Serif"]
+  };
+  /* locations on the page; caps = whether the wide-caps style is offered there */
+  var PLACES = [["title", "Section titles", true], ["card", "Card and talk titles", false], ["body", "Body text", false],
+                ["ui", "Navigation and buttons", true], ["label", "Box captions", true], ["date", "Dates", true]];
+  function all(k) { var o = {}; PLACES.forEach(function (p) { o[p[0]] = k; }); return o; }
+  function mix(base, over) { var o = all(base); for (var k in over) o[k] = over[k]; return o; }
+  var PAIRS = [
+    ["Current", all("inter")],
+    ["Version 2", mix("inter", { body: "space", ui: "newsreader" })],   /* chosen 19 Nov: Space Grotesk text, Newsreader links and buttons */
+    ["Version 3", mix("inter", { body: "saira", ui: "fraunces" })],     /* chosen 19 Nov: Saira text, Fraunces links and buttons */
+    ["Version 4", mix("inter", { card: "space", body: "newsreader" })],   /* chosen 25 Nov: Space Grotesk card titles, Newsreader text */
+    ["Saira titles", mix("inter", { title: "sairaCaps", date: "saira" })],
+    ["Saira + Inter", mix("inter", { title: "saira", card: "saira", label: "saira", date: "saira" })],
+    ["Saira everywhere", all("saira")],
+    ["Space Grotesk + Inter", mix("inter", { title: "space", card: "space", date: "space" })],
+    ["Newsreader + Inter", mix("inter", { title: "newsreader", card: "newsreader" })],
+    ["Instrument Serif + Inter", mix("inter", { title: "instrument", card: "instrument" })],
+    ["Fraunces + DM Sans", mix("dm", { title: "fraunces", card: "fraunces" })],
+    ["IBM Plex Sans", all("plex")]
+  ];
+  var fs;
+  try { fs = JSON.parse(localStorage.getItem("aih-fonts")); } catch (e) {}
+  if (!fs || typeof fs !== "object") fs = all("inter");
+  PLACES.forEach(function (p) { if (!FONTS[fs[p[0]]] || (FONTS[fs[p[0]]][3] && !p[2])) fs[p[0]] = "inter"; });
+  function applyFonts() {
+    var custom = false;
+    PLACES.forEach(function (p) {
+      var f = FONTS[fs[p[0]]];
+      root.style.setProperty("--f-" + p[0], f[1]);
+      if (f[3]) root.setAttribute("data-caps-" + p[0], ""); else root.removeAttribute("data-caps-" + p[0]);
+      if (fs[p[0]] !== "inter") custom = true;
+    });
+    root.classList.toggle("fx", custom);
+    try { localStorage.setItem("aih-fonts", JSON.stringify(fs)); } catch (e) {}
+    sync();
+    /* card heights and the ground's scene stops depend on the type: re-measure once the fonts are in */
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+      requestAnimationFrame(function () { dispatchEvent(new Event("resize")); if (G) G.measure(); });
+    });
+  }
+
+  /* ---- menus ---- */
+  var css = document.createElement("style");
+  css.textContent =
+    ".rmenu{position:fixed;left:12px;bottom:12px;z-index:70;max-width:calc(100vw - 24px);font:500 13px/1.2 system-ui,sans-serif;color:#0b1a07}" +
+    ".rmenu .tabs{display:flex;gap:6px}" +
+    ".rmenu .tabs button{font:600 13px/1 system-ui,sans-serif;border:0;border-radius:10px;padding:10px 14px;background:#fff;color:#0b1a07;cursor:pointer;box-shadow:0 4px 18px rgba(11,26,7,.16)}" +
+    ".rmenu .tabs button[aria-expanded=true]{background:#0b1a07;color:#fff}" +
+    ".rmenu .pan{width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;margin-bottom:8px;padding:14px;border-radius:14px;background:rgba(255,255,255,.97);box-shadow:0 6px 28px rgba(11,26,7,.2);display:grid;gap:12px}" +
+    ".rmenu .pan[hidden]{display:none}" +
+    ".rmenu .lab{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#5a6a5e}" +
+    ".rmenu .seg{display:flex;flex-wrap:wrap;gap:4px}" +
+    ".rmenu .seg button{font:inherit;border:1px solid #dfe5dc;border-radius:8px;padding:7px 10px;background:#fff;color:inherit;cursor:pointer}" +
+    ".rmenu .seg button:hover{background:#eef2ec}.rmenu .seg button[aria-pressed=true]{background:#0b1a07;border-color:#0b1a07;color:#fff}" +
+    ".rmenu .grid{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center}" +
+    ".rmenu select{font:inherit;padding:6px 8px;border:1px solid #dfe5dc;border-radius:8px;background:#fff;color:inherit;min-width:0}" +
+    ".rmenu .row{display:grid;gap:6px}";
+  document.head.appendChild(css);
+  var box = document.createElement("div"); box.className = "rmenu";
+  box.innerHTML = '<div class="pan" id="rm-g" hidden></div><div class="pan" id="rm-f" hidden></div><div class="pan" id="rm-l" hidden></div>' +
+    '<div class="tabs"><button type="button" data-p="rm-g" aria-expanded="false">Gradient</button><button type="button" data-p="rm-f" aria-expanded="false">Fonts</button>' +
+    '<button type="button" data-p="rm-l" aria-expanded="false">Lines</button></div>';
+  var pg = box.querySelector("#rm-g"), pf = box.querySelector("#rm-f"), pl = box.querySelector("#rm-l");
+  box.querySelectorAll(".tabs button").forEach(function (b) {
+    b.onclick = function () {
+      var open = b.getAttribute("aria-expanded") !== "true";
+      box.querySelectorAll(".tabs button").forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+      pg.hidden = pf.hidden = pl.hidden = true;
+      if (open) { b.setAttribute("aria-expanded", "true"); box.querySelector("#" + b.dataset.p).hidden = false; }
+    };
+  });
+  function row(panel, label) { var r = document.createElement("div"); r.className = "row"; r.innerHTML = '<span class="lab">' + label + "</span>"; panel.appendChild(r); return r; }
+  function seg(r, items, pick, name) {
+    var s = document.createElement("div"); s.className = "seg"; s.dataset.name = name;
+    items.forEach(function (it) { var b = document.createElement("button"); b.type = "button"; b.dataset.k = it[0]; b.textContent = it[1]; b.onclick = function () { pick(it[0]); }; s.appendChild(b); });
+    r.appendChild(s); return s;
+  }
+  /* gradient */
+  if (G) seg(row(pg, "Gradient"), G.list().map(function (o) { return [o.key, o.name]; }), function (k) { G.set(k); }, "gradient");
+  /* fonts: pairings, then one select per location */
+  seg(row(pf, "Pairing"), PAIRS.map(function (p, i) { return [String(i), p[0]]; }), function (i) {
+    var p = PAIRS[+i][1]; for (var k in p) fs[k] = p[k]; applyFonts(); }, "pair");
+  var gr = row(pf, "By location"), grid = document.createElement("div"); grid.className = "grid"; gr.appendChild(grid);
+  PLACES.forEach(function (p) {
+    var l = document.createElement("label"); l.textContent = p[1]; l.htmlFor = "rm-" + p[0];
+    var sel = document.createElement("select"); sel.id = "rm-" + p[0]; sel.dataset.place = p[0];
+    ["Sans", "Serif"].forEach(function (g) {
+      var og = document.createElement("optgroup"); og.label = g;
+      Object.keys(FONTS).forEach(function (k) { var f = FONTS[k]; if (f[2] !== g || (f[3] && !p[2])) return;
+        var o = document.createElement("option"); o.value = k; o.textContent = f[0]; og.appendChild(o); });
+      sel.appendChild(og);
+    });
+    sel.onchange = function () { fs[p[0]] = sel.value; applyFonts(); };
+    grid.appendChild(l); grid.appendChild(sel);
+  });
+  /* line objects in the blank spaces (lines.js): ten options, or none */
+  var lin = "1"; try { lin = localStorage.getItem("aih-lines") || "1"; } catch (e) {}
+  var ls = window.AIHLines ? seg(row(pl, "Lines in the blank spaces"), [["0", "None"]].concat(AIHLines.list()), function (k) { lin = k; applyLin(); }, "lines") : null;
+  if (ls) ls.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:4px";
+  function applyLin() {
+    try { localStorage.setItem("aih-lines", lin); } catch (e) {}
+    if (window.AIHLines) AIHLines.set(lin);
+    if (ls) ls.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === lin); b.style.textAlign = "left"; });
+  }
+  applyLin();
+  function sync() {
+    var g = G ? G.key() : "", pair = "";
+    PAIRS.forEach(function (p, i) { if (PLACES.every(function (pl) { return p[1][pl[0]] === fs[pl[0]]; })) pair = String(i); });
+    box.querySelectorAll('.seg[data-name="gradient"],.seg[data-name="pair"]').forEach(function (s) { s.querySelectorAll("button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.k === (s.dataset.name === "gradient" ? g : pair)); }); });
+    box.querySelectorAll("select[data-place]").forEach(function (s) { s.value = fs[s.dataset.place]; });
+  }
+  document.body.appendChild(box);
+  addEventListener("aih-ground", sync);
+  applyFonts();
+})();

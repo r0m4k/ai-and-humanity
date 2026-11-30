@@ -1,0 +1,50 @@
+<!doctype html>
+<html><head><meta charset="utf-8"></head><body><pre id="out"></pre>
+<script>
+/* Grained grounds v2: each kind redraws one moodboard reference (moodboard/01-backgrounds.webp), with film grain baked in.
+   ?kind=canopy|streak|bokeh|foliage|pollen|lagoon&w=1800&h=1125&seed=1 → JPEG data URL in #out */
+var q=new URLSearchParams(location.search),kind=q.get("kind")||"canopy",W=+(q.get("w")||1800),H=+(q.get("h")||1125),seed=+(q.get("seed")||7);
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var r=rng(seed),c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d"),S=Math.max(W,H);
+function rgba(h,a){var n=parseInt(h.slice(1),16);return"rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")"}
+function blob(x,y,rx,col,a,ry,rot){g.save();g.translate(x*W,y*H);g.rotate(rot||0);g.scale(1,(ry||rx)/rx);var R=rx*S,gr=g.createRadialGradient(0,0,0,0,0,R);
+  gr.addColorStop(0,rgba(col,a));gr.addColorStop(.55,rgba(col,a*.55));gr.addColorStop(1,rgba(col,0));g.fillStyle=gr;g.beginPath();g.arc(0,0,R,0,7);g.fill();g.restore()}
+function lin(stops,x0,y0,x1,y1){var lg=g.createLinearGradient(x0*W,y0*H,x1*W,y1*H);stops.forEach(function(s){lg.addColorStop(s[0],s[1])});g.fillStyle=lg;g.fillRect(0,0,W,H)}
+function soften(px){ /* blur without dark edges: stretch the image over a padded canvas first, blur, crop back */
+  var P=px*3,a=document.createElement("canvas");a.width=W+2*P;a.height=H+2*P;var ag=a.getContext("2d");ag.drawImage(c,0,0,a.width,a.height);ag.drawImage(c,P,P);
+  var b=document.createElement("canvas");b.width=a.width;b.height=a.height;var bg=b.getContext("2d");bg.filter="blur("+px+"px)";bg.drawImage(a,0,0);
+  g.clearRect(0,0,W,H);g.drawImage(b,P,P,W,H,0,0,W,H)}
+function streaks(n,cols,ang,len,thick,density){var T=Math.ceil(Math.hypot(W,H))+600,t=document.createElement("canvas");t.width=T;t.height=T;var tg=t.getContext("2d");
+  for(var i=0;i<n;i++){var x=r()*T,y=r()*T;if(density&&r()>density(x/T,y/T))continue;tg.fillStyle=rgba(cols[Math.floor(r()*cols.length)],.5+r()*.5);tg.beginPath();tg.ellipse(x,y,S*(.006+r()*.02),S*(.004+r()*.01),0,0,7);tg.fill()}
+  var s2=document.createElement("canvas");s2.width=T;s2.height=T;var sg=s2.getContext("2d");for(var k=0;k<len;k++){sg.globalAlpha=1.6/len;sg.drawImage(t,k*thick-len*thick/2,0)}
+  g.save();g.translate(W/2,H/2);g.rotate(ang);g.drawImage(s2,-T/2,-T/2);g.restore()}
+
+if(kind==="canopy"){          /* ref 1: a beam of pale light top-left, sky blue, lime glow, leaf to forest at the bottom */
+  lin([[0,"#cfe3e6"],[.45,"#a9cf8c"],[.8,"#4f8a3a"],[1,"#24512a"]],0,0,.25,1);
+  blob(.42,.05,.55,"#f3f6ee",.95,.42,-.5);blob(.12,.45,.35,"#9fc6d8",.75);blob(.62,.48,.38,"#c8e06a",.8);blob(.85,.2,.3,"#8fc0b0",.5);blob(.7,.95,.45,"#2f6a2a",.75);
+  soften(40);
+}else if(kind==="streak"){    /* ref 2: sky behind, foliage dragged diagonally past the lens */
+  lin([[0,"#a9cde0"],[1,"#d7e6e9"]],0,0,1,1);
+  streaks(3200,["#14320f","#2e6324","#4e8a2e","#7fae3c","#c9de5a","#e3e9c2"],-.75,70,10,function(u,v){return u*1.3-.05});
+  blob(.12,.1,.32,"#e8f0f2",.75);soften(10);
+}else if(kind==="bokeh"){     /* ref 3: out-of-focus leaves, lime and yellow discs, a few white highlights */
+  lin([[0,"#9cbf4a"],[1,"#5d8f2e"]],0,0,1,1);blob(.7,.85,.5,"#3a6a22",.6);
+  for(var i=0;i<90;i++){var col=r()<.5?"#e1d84c":(r()<.7?"#c9de5a":"#e8eef0");g.globalAlpha=.5+r()*.45;g.fillStyle=col;g.beginPath();g.arc(r()*W,r()*H,S*(.03+r()*.06),0,7);g.fill()}
+  g.globalAlpha=1;soften(34);blob(.2,.15,.4,"#eef2e6",.35);
+}else if(kind==="foliage"){   /* ref 4: dark foliage streaked horizontally, lime highlights */
+  g.fillStyle="#1a3a12";g.fillRect(0,0,W,H);
+  streaks(3600,["#0b1a07","#173b12","#3f7a25","#9cc23e","#d6e05a"],0,60,9);soften(6);
+}else if(kind==="pollen"){    /* ref 5: pale grey-blue mist with soft yellow-lime pollen */
+  g.fillStyle="#dfe7ea";g.fillRect(0,0,W,H);
+  blob(.15,.18,.35,"#e6e48a",.7);blob(.88,.85,.4,"#d9d64a",.75);blob(.75,.25,.35,"#a9c9da",.65);blob(.3,.8,.35,"#9dbfd4",.6);blob(.5,.5,.3,"#f2f4f2",.7);
+  soften(50);
+}else{                        /* lagoon · ref 6: sky at the top, saturated cyan band, deep green below */
+  lin([[0,"#d4e8f3"],[.3,"#6cbde8"],[.55,"#1f8fc9"],[.8,"#2f8a3a"],[1,"#1d5a26"]],0,0,0,1);
+  blob(.25,.08,.45,"#eef5f8",.9,.25);blob(.7,.48,.45,"#2ba3d8",.6,.18);blob(.15,.85,.4,"#3a9a2c",.7);blob(.85,.9,.35,"#5aa83c",.5);
+  soften(44);
+}
+/* film grain: even, slightly warm, strong like the references */
+var im=g.getImageData(0,0,W,H),d=im.data;for(var i=0;i<d.length;i+=4){var n=(r()-.5)*44,m=(r()-.5)*10;d[i]+=n+m;d[i+1]+=n;d[i+2]+=n-m}
+g.putImageData(im,0,0);
+document.getElementById("out").textContent=c.toDataURL("image/jpeg",.86);
+</script></body></html>

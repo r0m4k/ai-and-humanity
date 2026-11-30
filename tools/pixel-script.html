@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Great+Vibes&family=Italianno&display=block">
+</head><body><pre id="out"></pre>
+<script>
+/* Rasterises a copperplate script onto a coarse pixel grid and emits SVG rects.
+   ?text=Humanity&font=Pinyon%20Script&px=6&size=220 */
+var q=new URLSearchParams(location.search),text=q.get("text")||"Humanity",font=q.get("font")||"Pinyon Script",
+    PX=+(q.get("px")||6),SIZE=+(q.get("size")||220),TH=+(q.get("th")||0.42);
+document.fonts.load(SIZE+'px "'+font+'"').then(function(){
+  /* Every word shares one vertical frame taken from the font's own ascent and descent, with the
+     baseline on a cell boundary. Words then line up on a common baseline whatever letters they contain.
+     Only the horizontal extent is cropped. */
+  var c=document.createElement("canvas"),g=c.getContext("2d");
+  g.font=SIZE+'px "'+font+'"';var m=g.measureText(text),
+      A=Math.ceil(m.fontBoundingBoxAscent/PX),D=Math.ceil(m.fontBoundingBoxDescent/PX);
+  var W=Math.ceil(m.width+SIZE*0.6),H=(A+D)*PX,base=A*PX;c.width=W;c.height=H;
+  g.font=SIZE+'px "'+font+'"';g.fillStyle="#000";g.textBaseline="alphabetic";g.fillText(text,SIZE*0.25,base);
+  var d=g.getImageData(0,0,W,H).data,cols=Math.ceil(W/PX),rows=A+D,on=[],minx=1e9,maxx=0;
+  for(var y=0;y<rows;y++)for(var x=0;x<cols;x++){var sum=0,n=0;
+    for(var yy=y*PX;yy<(y+1)*PX;yy++)for(var xx=x*PX;xx<Math.min(W,(x+1)*PX);xx++){sum+=d[(yy*W+xx)*4+3];n++}
+    if(sum/n/255>TH){on.push([x,y]);minx=Math.min(minx,x);maxx=Math.max(maxx,x)}}
+  var byRow={};on.forEach(function(p){(byRow[p[1]]=byRow[p[1]]||[]).push(p[0])});
+  var rects=[];Object.keys(byRow).forEach(function(y){var xs=byRow[y].sort(function(a,b){return a-b}),st=xs[0],pr=xs[0];
+    for(var i=1;i<=xs.length;i++){if(xs[i]===pr+1){pr=xs[i];continue}rects.push('<rect x="'+(st-minx)+'" y="'+y+'" width="'+(pr-st+1)+'" height="1"/>');st=pr=xs[i]}});
+  var vw=maxx-minx+1;
+  document.getElementById("out").textContent='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+vw+' '+rows+'" data-em="'+(SIZE/PX)+'" data-ascent="'+A+'" data-descent="'+D+'" shape-rendering="crispEdges" role="img" aria-label="'+text+'"><g fill="currentColor">'+rects.join("")+'</g></svg>';
+});
+</script></body></html>

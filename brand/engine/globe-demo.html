@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Globe test</title>
+<style>
+html,body{margin:0;height:100%;background:#0f3a24;font:14px system-ui;color:#fff}
+.ground{position:fixed;inset:0;background:
+ radial-gradient(70% 60% at 22% 18%,#eef3ea 0%,rgba(238,243,234,0) 60%),
+ radial-gradient(60% 70% at 85% 30%,#3fa6da 0%,rgba(63,166,218,0) 65%),
+ radial-gradient(70% 60% at 70% 90%,#c9de5a 0%,rgba(201,222,90,0) 60%),
+ linear-gradient(160deg,#9ec9de 0%,#4e8a2e 70%,#173b12 100%)}
+canvas{position:fixed;left:50%;top:50%;width:min(90vmin,760px);height:min(90vmin,760px);transform:translate(-50%,-50%)}
+.ctl{position:fixed;left:16px;bottom:16px;display:flex;gap:12px;align-items:center}
+</style></head><body>
+<div class="ground"></div>
+<canvas id="g"></canvas>
+<div class="ctl"><input id="lon" type="range" min="-180" max="180" value="-70" aria-label="longitude"><span id="v"></span></div>
+<script src="land-mask.js"></script><script src="globe.js"></script>
+<script>
+var g=AIHGlobe(document.getElementById("g"));
+var s=document.getElementById("lon"),v=document.getElementById("v");
+var q=new URLSearchParams(location.search);if(q.get("lon"))s.value=q.get("lon");
+function set(){g.setRotation(+s.value);v.textContent=s.value+"°"}
+s.oninput=set;set();
+</script></body></html>

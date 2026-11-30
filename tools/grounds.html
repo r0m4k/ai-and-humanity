@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"></head><body><pre id="out"></pre>
+<script>
+/* Grained grounds for AI and Humanity. ?kind=soft|motion|bokeh&seed=1&w=1600&h=1000
+   Palette from moodboard 01. Output: a JPEG data URL in #out. */
+var q=new URLSearchParams(location.search),kind=q.get("kind")||"soft",seed=+(q.get("seed")||1),W=+(q.get("w")||1600),H=+(q.get("h")||1000);
+var P={mist:"#EEF1EC",sky:"#BFD8E6",cyan:"#3FA6DA",lime:"#C9DE5A",yg:"#D8D64A",leaf:"#4E8A2E",forest:"#173B12",deep:"#0B1A07"};
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var r=rng(seed),c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d");
+function blob(x,y,rad,col,a){var gr=g.createRadialGradient(x,y,0,x,y,rad);gr.addColorStop(0,hexA(col,a));gr.addColorStop(1,hexA(col,0));g.fillStyle=gr;g.fillRect(0,0,W,H)}
+function hexA(h,a){var n=parseInt(h.slice(1),16);return"rgba("+(n>>16)+","+(n>>8&255)+","+(n&255)+","+a+")"}
+var S=Math.max(W,H);
+if(kind==="soft"){
+  var lg=g.createLinearGradient(0,0,W*.4,H);lg.addColorStop(0,P.sky);lg.addColorStop(.55,P.leaf);lg.addColorStop(1,P.forest);g.fillStyle=lg;g.fillRect(0,0,W,H);
+  blob(W*(.18+r()*.1),H*(.12+r()*.1),S*.55,P.mist,.95);         // the light source, top left
+  blob(W*(.75+r()*.15),H*(.3+r()*.2),S*.45,P.cyan,.75);
+  blob(W*(.6+r()*.2),H*(.85+r()*.1),S*.5,P.lime,.85);
+}else if(kind==="bokeh"){
+  g.fillStyle=P.forest;g.fillRect(0,0,W,H);blob(W*.3,H*.4,S*.7,P.leaf,.8);
+  for(var i=0;i<70;i++){var col=r()<.55?P.yg:(r()<.6?P.lime:P.mist);g.filter="blur("+(18+r()*40)+"px)";
+    g.fillStyle=hexA(col,.35+r()*.5);g.beginPath();g.arc(r()*W,r()*H,S*(.025+r()*.07),0,7);g.fill()}
+  g.filter="none";
+}else{ /* motion: foliage dragged diagonally past the lens */
+  g.fillStyle=P.sky;g.fillRect(0,0,W,H);
+  var T=Math.ceil(Math.hypot(W,H))+400,t=document.createElement("canvas");t.width=T;t.height=T;var tg=t.getContext("2d");
+  for(var i=0;i<2600;i++){var x=r()*T,y=r()*T,d=x/T;if(r()>d*1.5+.1)continue;            /* denser toward the far side: a tree mass entering the frame */
+    tg.fillStyle=hexA([P.deep,P.forest,P.leaf,P.leaf,P.lime,P.yg][Math.floor(r()*6)],.45+r()*.5);tg.beginPath();tg.ellipse(x,y,S*(.008+r()*.025),S*(.005+r()*.012),r()*3,0,7);tg.fill()}
+  var s2=document.createElement("canvas");s2.width=T;s2.height=T;var sg=s2.getContext("2d");
+  for(var k=0;k<60;k++){sg.globalAlpha=.045;sg.drawImage(t,k*9-270,0)}                  /* streak along one axis */
+  g.save();g.translate(W/2,H/2);g.rotate(-0.62);g.drawImage(s2,-T/2,-T/2);g.restore();
+  blob(W*.15,H*.08,S*.45,P.mist,.85);
+  g.filter="blur(14px)";g.drawImage(c,0,0);g.filter="none";
+}
+/* grain: even, slightly coloured, the vintage/film half of the idea */
+var im=g.getImageData(0,0,W,H),d=im.data;for(var i=0;i<d.length;i+=4){var n=(r()-.5)*34;d[i]+=n;d[i+1]+=n;d[i+2]+=n*1.1}
+g.putImageData(im,0,0);
+document.getElementById("out").textContent=c.toDataURL("image/jpeg",.86);
+</script></body></html>
