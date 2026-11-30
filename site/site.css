@@ -15,7 +15,7 @@ img{max-width:100%;display:block}
 .sw{white-space:nowrap}
 
 /* ---- generative ground: one fixed canvas, stretched and softened ---- */
-.grounds{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#dfe8e6}
+.grounds{position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;overflow:hidden;background:#dfe8e6}   /* lvh: the largest viewport, so the ground also fills the strip under Safari's floating toolbar */
 #ground{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:auto}
 /* a soft light pool behind the text column keeps dark type readable on any ground */
 .scrim{position:absolute;inset:0;background:radial-gradient(60% 75% at 80% 42%,rgba(240,243,238,.62) 0%,rgba(240,243,238,0) 70%)}
@@ -139,7 +139,7 @@ html:has(.sheet[open]){overflow:hidden}
 @media (max-width:640px){
   .next{flex-wrap:wrap;gap:14px 18px}.next .btn.cue{margin-left:12px}
   .wall{grid-template-columns:minmax(0,1fr)}
-  .first-in{padding-top:96px}
+  .first-in{padding-top:150px}   /* phones: clear room between the two-row header and the first paragraph */
   .facts{grid-template-columns:minmax(0,1fr)}
   .fline{flex-direction:column;align-items:flex-start}
 }

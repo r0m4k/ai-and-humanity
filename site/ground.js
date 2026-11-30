@@ -174,7 +174,8 @@
   function tell() { grainFor(); dispatchEvent(new CustomEvent("aih-ground", { detail: OPTIONS[key] })); }
 
   var scale = 0.5;   /* the fields are soft, so they render at half size; the grain is a separate, sharp layer */
-  function resize() { cv.width = Math.max(2, Math.round(innerWidth * scale)); cv.height = Math.max(2, Math.round(innerHeight * scale)); gl.viewport(0, 0, cv.width, cv.height); }
+  /* size from the canvas itself (it fills .grounds, which is the large viewport), not innerHeight, which on iPhone stops above the toolbar */
+  function resize() { var w = cv.clientWidth || innerWidth, h = cv.clientHeight || innerHeight; cv.width = Math.max(2, Math.round(w * scale)); cv.height = Math.max(2, Math.round(h * scale)); gl.viewport(0, 0, cv.width, cv.height); }
   var stops = [0, 1, 2];
   function measure() {
     var wall = document.getElementById("events"), max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
