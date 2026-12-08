@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Humanity · two font versions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=EB+Garamond:wght@600&display=swap">
+<style>
+  @font-face { font-family:"Instrument Serif"; src:url("../../site/assets/fonts/InstrumentSerif-Regular.ttf") format("truetype"); }
+  @font-face { font-family:"Libre Caslon Display"; src:url("../../site/assets/fonts/LibreCaslonDisplay-Regular.ttf") format("truetype"); }
+  @font-face { font-family:"Gloock"; src:url("../../site/assets/fonts/Gloock-Regular.woff2") format("woff2"); }
+  body { margin:0; font-family:"Inter Tight",system-ui,sans-serif; color:#0E1A10; background:url("../../report/assets/art-bg-1.jpg") center/cover fixed, #f3e8f1; }
+  header { max-width:1100px; margin:0 auto; padding:44px 32px 4px; } h1 { margin:0; font:500 36px/1.1 "Inter Tight"; letter-spacing:-.03em; }
+  header p { margin:10px 0 0; max-width:70ch; font-size:15px; line-height:1.5; color:#33463a; }
+  main { max-width:1100px; margin:0 auto; padding:24px 32px 60px; display:grid; gap:20px; }
+  .v { position:relative; background:rgba(247,248,244,.92); border-radius:22px; padding:30px 32px 20px; display:grid; gap:18px; }
+  .num { position:absolute; top:16px; right:20px; font:600 13px/1 "Inter Tight"; color:#8a978e; }
+  .row.slim { background:#fff; border-radius:10px; padding:12px 16px; justify-self:start; }
+  .cap { display:grid; gap:3px; font-size:14px; color:#33463a; border-top:1px solid rgba(14,26,16,.1); padding-top:12px; } .cap b { color:#0E1A10; font-size:15px; }
+  /* the site's lock-up */
+  .lock { font:500 46px/1 "Inter Tight"; letter-spacing:-.03em; white-space:nowrap; } .lock.sm { font-size:28px; }
+  .lk-rule { display:inline-block; width:max(1px,.03em); height:1.5em; background:rgba(14,26,16,.45); margin:0 .42em 0 .36em; vertical-align:-.42em; }
+  .lk-neu { display:inline-block; vertical-align:-.12em; font:600 .4em/1.08 "EB Garamond",Georgia,serif; letter-spacing:.005em; color:#141414; }
+  .hum { font-weight:400; line-height:1; letter-spacing:0; margin-left:.02em; }
+  .v-inst .hum { font-family:"Instrument Serif",serif; font-size:1.32em; letter-spacing:-.01em; }
+  .v-cas .hum { font-family:"Libre Caslon Display",serif; font-size:1.22em; }
+  .v-glo .hum { font-family:"Gloock",serif; font-variant-caps:small-caps; font-size:1.04em; letter-spacing:.01em; }
+</style></head><body>
+<header><h1>“Humanity”, two font versions</h1>
+<p>The logo as it sits in the website’s header (large) and in the slim header after scrolling (small), on the site’s gradient. Fonts: Instrument Serif and Libre Caslon Display, both SIL Open Font License; the current Gloock version is last for comparison.</p></header>
+<main>
+  <article class="v"><span class="num">1</span>
+    <div class="row big"><span class="lock big v-inst">AI and <span class="hum">Humanity</span><span class="lk-rule"></span><span class="lk-neu">Northeastern<br>University</span></span></div>
+    <div class="row slim"><span class="lock sm v-inst">AI and <span class="hum">Humanity</span><span class="lk-rule"></span><span class="lk-neu">Northeastern<br>University</span></span></div>
+    <div class="cap"><b>Instrument Serif</b><span>Narrow, high-contrast display serif, as in “In a Rush? Get This in Your Mush.”</span></div>
+  </article>
+  <article class="v"><span class="num">2</span>
+    <div class="row big"><span class="lock big v-cas">AI and <span class="hum">Humanity</span><span class="lk-rule"></span><span class="lk-neu">Northeastern<br>University</span></span></div>
+    <div class="row slim"><span class="lock sm v-cas">AI and <span class="hum">Humanity</span><span class="lk-rule"></span><span class="lk-neu">Northeastern<br>University</span></span></div>
+    <div class="cap"><b>Libre Caslon Display</b><span>Classic old-style serif with tall ascenders, as in “what now?”</span></div>
+  </article>
+  <article class="v"><span class="num">Now</span>
+    <div class="row big"><span class="lock big v-glo">AI and <span class="hum">Humanity</span><span class="lk-rule"></span><span class="lk-neu">Northeastern<br>University</span></span></div>
+    <div class="row slim"><span class="lock sm v-glo">AI and <span class="hum">Humanity</span><span class="lk-rule"></span><span class="lk-neu">Northeastern<br>University</span></span></div>
+    <div class="cap"><b>Gloock, small caps</b><span>The current logo on the site, for comparison.</span></div>
+  </article>
+</main></body></html>

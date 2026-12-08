@@ -24,7 +24,8 @@ def script(name):
 
 
 def word(name, text):
-    return f'<span class="sw"><span class="vh">{text}</span>{script(name)}</span>'
+    """a single word in a title, set in the logo's font (the Logo menu switches both together)"""
+    return f'<span class="sw"><span class="sw-t">{text}</span></span>'
 
 
 def titled(t):
@@ -186,7 +187,7 @@ def post_card(p):
 
 # the lock-up: "AI and Humanity" | Northeastern University (side by side, after a thin vertical rule).
 # The university's name is set in EB Garamond as a STAND-IN for Northeastern's wordmark; use the official file once approved.
-LOCKUP = f'AI and {script("humanity")}<span class="lk-rule" aria-hidden="true"></span><span class="lk-neu">Northeastern<br>University</span>'
+LOCKUP = f'<span class="lk-main">AI <span class="lk-plus"><span class="j-plus">+</span><span class="j-x">×</span></span> <span class="hum">Humanity</span></span><span class="lk-neu"><span class="lk-nu">Northeastern University</span><span class="lk-kh">Khoury College of Computer Sciences</span></span>'
 
 nxt = TALKS[0]
 nxt_title = nxt["title"][0] + (word(*nxt["title"][1]) if nxt["title"][1] else "") + nxt["title"][2]
@@ -202,11 +203,12 @@ html = f'''<!doctype html>
 <title>AI and Humanity · Speaker Series</title>
 <meta name="description" content="A weekly online speaker series and paper club from the HCXAI Lab at Northeastern University, on making AI explainable, accountable and responsible. Free and open to all.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=EB+Garamond:wght@600&family=Saira:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@400;500;600&family=Archivo:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:wght@600&family=Saira:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@400;500;600&family=Archivo:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Yellowtail&family=Mr+Dafoe&family=Arizonia&family=Bungee+Shade&family=Codystar&display=swap">   <!-- the logo fonts, also used for the single script word in each title -->
 <link rel="stylesheet" href="kit/aih.css?v={VER}">
 <link rel="stylesheet" href="site.css?v={VER}">
 <link rel="stylesheet" href="header.css?v={VER}">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");try{{document.documentElement.setAttribute("data-logo",localStorage.getItem("aih-logo")||"rocket");document.documentElement.setAttribute("data-join",localStorage.getItem("aih-join")||"plus");document.documentElement.style.setProperty("--lk-main",localStorage.getItem("aih-lkmain")||"1.25")}}catch(e){{document.documentElement.setAttribute("data-logo","rocket")}}</script>
 </head>
 <body>
 <div class="grounds" aria-hidden="true"><canvas id="ground"></canvas><div class="scrim"></div><div class="grain" id="grain"></div></div>
@@ -214,7 +216,7 @@ html = f'''<!doctype html>
 
 <header class="head" id="head">
   <div class="bar">
-    <a class="lock" href="#top" aria-label="AI and Humanity, Northeastern University, back to top">{LOCKUP}</a>
+    <a class="lock" href="#top" aria-label="AI and Humanity, Northeastern University, Khoury College of Computer Sciences, back to top">{LOCKUP}</a>
     <nav aria-label="Main"><ul>{nav}</ul></nav>
   </div>
 </header>
@@ -225,7 +227,7 @@ html = f'''<!doctype html>
     <div class="intro">
       <h1 id="h-first" class="vh">AI and Humanity, a speaker series at Northeastern University</h1>
       <div class="desc rise">
-        <p>AI and Humanity is a speaker series and paper club from the Human-Centered Explainable AI (HCXAI) Lab at Northeastern University. It works in the space between people and AI: how to make AI systems explainable, accountable and responsible, so that people who aren’t at the table do not end up on the menu.</p>
+        <p><span class="lk-inline">AI <span class="lk-plus"><span class="j-plus">+</span><span class="j-x">×</span></span> <span class="hum">Humanity</span></span> is a speaker series and paper club from the Human-Centered Explainable AI (HCXAI) Lab at Northeastern University. It works in the space between people and AI: how to make AI systems explainable, accountable and responsible, so that people who aren’t at the table do not end up on the menu.</p>
         <p>Talks and the paper club run online every week. Each session brings one researcher or practitioner to argue a single question in the open, followed by questions from everyone taking part. Every session is free and open to all.</p>
       </div>
       <!-- the next session: one line, in the upcoming-talk card's style (light card, lime box and caption round the photo) -->
@@ -276,7 +278,7 @@ html = f'''<!doctype html>
 
 <footer class="foot">
   <div class="fline wrap">
-    <a class="lock sm" href="#top" aria-label="AI and Humanity, Northeastern University, back to top">{LOCKUP}</a>
+    <a class="lock sm" href="#top" aria-label="AI and Humanity, Northeastern University, Khoury College of Computer Sciences, back to top">{LOCKUP}</a>
     <span>Organised by the HCXAI Lab at Northeastern University · Online, every week</span>
   </div>
 </footer>

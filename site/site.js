@@ -74,6 +74,20 @@
   function header() {
     head.classList.toggle("scrolled", scrollY > 40);
   }
+  /* the first screen starts below the header at its full (top-of-page) height, which depends on the logo's size slider */
+  var firstIn = document.querySelector(".first-in");
+  function headRoom() {
+    if (!firstIn) return;
+    var was = head.classList.contains("scrolled"), bar = head.querySelector(".bar"), lock = head.querySelector(".lock");
+    if (was) { bar.style.transition = lock.style.transition = "none"; head.classList.remove("scrolled"); }
+    var h = head.getBoundingClientRect().height;
+    if (was) { head.classList.add("scrolled"); void head.offsetHeight; bar.style.transition = lock.style.transition = ""; }
+    firstIn.style.paddingTop = Math.round(h + 32) + "px";
+  }
+  window.AIHHeadRoom = headRoom;
+  headRoom();
+  addEventListener("resize", function () { requestAnimationFrame(headRoom); });
+  if (document.fonts) document.fonts.ready.then(headRoom);
 
   /* every card is the same height whatever the filter: measured with all cards showing, then kept */
   function sizeCards() {
@@ -210,14 +224,15 @@
     stage.style.translate = "";
     if (innerWidth < 861 || !lock) return;
     var l = lock.getBoundingClientRect(), r = stage.getBoundingClientRect();
-    var fsNow = parseFloat(getComputedStyle(lock).fontSize) || 1, fsFull = Math.min(46, Math.max(30, innerWidth * .034));
-    var rule = lock.querySelector(".lk-rule"), partW = rule ? rule.getBoundingClientRect().left - l.left : l.width;   /* centre under "AI and Humanity", not the university's name beside it */
+    var fsNow = parseFloat(getComputedStyle(lock).fontSize) || 1, fsFull = Math.min(55, Math.max(39, innerWidth * .039));
+    var main = lock.querySelector(".lk-main"), partW = main ? main.getBoundingClientRect().width : l.width;   /* centre under "AI + Humanity", the widest line of the stacked lock-up */
     var fullWidth = partW * fsFull / fsNow;
     var dx = (l.left + fullWidth / 2) - (r.left + r.width / 2);
     dx = Math.max(dx, 16 - r.left);                       /* keep the left edge on screen */
     stage.style.translate = Math.round(dx) + "px 0";
   }
   alignGlobe(true);
+  window.AIHAlignGlobe = function () { alignGlobe(true); };   /* the Logo menu changes the lock-up's width */
   addEventListener("load", function () { alignGlobe(true); });
   if (document.fonts) document.fonts.ready.then(function () { alignGlobe(true); });   /* the lock-up's width changes once its font has loaded */
   addEventListener("resize", function () { requestAnimationFrame(function () { alignGlobe(); globe(); sizeCards(); }); });

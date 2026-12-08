@@ -81,9 +81,10 @@
     ".rmenu .row{display:grid;gap:6px}";
   document.head.appendChild(css);
   var box = document.createElement("div"); box.className = "rmenu";
-  box.innerHTML = '<div class="pan" id="rm-g" hidden></div><div class="pan" id="rm-f" hidden></div><div class="pan" id="rm-l" hidden></div>' +
+  box.innerHTML = '<div class="pan" id="rm-g" hidden></div><div class="pan" id="rm-f" hidden></div><div class="pan" id="rm-l" hidden></div><div class="pan" id="rm-o" hidden></div>' +
     '<div class="tabs"><button type="button" data-p="rm-g" aria-expanded="false">Gradient</button><button type="button" data-p="rm-f" aria-expanded="false">Fonts</button>' +
-    '<button type="button" data-p="rm-l" aria-expanded="false">Lines</button></div>' +
+    '<button type="button" data-p="rm-l" aria-expanded="false">Lines</button>' +
+    '<button type="button" data-p="rm-o" aria-expanded="false">Logo</button></div>' +
     '<button type="button" class="gear" aria-expanded="false" aria-label="Display settings" title="Display settings">' +
     '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
     '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>';
@@ -93,12 +94,12 @@
     var open = !box.classList.contains("open"); box.classList.toggle("open", open); gear.setAttribute("aria-expanded", open);
     if (!open) { box.querySelectorAll(".tabs button").forEach(function (x) { x.setAttribute("aria-expanded", "false"); }); box.querySelectorAll(".pan").forEach(function (p) { p.hidden = true; }); }
   };
-  var pg = box.querySelector("#rm-g"), pf = box.querySelector("#rm-f"), pl = box.querySelector("#rm-l");
+  var pg = box.querySelector("#rm-g"), pf = box.querySelector("#rm-f"), pl = box.querySelector("#rm-l"), po = box.querySelector("#rm-o");
   box.querySelectorAll(".tabs button").forEach(function (b) {
     b.onclick = function () {
       var open = b.getAttribute("aria-expanded") !== "true";
       box.querySelectorAll(".tabs button").forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
-      pg.hidden = pf.hidden = pl.hidden = true;
+      pg.hidden = pf.hidden = pl.hidden = po.hidden = true;
       if (open) { b.setAttribute("aria-expanded", "true"); box.querySelector("#" + b.dataset.p).hidden = false; }
     };
   });
@@ -126,6 +127,63 @@
     sel.onchange = function () { fs[p[0]] = sel.value; applyFonts(); };
     grid.appendChild(l); grid.appendChild(sel);
   });
+  /* the joiner between "AI" and "Humanity": two versions, + or × */
+  var join = "plus"; try { join = localStorage.getItem("aih-join") || join; } catch (e) {}
+  if (join !== "x") join = "plus";
+  var jn = seg(row(po, "Between AI and Humanity"), [["plus", "AI + Humanity"], ["x", "AI × Humanity"]], function (k) { join = k; applyJoin(); }, "join");
+  jn.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:4px";
+  function applyJoin() {
+    try { localStorage.setItem("aih-join", join); } catch (e) {}
+    document.documentElement.setAttribute("data-join", join);
+    jn.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === join); });
+    if (window.AIHAlignGlobe) AIHAlignGlobe();   /* the two glyphs differ slightly in width */
+  }
+  applyJoin();
+  /* size of "AI + Humanity" in the lock-up: a slider, 1× to 2.5× (default 1.25×) */
+  var lkm = 1.25; try { lkm = parseFloat(localStorage.getItem("aih-lkmain")) || lkm; } catch (e) {}
+  var sr = row(po, "Size of AI + Humanity"), sl = document.createElement("input"), out = document.createElement("output");
+  sl.type = "range"; sl.min = "1"; sl.max = "2.5"; sl.step = "0.05"; sl.value = lkm; sl.setAttribute("aria-label", "Size of AI + Humanity");
+  sl.style.cssText = "width:calc(100% - 64px);vertical-align:middle;accent-color:#141414";
+  out.style.cssText = "display:inline-block;width:56px;text-align:right;font-variant-numeric:tabular-nums;font-size:13px";
+  sr.appendChild(sl); sr.appendChild(out);
+  function applyLkm() {
+    try { localStorage.setItem("aih-lkmain", lkm); } catch (e) {}
+    document.documentElement.style.setProperty("--lk-main", lkm);
+    out.textContent = Math.round(lkm * 100) + "%";
+    if (window.AIHHeadRoom) AIHHeadRoom();
+    if (window.AIHAlignGlobe) AIHAlignGlobe();
+  }
+  sl.oninput = function () { lkm = parseFloat(sl.value); applyLkm(); };
+  applyLkm();
+  /* the logo's "Humanity": four script fonts (numbers from brand/logo-versions/humanity-100.html) */
+  var LOGOS = [["kaushan", "95 · Kaushan Script"], ["yellowtail", "97 · Yellowtail"], ["dafoe", "102 · Mr Dafoe"], ["arizonia", "105 · Arizonia"],
+               ["bungee", "112 · Bungee Shade"], ["codystar", "130 · Codystar"], ["tron", "Tron"], ["rocket", "Rocket Rinder · local only"]];
+  var LOGO_FAM = { kaushan: "Kaushan Script", yellowtail: "Yellowtail", dafoe: "Mr Dafoe", arizonia: "Arizonia", bungee: "Bungee Shade", codystar: "Codystar", tron: "Tron", rocket: "Rocket Rinder" };
+  var logo = "rocket"; try { logo = localStorage.getItem("aih-logo") || logo; } catch (e) {}
+  if (!LOGOS.some(function (l) { return l[0] === logo; })) logo = "rocket";
+  var lg = seg(row(po, "Humanity in the logo"), LOGOS, function (k) { logo = k; applyLogo(); }, "logo");
+  lg.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:4px";
+  /* each button shows "Humanity" in its own font (only those letters are loaded), with the number and name underneath */
+  lg.querySelectorAll("button").forEach(function (b) {
+    var fam = LOGO_FAM[b.dataset.k], label = b.textContent;
+    b.innerHTML = '<span style="display:block;font:400 24px/1.1 \'' + fam + '\',cursive">Humanity</span><span style="display:block;font-size:11px;opacity:.75;margin-top:4px">' + label + '</span>';
+    b.style.textAlign = "left"; b.style.padding = "9px 12px";
+  });
+  function applyLogo() {
+    try { localStorage.setItem("aih-logo", logo); } catch (e) {}
+    document.documentElement.setAttribute("data-logo", logo);
+    lg.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === logo); });
+    /* the logo's width changes with the font: once it has loaded, the globe re-centres under the lock-up */
+    var fam = LOGO_FAM[logo];
+    (document.fonts ? document.fonts.load('40px "' + fam + '"', "Humanity") : Promise.resolve()).then(function () { if (window.AIHAlignGlobe) AIHAlignGlobe(); });
+  }
+  /* Rocket Rinder is not deployed (its licence forbids serving it publicly): where its file is missing, hide its button */
+  if (document.fonts) document.fonts.load('24px "Rocket Rinder"', "Humanity").then(function (f) {
+    if (f && f.length) return;
+    var b = lg.querySelector('button[data-k="rocket"]'); if (b) b.remove();
+    if (logo === "rocket") { logo = "kaushan"; applyLogo(); }
+  });
+  applyLogo();
   /* line objects in the blank spaces (lines.js): ten options, or none */
   var lin = "5"; try { lin = localStorage.getItem("aih-lines") || "5"; } catch (e) {}   /* default for new visitors: 5 · Glitch sine */
   var ls = window.AIHLines ? seg(row(pl, "Lines in the blank spaces"), [["0", "None"]].concat(AIHLines.list()), function (k) { lin = k; applyLin(); }, "lines") : null;

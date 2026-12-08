@@ -1,5 +1,6 @@
-// Export report/index.html to auditing-the-auditors-brief.pdf (US Letter, no margins) with headless Chrome.
-// Run from the report folder:  node --experimental-websocket export_pdf.mjs
+// Export a report page to PDF (US Letter, no margins) with headless Chrome.
+// Run from the report folder:  node --experimental-websocket export_pdf.mjs [page.html] [out.pdf]
+//   default: article.html → article-design-draft.pdf
 // The line canvases are frozen into images first (AIHReportFreeze), so they always reach the PDF.
 import { spawn } from "node:child_process";
 import { writeFileSync, mkdtempSync } from "node:fs";
@@ -23,12 +24,12 @@ ws.onmessage = e => { const m = JSON.parse(e.data);
 const send = (method, params = {}) => new Promise(r => { const i = ++id; pend[i] = r; ws.send(JSON.stringify({ id: i, method, params })); });
 const ev = async e => (await send("Runtime.evaluate", { expression: e, returnByValue: true, awaitPromise: true })).result?.value;
 await send("Page.enable"); await send("Runtime.enable");
-await send("Page.navigate", { url: pathToFileURL(join(HERE, "index.html")).href + "?print" }); await sleep(3000);
+await send("Page.navigate", { url: pathToFileURL(join(HERE, process.argv[2] || "article.html")).href + "?print" }); await sleep(3000);
 await ev("document.fonts.ready.then(()=>1)");
 await ev("AIHReportFreeze();1");
 await ev("Promise.all([...document.images].map(i=>i.decode().catch(()=>0))).then(()=>1)"); await sleep(500);
 const pdf = await send("Page.printToPDF", { preferCSSPageSize: true, printBackground: true, marginTop: 0, marginBottom: 0, marginLeft: 0, marginRight: 0 });
-const out = join(HERE, "article-design-draft.pdf");
+const out = join(HERE, process.argv[3] || "article-design-draft.pdf");
 writeFileSync(out, Buffer.from(pdf.data, "base64"));
 console.log("wrote", out, errs.length ? "errors: " + errs.join(" | ") : "no errors");
 chrome.kill(); process.exit(0);

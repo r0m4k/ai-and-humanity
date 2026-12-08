@@ -32,7 +32,7 @@ html{background:#c9dcb8}
 .first{position:relative}
 .first::before{content:"";position:absolute;left:0;right:0;top:0;height:190px;pointer-events:none;z-index:-1;
   background:radial-gradient(45% 140% at 88% 0%,rgba(236,243,245,.7),rgba(236,243,245,0) 75%),linear-gradient(to bottom,rgba(236,243,245,.82) 0%,rgba(236,243,245,.6) 45%,rgba(236,243,245,0) 100%)}
-.first-in{width:100%;max-width:1280px;margin:0 auto;padding:clamp(100px,10vw,124px) clamp(16px,4vw,56px) 8px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,48px);align-items:center}
+.first-in{width:100%;max-width:1280px;margin:0 auto;padding:clamp(160px,13.5vw,196px) clamp(16px,4vw,56px) 8px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,3vw,48px);align-items:center}
 .first-in>*{min-width:0}
 .desc{display:grid;gap:18px;max-width:580px}
 .desc p{font:400 clamp(19px,1.55vw,23px)/1.5 var(--sans);letter-spacing:-.008em}
@@ -250,7 +250,7 @@ html[data-caps-ui] .btn,html[data-caps-ui] .filters button{text-transform:upperc
 
 /* ---- iPhone safe areas (the page uses viewport-fit=cover): keep content clear of the notch and the home bar ---- */
 @supports (padding:max(0px)){
-  .head .bar{padding-left:max(clamp(16px,4vw,56px),calc((100vw - 1280px)/2 + clamp(16px,4vw,56px)),env(safe-area-inset-left));padding-right:max(clamp(16px,4vw,56px),calc((100vw - 1280px)/2 + clamp(16px,4vw,56px)),env(safe-area-inset-right))}
+  .head .bar{padding-left:max(clamp(16px,4vw,56px),env(safe-area-inset-left));padding-right:max(clamp(16px,4vw,56px),calc((100vw - 1280px)/2 + clamp(16px,4vw,56px)),env(safe-area-inset-right))}
   .head{padding-top:env(safe-area-inset-top)}
   .wrap,.first-in{padding-left:max(clamp(16px,4vw,56px),env(safe-area-inset-left));padding-right:max(clamp(16px,4vw,56px),env(safe-area-inset-right))}
   .foot{padding-bottom:env(safe-area-inset-bottom)}
@@ -296,6 +296,44 @@ dialog.wip{width:min(420px,92vw)}
 dialog.wip[data-c=lime]{--c:var(--det-lime)}dialog.wip[data-c=blue]{--c:var(--det-blue)}dialog.wip[data-c=magenta]{--c:var(--det-magenta)}dialog.wip[data-c=red]{--c:var(--det-red)}
 
 /* the lock-up: AI and Humanity | Northeastern University (stand-in serif until the official wordmark is approved) */
-.lk-rule{display:inline-block;width:max(1px,.03em);height:1.5em;background:rgba(14,26,16,.45);margin:0 .42em 0 .36em;vertical-align:-.42em}
+/* stacked: "AI + Humanity", then Northeastern University / Khoury College under it */
+.lock{display:inline-block}
+.lk-main .hum,.lk-main .lk-plus{line-height:0}
+/* the name inside the About text, set as the logo (same fonts, + or ×, logo font for "Humanity"), 30% larger than the text around it;
+   line-height 0 keeps the paragraph's line spacing even */
+.lk-inline{font-family:var(--sans);font-weight:500;font-size:1.3em;line-height:0;letter-spacing:-.03em;white-space:nowrap}
+.lk-inline .hum,.lk-inline .lk-plus{line-height:0}   /* the line keeps the same height whichever font "Humanity" is in, so the menu stays aligned to the top of "AI" */
+.lk-main{display:block;white-space:nowrap;margin-bottom:.2em;font-size:calc(var(--lk-main,1.25) * 1em)}   /* "AI + Humanity" scaled by the Logo menu's slider (default 1.25×); the institution lines keep their size */   /* space between "AI + Humanity" and the institution lines (no rule) */
 
-.lk-neu{display:inline-block;vertical-align:-.12em;text-align:left;font-family:"EB Garamond",Garamond,Georgia,serif;font-weight:600;font-size:.4em;line-height:1.08;letter-spacing:.005em;color:#141414;white-space:nowrap}
+
+.lk-neu{display:block;margin-left:.04em;text-align:left;font-family:"EB Garamond",Garamond,Georgia,serif;font-weight:600;font-size:.4em;line-height:1.08;letter-spacing:.005em;color:#141414;white-space:nowrap}
+
+/* two lines after the rule, as on the college's own lock-up: "Northeastern University" in the serif,
+   "Khoury College of Computer Sciences" under it in a bold neo-grotesque (Inter Tight 700 stands in) */
+.lk-neu .lk-nu,.lk-neu .lk-kh{display:block}
+.lk-neu .lk-nu{font-size:1.24em;line-height:1}
+.lk-neu .lk-kh{font-family:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:.94em;line-height:1.1;letter-spacing:-.015em;margin-top:.04em}
+
+/* two versions of the joiner between "AI" and "Humanity": + (default) or ×, picked in the Logo menu (aih-join) */
+.lk-plus .j-x{display:none}
+html[data-join=x] .lk-plus .j-plus{display:none}
+html[data-join=x] .lk-plus .j-x{display:inline}
+
+/* the logo's "Humanity": Gloock (SIL OFL, assets/fonts), in small caps */
+@font-face{font-family:"Gloock";src:url("assets/fonts/Gloock-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+.hum{font-family:"Gloock",Georgia,serif;font-weight:400;font-variant-caps:small-caps;font-size:1.04em;line-height:1;letter-spacing:.01em;margin-left:.02em}
+/* the Logo menu (options.js) picks one of four scripts for "Humanity" */
+html[data-logo] .hum{font-variant-caps:normal;letter-spacing:0;margin-left:.06em}
+/* the script word in titles: real text in the logo's font */
+/* the script words in titles stay in 95 · Kaushan Script whatever font the logo's "Humanity" uses */
+.sw-t{font-family:"Kaushan Script",cursive;font-size:1.12em;font-weight:400;line-height:1;letter-spacing:0;font-style:normal;font-variant-caps:normal}
+html[data-logo=kaushan] .hum{font-family:"Kaushan Script",cursive;font-size:1.12em}
+html[data-logo=yellowtail] .hum{font-family:"Yellowtail",cursive;font-size:1.22em}
+html[data-logo=dafoe] .hum{font-family:"Mr Dafoe",cursive;font-size:1.34em}
+html[data-logo=arizonia] .hum{font-family:"Arizonia",cursive;font-size:1.38em}
+@font-face{font-family:"Tron";src:url("assets/fonts/Tron.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Rocket Rinder";src:url("assets/fonts/RocketRinder.ttf") format("truetype");font-display:swap}   /* local only, not deployed */
+html[data-logo=bungee] .hum{font-family:"Bungee Shade",sans-serif;font-size:.86em;letter-spacing:0}
+html[data-logo=codystar] .hum{font-family:"Codystar",sans-serif;font-size:1em;letter-spacing:0}
+html[data-logo=tron] .hum{font-family:"Tron",sans-serif;font-size:1em;letter-spacing:.02em}
+html[data-logo=rocket] .hum{font-family:"Rocket Rinder",sans-serif;font-size:1em}

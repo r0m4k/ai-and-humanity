@@ -6,22 +6,35 @@
 .head .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:70px;background:#fff;
   padding:0 max(clamp(16px,4vw,56px),calc((100vw - 1280px)/2 + clamp(16px,4vw,56px)));transition:height .3s var(--ease),background-color .3s ease}
 .head:not(.scrolled) .bar{height:96px;background:transparent}
+/* the lock-up is stacked (AI + Humanity, a short rule, the two institution lines), so the bar takes its height from it */
+.head .bar{height:auto;padding-top:12px;padding-bottom:12px}
+.head:not(.scrolled) .bar{height:auto;padding-top:22px;padding-bottom:17px}   /* +20% on 18 / 14px */
+/* the lock-up sits at the page's left edge, not in the centred 1280px column; the nav stays on the column's right edge */
+.head .bar{padding-left:max(clamp(16px,4vw,56px),env(safe-area-inset-left))}
 .lock{font:500 28px/1 var(--sans);letter-spacing:-.03em;text-decoration:none;white-space:nowrap;transition:font-size .3s var(--ease)}
-.head:not(.scrolled) .lock{font-size:clamp(30px,3.4vw,46px)}
 .head .lock .script{transition:inherit}
+/* the stacked lock-up's sizes (30% up from 24 / 42px): slim bar 31px, top of the page up to 55px */
+/* the nav's top lines up with the top of the lock-up, not its middle */
+.head .bar{align-items:flex-start}
+/* the links' cap height level with the top of "AI": measured, the cap of AI sits .131em below its line top, the links' cap 10.2px below theirs */
+.head nav{margin-top:calc(var(--lock-fs) * var(--lk-main,1.25) * .131 - 10.2px)}
+.head{--lock-fs:31px}
+.head:not(.scrolled){--lock-fs:clamp(39px,3.9vw,55px)}
+.head .lock,.head:not(.scrolled) .lock{font-size:var(--lock-fs)}
 .head nav ul{display:flex;gap:clamp(32px,3.4vw,48px);align-items:center;padding-right:12px}   /* the last box meets the margin */
 /* nav links are buttons (site.css): a black underline that turns into a detection box on hover, focus or click */
-.head nav a.btn{font-size:20px;padding:6px 0}
+.head nav a.btn{font-size:20px;padding:6px 0;white-space:nowrap}
 
 @media (max-width:640px){
   .head .bar{height:66px;gap:10px}
   .head:not(.scrolled) .bar{height:72px}
-  .lock{font-size:17px}
-  .head:not(.scrolled) .lock{font-size:18px}
+  .head{--lock-fs:22px}
+  .head:not(.scrolled){--lock-fs:23px}
   .head nav ul{gap:16px}.head nav a.btn{font-size:15px;padding:9px 0;white-space:nowrap}
   /* phones: the links take a second row under the lock-up, so all three fit at a readable size */
-  .head .bar,.head:not(.scrolled) .bar{flex-wrap:wrap;height:auto;row-gap:2px;padding-block:10px 6px}
-  .head nav{flex-basis:100%}
+  .head .bar,.head:not(.scrolled) .bar{flex-wrap:wrap;height:auto;row-gap:2px;padding-block:12px 7px}
+  .head nav,.head.scrolled nav,.head:not(.scrolled) nav{flex-basis:100%;margin-top:0}
   .head nav ul{justify-content:flex-start;padding-left:12px;padding-right:0}
 }
+@media (max-width:640px){.head .lk-neu{font-size:.52em}}   /* phones: the institution lines stay readable under the small lock-up */
 @media (max-width:360px){.head nav ul{gap:10px}}
