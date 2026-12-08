@@ -178,11 +178,12 @@
     (document.fonts ? document.fonts.load('40px "' + fam + '"', "Humanity") : Promise.resolve()).then(function () { if (window.AIHAlignGlobe) AIHAlignGlobe(); });
   }
   /* Rocket Rinder is not deployed (its licence forbids serving it publicly): where its file is missing, hide its button */
-  if (document.fonts) document.fonts.load('24px "Rocket Rinder"', "Humanity").then(function (f) {
-    if (f && f.length) return;
+  function noRocket() {
     var b = lg.querySelector('button[data-k="rocket"]'); if (b) b.remove();
     if (logo === "rocket") { logo = "kaushan"; applyLogo(); }
-  });
+  }
+  /* a missing file makes the load reject (not resolve empty), so both outcomes are handled */
+  if (document.fonts) document.fonts.load('24px "Rocket Rinder"', "Humanity").then(function (f) { if (!(f && f.length)) noRocket(); }, noRocket);
   applyLogo();
   /* line objects in the blank spaces (lines.js): ten options, or none */
   var lin = "5"; try { lin = localStorage.getItem("aih-lines") || "5"; } catch (e) {}   /* default for new visitors: 5 · Glitch sine */

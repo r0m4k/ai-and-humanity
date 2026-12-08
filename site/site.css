@@ -336,4 +336,4 @@ html[data-logo=arizonia] .hum{font-family:"Arizonia",cursive;font-size:1.38em}
 html[data-logo=bungee] .hum{font-family:"Bungee Shade",sans-serif;font-size:.86em;letter-spacing:0}
 html[data-logo=codystar] .hum{font-family:"Codystar",sans-serif;font-size:1em;letter-spacing:0}
 html[data-logo=tron] .hum{font-family:"Tron",sans-serif;font-size:1em;letter-spacing:.02em}
-html[data-logo=rocket] .hum{font-family:"Rocket Rinder",sans-serif;font-size:1em}
+html[data-logo=rocket] .hum{font-family:"Rocket Rinder","Kaushan Script",cursive;font-size:1em}   /* Kaushan shows where the Rocket Rinder file is not deployed */
