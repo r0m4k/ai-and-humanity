@@ -16,6 +16,9 @@
 /* the stacked lock-up's sizes (30% up from 24 / 42px): slim bar 31px, top of the page up to 55px */
 /* the nav's top lines up with the top of the lock-up, not its middle */
 .head .bar{align-items:flex-start}
+/* where the logo and the menu do not both fit (narrow laptops, big logo sizes) the menu drops to its own row, on the right */
+.head .bar{flex-wrap:wrap;row-gap:6px}
+.head nav{margin-left:auto}
 /* the links' cap height level with the top of "AI": measured, the cap of AI sits .131em below its line top, the links' cap 10.2px below theirs */
 .head nav{margin-top:calc(var(--lock-fs) * var(--lk-main,1.25) * .131 - 10.2px)}
 .head{--lock-fs:31px}
