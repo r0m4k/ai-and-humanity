@@ -3,6 +3,3 @@ moodboard/
 .taste-skill/
 __pycache__/
 *.pyc
-# Rocket Rinder: non-commercial desktop licence (Chequered Ink) forbids serving it from a public server; local review only
-site/assets/fonts/RocketRinder.ttf
-site/assets/fonts/RocketRinder-LICENSE-local-only.html

@@ -332,7 +332,7 @@ html[data-logo=yellowtail] .hum{font-family:"Yellowtail",cursive;font-size:1.22e
 html[data-logo=dafoe] .hum{font-family:"Mr Dafoe",cursive;font-size:1.34em}
 html[data-logo=arizonia] .hum{font-family:"Arizonia",cursive;font-size:1.38em}
 @font-face{font-family:"Tron";src:url("assets/fonts/Tron.ttf") format("truetype");font-display:swap}
-@font-face{font-family:"Rocket Rinder";src:url("assets/fonts/RocketRinder.ttf") format("truetype");font-display:swap}   /* local only, not deployed */
+@font-face{font-family:"Rocket Rinder";src:url("assets/fonts/RocketRinder.ttf") format("truetype");font-display:swap}   /* deployed for the demo site; see RocketRinder-LICENSE-local-only.html */
 html[data-logo=bungee] .hum{font-family:"Bungee Shade",sans-serif;font-size:.86em;letter-spacing:0}
 html[data-logo=codystar] .hum{font-family:"Codystar",sans-serif;font-size:1em;letter-spacing:0}
 html[data-logo=tron] .hum{font-family:"Tron",sans-serif;font-size:1em;letter-spacing:.02em}

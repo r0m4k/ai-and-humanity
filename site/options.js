@@ -157,7 +157,7 @@
   applyLkm();
   /* the logo's "Humanity": four script fonts (numbers from brand/logo-versions/humanity-100.html) */
   var LOGOS = [["kaushan", "95 · Kaushan Script"], ["yellowtail", "97 · Yellowtail"], ["dafoe", "102 · Mr Dafoe"], ["arizonia", "105 · Arizonia"],
-               ["bungee", "112 · Bungee Shade"], ["codystar", "130 · Codystar"], ["tron", "Tron"], ["rocket", "Rocket Rinder · local only"]];
+               ["bungee", "112 · Bungee Shade"], ["codystar", "130 · Codystar"], ["tron", "Tron"], ["rocket", "Rocket Rinder"]];
   var LOGO_FAM = { kaushan: "Kaushan Script", yellowtail: "Yellowtail", dafoe: "Mr Dafoe", arizonia: "Arizonia", bungee: "Bungee Shade", codystar: "Codystar", tron: "Tron", rocket: "Rocket Rinder" };
   var logo = "rocket"; try { logo = localStorage.getItem("aih-logo") || logo; } catch (e) {}
   if (!LOGOS.some(function (l) { return l[0] === logo; })) logo = "rocket";
