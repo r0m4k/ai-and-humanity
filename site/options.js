@@ -42,7 +42,7 @@
   ];
   var fs;
   try { fs = JSON.parse(localStorage.getItem("aih-fonts")); } catch (e) {}
-  if (!fs || typeof fs !== "object") fs = mix("inter", { card: "space", body: "newsreader" });   /* default for new visitors: Version 4 */
+  if (!fs || typeof fs !== "object") fs = mix("inter", { body: "saira", ui: "fraunces" });   /* default for new visitors: Version 3 */
   PLACES.forEach(function (p) { if (!FONTS[fs[p[0]]] || (FONTS[fs[p[0]]][3] && !p[2])) fs[p[0]] = "inter"; });
   function applyFonts() {
     var custom = false;
@@ -65,7 +65,9 @@
   var css = document.createElement("style");
   css.textContent =
     ".rmenu{position:fixed;left:12px;bottom:12px;z-index:70;max-width:calc(100vw - 24px);font:500 13px/1.2 system-ui,sans-serif;color:#0b1a07}" +
-    ".rmenu .tabs{display:flex;gap:6px}" +
+    ".rmenu{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.rmenu .tabs{display:none;gap:6px}.rmenu.open .tabs{display:flex}" +
+    ".rmenu .gear{order:3;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#0b1a07;cursor:pointer;box-shadow:0 4px 18px rgba(11,26,7,.16);transition:transform .3s ease}" +
+    ".rmenu .gear:hover{transform:rotate(30deg)}.rmenu.open .gear{background:#0b1a07;color:#fff;transform:rotate(60deg)}.rmenu .tabs{order:2}.rmenu .pan{order:1}" +
     ".rmenu .tabs button{font:600 13px/1 system-ui,sans-serif;border:0;border-radius:10px;padding:10px 14px;background:#fff;color:#0b1a07;cursor:pointer;box-shadow:0 4px 18px rgba(11,26,7,.16)}" +
     ".rmenu .tabs button[aria-expanded=true]{background:#0b1a07;color:#fff}" +
     ".rmenu .pan{width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 90px);overflow:auto;margin-bottom:8px;padding:14px;border-radius:14px;background:rgba(255,255,255,.97);box-shadow:0 6px 28px rgba(11,26,7,.2);display:grid;gap:12px}" +
@@ -81,7 +83,16 @@
   var box = document.createElement("div"); box.className = "rmenu";
   box.innerHTML = '<div class="pan" id="rm-g" hidden></div><div class="pan" id="rm-f" hidden></div><div class="pan" id="rm-l" hidden></div>' +
     '<div class="tabs"><button type="button" data-p="rm-g" aria-expanded="false">Gradient</button><button type="button" data-p="rm-f" aria-expanded="false">Fonts</button>' +
-    '<button type="button" data-p="rm-l" aria-expanded="false">Lines</button></div>';
+    '<button type="button" data-p="rm-l" aria-expanded="false">Lines</button></div>' +
+    '<button type="button" class="gear" aria-expanded="false" aria-label="Display settings" title="Display settings">' +
+    '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+    '<circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>';
+  /* one small gear: it opens the three settings (Gradient, Fonts, Lines); closing it also closes any open panel */
+  var gear = box.querySelector(".gear");
+  gear.onclick = function () {
+    var open = !box.classList.contains("open"); box.classList.toggle("open", open); gear.setAttribute("aria-expanded", open);
+    if (!open) { box.querySelectorAll(".tabs button").forEach(function (x) { x.setAttribute("aria-expanded", "false"); }); box.querySelectorAll(".pan").forEach(function (p) { p.hidden = true; }); }
+  };
   var pg = box.querySelector("#rm-g"), pf = box.querySelector("#rm-f"), pl = box.querySelector("#rm-l");
   box.querySelectorAll(".tabs button").forEach(function (b) {
     b.onclick = function () {
