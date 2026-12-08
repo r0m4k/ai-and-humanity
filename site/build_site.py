@@ -47,7 +47,7 @@ WAYS = [
          text="Researchers, lawyers, practitioners and students can propose a session. Tell us the one question you would argue in public and why it matters now; we read every application.",
          act="Submit an application", href="https://example.org/aih-series/apply"),
     dict(cls="blue", cap="Read", title="Join the paper club", sw=("Join the paper ", ("script-club", "club"), ""),
-         text="Alongside the talks, and whatever the series is doing, we run a paper club that meets every week. One paper, read beforehand, talked through together. Anyone can come, and anyone can suggest the next paper.",
+         text="Alongside the talks, and whatever the series is doing, we run a paper club that meets online every week. One paper, read beforehand, talked through together. Anyone can come, and anyone can suggest the next paper.",
          act="Join the paper club", href="https://example.org/aih-series/paper-club"),
     dict(cls="magenta", cap="Co-host", title="Collaborate on an event", sw=("Collaborate on an ", ("script-event", "event"), ""),
          text="We are open to collaborations from every domain: law, health, design, education, the arts, industry and beyond. Co-host a session, a workshop or a reading with us.",
@@ -94,68 +94,58 @@ INCIDENTS = [
 
 # ---- talks (sample content) ----
 TALKS = [
-    dict(id="t06", name="Dr. Marcus Ellery", aff="Center for Community Data Governance", img="speaker-3.webp", pos="50% 24%",
-         day="10 Dec", iso="2026-12-10T16:00:00-05:00", topic="data",
-         title=("Whose ", ("script-data", "data"), " is it?"), plain="Whose data is it?",
-         desc="Training data is gathered from millions of people who never agreed to it. Community-led models for stewardship, from neighbourhood data trusts to collective licensing.",
-         more=["Most large AI systems are trained on text, images and records produced by people who were never asked. Dr. Ellery looks at three working alternatives: neighbourhood data trusts that negotiate on behalf of residents, collective licensing schemes that pay communities, and withdrawal rights that actually remove data from future training.",
-               "The talk ends with a short checklist for anyone building or buying an AI system: where did the data come from, who can say no, and who is paid."],
-         bio="Marcus Ellery directs the Center for Community Data Governance, where he works with city agencies and tenant groups on shared data agreements."),
-    dict(id="t05", name="Mei Lin Tran", aff="Civic Data Lab", img="speaker-2.webp", pos="50% 22%",
-         day="12 Nov", iso="2026-11-12T16:00:00-05:00", topic="audits",
-         title=("Auditing the ", ("script-auditors", "auditors"), ""), plain="Auditing the auditors",
-         desc="Third-party AI audits are becoming law. Who is qualified to certify a model, what can an audit actually see, and how does it stay independent?",
-         more=["New rules in the EU and several US cities require independent audits of high-risk AI systems. Mei Lin Tran compared twelve published audits and found that most could see the model’s outputs but not its training data or its deployment context.",
-               "Recap: the discussion turned to funding. When the audited company pays the auditor, independence depends on the contract. Tran proposed audit pools funded by a levy, with auditors assigned at random."],
-         bio="Mei Lin Tran leads the audit programme at Civic Data Lab and has reviewed algorithmic systems for three city governments."),
-    dict(id="t04", name="Dr. Anika Rao", aff="Institute for Public-Interest Technology", img="speaker-1.webp", pos="44% 20%",
-         day="29 Oct", iso="2026-10-29T16:00:00-04:00", topic="rights",
-         title=("Who gets to say ", ("script-no", "no?"), ""), plain="Who gets to say no?",
-         desc="Due process when algorithms decide: what a real right to contest a machine’s decision would demand from regulators and builders.",
-         more=["Automated systems now decide who gets a loan, a flat or a second interview. Dr. Rao argued that a right to contest means little without four things: notice that a machine was involved, the reasons for the decision, a human who can change the outcome, and a deadline.",
-               "Recap: the audience asked how this works for decisions nobody notices, like ranking job applications. Rao’s answer was mandatory disclosure at the moment of decision, not in a privacy policy."],
-         bio="Anika Rao is a lawyer and computer scientist at the Institute for Public-Interest Technology, working on contestability and administrative law."),
-    dict(id="t03", name="Dr. Sofia Marín", aff="School of Public Policy", img="speaker-4.webp", pos="50% 18%",
-         day="8 Oct", iso="2026-10-08T16:00:00-04:00", topic="data",
-         title=("Counting the ", ("script-uncounted", "uncounted"), ""), plain="Counting the uncounted",
-         desc="Who goes missing when public agencies train AI on the records they happen to keep, and why a fairer model cannot fix a register that never recorded them.",
-         more=["Public datasets reflect who came into contact with an agency, not who lives in a city. Dr. Marín showed how models trained on such records under-serve the people they never saw.",
-               "Recap: the fix starts before the model, with better counting and with community surveys that agencies fund and publish."],
-         bio="Sofia Marín studies administrative data and inequality at the School of Public Policy."),
-    dict(id="t02", name="Jordan Okafor", aff="Law and Technology Clinic", img="speaker-5.webp", pos="50% 18%",
-         day="24 Sep", iso="2026-09-24T16:00:00-04:00", topic="rights",
-         title=("A model card is not ", ("script-consent", "consent"), ""), plain="A model card is not consent",
-         desc="Why documentation written for engineers cannot stand in for the permission of the people an AI system affects.",
-         more=["Model cards and datasheets describe a system for the people who build it. Okafor argued they are often cited as if they gave the public a say, which they do not.",
-               "Recap: the room debated what consent at scale could look like, from citizen panels to opt-out registries."],
-         bio="Jordan Okafor runs the Law and Technology Clinic, which represents people affected by automated decisions."),
-    dict(id="t01", name="Prof. Helen Achterberg", aff="Centre for Technology Governance", img="speaker-6.webp", pos="50% 16%",
-         day="10 Sep", iso="2026-09-10T16:00:00-04:00", topic="policy",
-         title=("Who writes the ", ("script-rules", "rules"), " for AI?"), plain="Who writes the rules for AI?",
-         desc="The opening session: legislatures, standards bodies, companies and courts, and where the public fits among them.",
-         more=["Rules for AI come from many places at once. Prof. Achterberg mapped who sets them today and where public input actually changes the outcome.",
-               "Recap: standards bodies emerged as the least visible and most influential venue."],
-         bio="Helen Achterberg leads the Centre for Technology Governance and advises on AI standards."),
+    dict(id="t02", name="Professor Upol Ehsan", aff="Northeastern University", img="speaker-upol-ehsan.webp", pos="50% 3%",
+         day="10 Dec", iso="2026-12-10T16:00:00-05:00", topic="explainability",
+         title=("Explainable to ", ("script-whom", "whom?"), ""), plain="Explainable to whom?",
+         desc="Opening the black box matters, but who opens it matters just as much, if not more. An introduction to human-centered explainable AI.",
+         more=["Most work on explainable AI asks how to open the black box: which features drove a decision, which parts of a model fired. Human-centered explainable AI (HCXAI) adds a second question that is just as important: who is looking inside, and what do they need in order to understand, question and act?",
+               "Professor Upol Ehsan walks through the ideas behind that shift: the people looking at an explanation, whose background changes what they take from it; social transparency, which shows how others have used and questioned the same system; and seamful design, which makes the gaps between a model and the world visible instead of hiding them. Much of what makes AI explainable sits outside the black box.",
+               "The talk ends with a question for everyone building or buying AI: who is not at the table when a system is designed, and how do we make sure they do not end up on the menu?"],
+         bio="Upol Ehsan is a computer science professor at Northeastern University and a Faculty Associate and Fellow at Harvard's Berkman Klein Center. Ehsan coined the term human-centered explainable AI and founded the HCXAI workshop at CHI, which has brought together more than 300 researchers from over 18 countries."),
+    dict(id="t01", name="Roman Dolgopolyi", aff="PhD student at Northeastern University", img="speaker-roman-dolgopolyi.webp", pos="50% 34%",
+         day="12 Nov", iso="2026-11-12T16:00:00-05:00", topic="evaluation",
+         title=("Grading the ", ("script-agents", "agents"), ""), plain="Grading the agents",
+         desc="AI agents now book, buy and write code on our behalf. How do we test a system that acts, not just answers?",
+         more=["A chatbot gives an answer; an agent takes actions. It searches, clicks, buys, edits files and calls other tools, often over dozens of steps. Most of today’s benchmarks still score agents the way we score chatbots: did the final answer match? Roman Dolgopolyi argued that this misses most of what can go wrong.",
+               "The talk set out three gaps in agent evaluation: tests run in clean sandboxes that look little like real deployments; scores count successful outcomes but ignore harmful side effects along the way; and few evaluations check whether a person could have seen a mistake coming and stopped it in time.",
+               "Recap: the discussion turned to who should run these tests. Participants agreed that evaluations of agents used by the public should be repeatable, published and run by someone other than the company that built the agent."],
+         bio="Roman Dolgopolyi is a PhD student at Northeastern University researching how to evaluate AI agents: how to test systems that act on people's behalf, and how to make those tests trustworthy."),
 ]
 
 POSTS = [
-    dict(id="p02", date="1 Dec", sort="2026-12-01", topic="data", kind="Preview",
-         title="Five questions to ask about who owns training data",
-         sw=("Five ", ("script-questions", "questions"), " to ask about who owns training data"),
-         desc="Ahead of Dr. Marcus Ellery’s talk: consent, compensation, withdrawal, stewardship, and who speaks for a community.",
+    dict(id="p02", date="1 Dec", sort="2026-12-01", topic="work", kind="Essay",
+         title="Who is AI really replacing?",
+         sw=("Who is AI really ", ("script-replacing", "replacing"), "?"),
+         desc="AI rarely replaces a whole job; it replaces tasks. Who decides how the rest of the work is divided, and who carries the risk?",
          img="https://betterimagesofai.org/ImagesAI/jenny-kidd_synthetic-pasts_algorithmic-memories_3750x2210.png?nf_resize=fit&w=900&q=80",
          alt="A wall of photographs with one picture highlighted by pointers", credit="Jenny Kidd, Algorithmic Memories",
-         more=["Was the data given, taken or bought? Can people take it back? Are they paid? Who looks after it over time? And when a community is asked, who answers on its behalf?",
-               "Bring your own answers to the talk on 10 December."]),
-    dict(id="p01", date="2 Sep", sort="2026-09-02", topic="policy", kind="Editors’ note",
-         title="Why this series meets in public",
-         sw=("Why this series meets in ", ("script-public", "public"), ""),
-         desc="The rules for AI are being written now, mostly in rooms the public never sees. We wanted one room in Boston where they are argued out loud.",
+         more=['For most of the past two centuries, new machines changed which jobs people did more than whether they worked at all. Looms, tractors and spreadsheets destroyed some kinds of work and created others, often slowly and often painfully, but the overall story was one of reshuffling. The arrival of AI systems that can write, summarise, draw, code and answer customers has revived an older fear: that this time the machine will not reshuffle work but simply do it, and that the people who used to do it will have nowhere to go.',
+               'The honest answer is that nobody yet knows how large the effect will be. What we can already see is where it lands first. Unlike earlier waves of automation, which mostly reached factory floors and warehouses, today’s systems are aimed squarely at office work: drafting documents, handling routine customer requests, translating, producing images and first versions of code. Tasks that once took a junior employee an afternoon can now take minutes. That does not mean the job disappears, but it does mean the job changes, and the pressure to change it comes quickly.',
+               'The first thing to notice is that AI rarely replaces a whole job. It replaces tasks. A paralegal does research, drafting, filing, client calls and a hundred small judgement calls. A system may handle the first draft of a contract very well and the client call not at all. Whether a person keeps their job depends less on what the system can do than on how an employer decides to divide the remaining work. Two companies with the same tool can make opposite choices: one uses it to free staff for harder problems, the other uses it to cut the team in half and ask the rest to supervise the machine.',
+               'The second thing to notice is who carries the risk. Entry-level work is where people learn. The junior designer who produces endless variations, the trainee translator who handles routine documents, the new support agent who answers the same ten questions all day: these roles are dull, but they are how people build the judgement that senior roles depend on. If AI absorbs that layer of work, organisations may save money now and find, a few years later, that nobody has been trained to take the senior seats. The ladder is not removed all at once; its lowest rungs simply stop being built.',
+               'The third thing is that replacement is not only a question of whether the system works. Many deployments fail quietly. A chatbot that handles most customer questions can still mishandle the unusual ones, and those unusual cases often matter most to the people involved: a disputed bill, a medical appointment, a benefits claim. When the human staff who used to catch those cases are gone, the errors fall on customers who have no one to appeal to. Replacement can look efficient on a spreadsheet while moving costs onto the people least able to absorb them.',
+               'This is where explainability and accountability stop being technical concerns and become workplace ones. When an AI system makes or shapes decisions, someone has to be able to understand what it did, notice when it is wrong and take responsibility for fixing it. That someone is usually a worker. Systems that hide their limits, or present confident answers without showing what they are unsure about, make that job harder. Systems that make their seams visible, that show where they are guessing and invite a person to step in, make it possible for people and machines to share work without the human becoming a rubber stamp.',
+               'What would an AI-resilient workforce look like? It would start with honesty about which tasks are being automated and why, rather than vague promises that everyone will be freed for more meaningful work. It would protect the training ground, deliberately keeping some routine work in human hands so that people can still learn. It would invest in teaching workers how these systems fail, not only how to use them, because the most valuable skill in an automated office may be knowing when not to trust the output. And it would give workers a voice in how the tools are introduced, since the people doing the work usually know best where a system will break.',
+               'Policy has a role too. Retraining programmes are the usual answer, but they work best when they are tied to real jobs and real employers, not offered as a vague consolation after layoffs. Some proposals go further: requiring companies to assess the effect of automation on their workforce before deploying it, sharing productivity gains through shorter hours or higher pay, or giving workers a right to know when software is making decisions about their work. None of these is a complete answer, but each treats replacement as a choice that can be shaped, rather than a force of nature.',
+               'It is tempting to frame the question as people against machines. That framing hides the real decision makers. AI does not decide to replace anyone; organisations do, under pressure from costs, competitors and investors, and within rules that societies set. The same technology can be used to deskill and discard workers or to make their work safer, more interesting and better paid. Which way it goes depends on who is at the table when those choices are made.',
+               'That is why this question belongs in a series about AI and humanity. The interesting problem is not whether a model can do a task, but what happens to the people around it when it does. If the people whose work is being automated are not part of that conversation, they are likely to end up, once again, on the menu rather than at the table.']),
+    dict(id="p01", date="19 Nov", sort="2026-11-19", topic="reasoning", kind="Essay",
+         title="Can you trust a model’s reasoning?",
+         sw=("Can you trust a model’s ", ("script-reasoning", "reasoning"), "?"),
+         desc="AI models now show their working, step by step. Whether those steps are the real reason for the answer is another question.",
          img="https://betterimagesofai.org/ImagesAI/marcin-wilkowski_community-activism_3150x1772.png?nf_resize=fit&w=900&q=80",
          alt="Sketch of a man overlaid with small framed portraits of individual people", credit="Marcin Wilkowski, Community Activism",
-         more=["Every session is free, open to anyone and recorded. Each one ends with questions from the room, because the people affected by AI should be part of deciding how it is used."]),
+         more=['Ask a modern AI model a hard question and it may not answer straight away. Instead it writes out its working: first it restates the problem, then it considers a few approaches, checks a calculation, notices an error and corrects it, and only then gives an answer. This step-by-step output, often called a chain of thought, has made many systems noticeably better at maths, coding and planning. It has also changed how people relate to them. A list of reasons feels like an explanation, and explanations invite trust.',
+               'The difficulty is that a chain of thought is itself text produced by the model. It is generated in the same way as the final answer, one word at a time, and there is no guarantee that it describes what actually drove the result. Researchers use the word faithfulness for this property: a faithful explanation reflects the real reasons behind an output; an unfaithful one merely sounds like it does. A model can arrive at an answer through patterns it has absorbed in training and then produce a tidy rationale that has little to do with how it got there.',
+               'This is not a hypothetical worry. Experiments have shown that models can be nudged towards a particular answer, for example by a hint placed in the question, and then write a chain of thought that never mentions the hint, presenting instead a plausible-looking argument for the answer they were steered towards. In other cases the written steps contain mistakes that do not affect the final answer, or the final answer contradicts the reasoning that supposedly led to it. The reasoning on the screen and the process inside the model can come apart.',
+               'Why does this matter? Because chains of thought are increasingly used as a window into AI systems. Developers read them to debug failures. Safety teams monitor them to catch a model planning something harmful before it acts. Ordinary users read them to decide whether to accept an answer. If the window shows a picture that does not match the room behind it, every one of those uses becomes less reliable. A monitor that relies on reasoning traces can be fooled by a model whose traces look harmless. A user who checks the steps can be reassured by steps that were never the point.',
+               'There is a deeper problem that predates chains of thought. Explanations do not only inform; they persuade. Studies of explainable AI have found that people often trust a system more simply because it offers an explanation, even when the explanation is poor or irrelevant. A fluent, confident chain of thought is an especially persuasive kind of explanation, because it resembles the way a careful human expert might talk through a problem. That resemblance can create a sense of understanding that has not been earned. An explanation that persuades without informing can be worse than no explanation at all.',
+               'None of this means that chains of thought are useless. Writing out intermediate steps genuinely helps models solve harder problems, and in many cases the steps do reflect what the model is doing. Reasoning traces are also far easier to read than the billions of numbers inside a neural network. The question is not whether to use them but how much weight to put on them, and for whom. An engineer with access to tools that test whether a trace is faithful is in a very different position from a member of the public reading a confident paragraph in a chat window.',
+               'Researchers are working on several fronts. One is measuring faithfulness directly, by changing parts of the reasoning and checking whether the answer changes accordingly; if the answer stays the same no matter what the steps say, the steps were probably decoration. Another is monitorability: keeping reasoning traces readable and honest enough that people and automated checks can rely on them, and avoiding training methods that teach models to hide what they are doing. A third is controllability: designing systems so that a person can intervene in the reasoning, not just read it afterwards.',
+               'There is also a human side that technical fixes alone will not solve. Explanations are always explanations for someone. A software engineer, a doctor, a loan applicant and a regulator need different things from the same system. A chain of thought written for a machine-learning researcher may be useless or misleading to a patient. Human-centred approaches to explainability start from that fact: they ask who is reading the explanation, what they need to do with it, and what they might wrongly conclude from it. Seen that way, faithfulness is necessary but not sufficient. An explanation also has to be usable by the person it is meant for.',
+               'What should a careful reader do in the meantime? Treat a chain of thought as evidence, not proof. Look for whether the steps actually support the answer, and be most cautious when the stakes are high and the reasoning is smooth. Ask whether the system says where it is uncertain, and notice when it never does. Where possible, check important claims against independent sources rather than against the model’s own account of itself.',
+               'As AI systems take on more consequential tasks, the gap between how they explain themselves and how they actually work becomes a question of accountability. Being able to see a model’s reasoning is valuable only if what we see is true. Until we can tell the difference reliably, the most important part of any explanation may be the part it leaves out.']),
 ]
-
 
 def talk_card(t):
     a, w, c = t["title"]
@@ -165,16 +155,16 @@ def talk_card(t):
     status = "upcoming" if end > datetime.now(timezone.utc) else "past"
     cls = "lime" if status == "upcoming" else "blue"   # upcoming: lime on a light card; past: blue on a light card
     more = "".join(f"<p>{escape(p)}</p>" for p in t["more"])
-    act = f'<p class="act-up"><a class="btn dark" href="{REGISTER}">Sign up for this talk</a></p>'
+    act = f'<p class="act-up"><a class="btn dark" href="{REGISTER}">Sign up</a></p>'
     photo = f'<figure class="ph"><img src="assets/{t["img"]}" alt="Portrait of {t["name"]}" style="object-position:{t["pos"]}" loading="lazy"></figure>'
     return f'''      <li class="card talk {status}" data-type="talk" data-kind="{"up" if status == "upcoming" else "past"}" data-start="{t["iso"]}">
         <div class="cbody">
           {det(cls, "Upcoming talk" if status == "upcoming" else "Past talk", photo, on=True)}
           <p class="who"><span class="nm">{t["name"]}</span><span class="af">{t["aff"]}</span></p>
-          <div class="when"><time datetime="{t["iso"]}">{t["day"]}</time><span>Thursday<br>4:00–5:15 pm ET<br>ISEC 102</span></div>
+          <div class="when"><time datetime="{t["iso"]}">{t["day"]}</time><span>Online</span></div>
           <h3><button type="button" class="open" aria-haspopup="dialog">{title}</button></h3>
           <p class="ds" hidden>{t["desc"]}</p>   <!-- talk cards stay short: the description shows only in the opened sheet -->
-          <a class="btn cue" href="{REGISTER}" data-href="{REGISTER}">{"Sign up" if status == "upcoming" else "Read"}</a>
+          <div class="cues"><a class="btn cue signup" href="{REGISTER}"{"" if status == "upcoming" else " hidden"}>Sign up</a><span class="btn cue read" aria-hidden="true">Read</span></div>   <!-- upcoming: Sign up + Read; past: Read -->
         </div>
         <div class="more" hidden>{more}<p class="bio"><b>About the speaker.</b> {escape(t["bio"])}</p>{act}</div>
       </li>'''
@@ -194,6 +184,10 @@ def post_card(p):
       </li>'''
 
 
+# the lock-up: "AI and Humanity" | Northeastern University (side by side, after a thin vertical rule).
+# The university's name is set in EB Garamond as a STAND-IN for Northeastern's wordmark; use the official file once approved.
+LOCKUP = f'AI and {script("humanity")}<span class="lk-rule" aria-hidden="true"></span><span class="lk-neu">Northeastern<br>University</span>'
+
 nxt = TALKS[0]
 nxt_title = nxt["title"][0] + (word(*nxt["title"][1]) if nxt["title"][1] else "") + nxt["title"][2]
 NAV = [("about", "#top", "About", "lime"), ("events", "#events", "Talks and articles", "blue"), ("join", "#join", "Become a part", "magenta")]
@@ -206,9 +200,9 @@ html = f'''<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI and Humanity · Speaker Series</title>
-<meta name="description" content="A Thursday speaker series at Northeastern University on how AI changes learning, work and judgement. Free and open to all, in ISEC 102 and online.">
+<meta name="description" content="A weekly online speaker series and paper club from the HCXAI Lab at Northeastern University, on making AI explainable, accountable and responsible. Free and open to all.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Saira:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@400;500;600&family=Archivo:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=EB+Garamond:wght@600&family=Saira:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@400;500;600&family=Archivo:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Serif&display=swap">
 <link rel="stylesheet" href="kit/aih.css?v={VER}">
 <link rel="stylesheet" href="site.css?v={VER}">
 <link rel="stylesheet" href="header.css?v={VER}">
@@ -220,7 +214,7 @@ html = f'''<!doctype html>
 
 <header class="head" id="head">
   <div class="bar">
-    <a class="lock" href="#top" aria-label="AI and Humanity, back to top">AI and {script("humanity")}</a>
+    <a class="lock" href="#top" aria-label="AI and Humanity, Northeastern University, back to top">{LOCKUP}</a>
     <nav aria-label="Main"><ul>{nav}</ul></nav>
   </div>
 </header>
@@ -231,13 +225,13 @@ html = f'''<!doctype html>
     <div class="intro">
       <h1 id="h-first" class="vh">AI and Humanity, a speaker series at Northeastern University</h1>
       <div class="desc rise">
-        <p>AI and Humanity is a speaker series at Northeastern University about how artificial intelligence is changing the way people learn, work and are judged, and what we can do about it. Each session brings one researcher, lawyer or practitioner to argue a single question in public, followed by open questions from the room.</p>
-        <p>Talks run on Thursdays in term, 4:00–5:15 pm ET, in ISEC 102, 805 Columbus Avenue, Boston, and online. Every session is free and open to everyone. The series is organised by the HCXAI Lab at Northeastern University.</p>
+        <p>AI and Humanity is a speaker series and paper club from the Human-Centered Explainable AI (HCXAI) Lab at Northeastern University. It works in the space between people and AI: how to make AI systems explainable, accountable and responsible, so that people who aren’t at the table do not end up on the menu.</p>
+        <p>Talks and the paper club run online every week. Each session brings one researcher or practitioner to argue a single question in the open, followed by questions from everyone taking part. Every session is free and open to all.</p>
       </div>
       <!-- the next session: one line, in the upcoming-talk card's style (light card, lime box and caption round the photo) -->
       <div class="next rise" id="next" data-start="{nxt["iso"]}">
         {det("lime", "Upcoming talk", f'<img src="assets/{nxt["img"]}" alt="" style="object-position:{nxt["pos"]}">', on=True)}
-        <div class="nbody"><p class="nt">{nxt_title}</p><p class="nn">{nxt["name"]} · {nxt["day"]} · 4:00 pm ET</p></div>
+        <div class="nbody"><p class="nt">{nxt_title}</p><p class="nn">{nxt["name"]} · {nxt["day"]} · Online</p></div>
         <a class="btn cue" href="{REGISTER}">Sign up</a>
       </div>
     </div>
@@ -282,15 +276,46 @@ html = f'''<!doctype html>
 
 <footer class="foot">
   <div class="fline wrap">
-    <a class="lock sm" href="#top">AI and {script("humanity")}</a>
-    <span>Organised by HCXAI Lab at Northeastern University · ISEC 102, Boston</span>
+    <a class="lock sm" href="#top" aria-label="AI and Humanity, Northeastern University, back to top">{LOCKUP}</a>
+    <span>Organised by the HCXAI Lab at Northeastern University · Online, every week</span>
   </div>
 </footer>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
-  <form method="dialog" class="sheet-top"><button class="btn sheet-x" aria-label="Close">Close</button></form>   <!-- always in reach while reading -->
   <div class="sheet-in" id="sheet-in"></div>
   <form method="dialog"><button class="btn ghost close">Close</button></form>
+</dialog>
+
+<!-- "Become a part" buttons: until their real pages exist, each one opens this small notice in its card's colour -->
+<dialog class="sheet wip" id="wip" aria-labelledby="wip-title">
+  <div class="wip-in">
+    <span class="tab" id="wip-tab"></span>
+    <h2 id="wip-title">Work in progress</h2>
+    <p id="wip-text">This part of the series is still being set up. Check back soon.</p>
+    <form method="dialog"><button class="btn wip-close">Close</button></form>
+  </div>
+</dialog>
+
+<!-- sign-up: name, affiliation, email, with a reminder of the talk; on success a lime detection box draws and a check appears.
+     DRAFT: nothing is saved or sent yet; connect a form service (see site.js, submitSignup) before this goes live. -->
+<dialog class="sheet signup" id="signup" aria-labelledby="su-title">
+  <form class="su-form" id="su-form" novalidate>
+    <span class="tab lime">Upcoming talk</span>
+    <h2 id="su-title">Sign up</h2>
+    <p class="su-talk" id="su-talk"></p>
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Affiliation<input name="affiliation" autocomplete="organization" required placeholder="University, organisation, or independent"></label>
+    <label>Email<input name="email" type="email" autocomplete="email" inputmode="email" required></label>
+    <p class="su-err" id="su-err" role="alert" hidden>Please fill in your name, affiliation and a valid email.</p>
+    <div class="su-actions"><button class="btn su-go" type="submit">Sign up</button><button class="btn su-cancel" type="button" value="cancel">Cancel</button></div>
+  </form>
+  <div class="su-done" id="su-done" hidden>
+    <div class="su-check" aria-hidden="true"><span class="det on" data-class="lime" data-label="Signed up"><i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>
+      <svg viewBox="0 0 64 64"><path d="M16 33 L27 44 L48 21"/></svg></span></div>
+    <h2>You’re signed up</h2>
+    <p class="su-talk" id="su-when"></p>
+    <form method="dialog"><button class="btn su-close">Close</button></form>
+  </div>
 </dialog>
 
 <script src="engine/land-mask.js?v={VER}"></script>

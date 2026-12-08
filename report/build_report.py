@@ -124,10 +124,10 @@ PAGES.append(("bg-5.jpg", line(9, [[-40, 890], [250, 890], [430, 966], [860, 966
     <p>The fixes are known: give auditors access, separate payment from judgement, and make the results public. The open question is whether regulators will write them into the rules before audits settle into routine.</p>
   </div>
   <div class="about">
-    {det("blue", "About the series", '<p>AI and Humanity is a speaker series at Northeastern University about how artificial intelligence is changing the way people learn, work and are judged. Each session brings one researcher, lawyer or practitioner to argue a single question in public, followed by open questions from the room. The series is organised by the HCXAI Lab.</p>', tag="div")}
+    {det("blue", "About the series", '<p>AI and Humanity is a speaker series and paper club from the Human-Centered Explainable AI (HCXAI) Lab at Northeastern University, on making AI systems explainable, accountable and responsible. Talks and the paper club run online every week, free and open to all.</p>', tag="div")}
     {det("red", "About this brief", '<p>This brief follows Mei Lin Tran’s talk “Auditing the auditors” on 12 November. It is a design study after the layout of Stanford HAI issue briefs; names, figures and text are sample content.</p>', tag="div")}
   </div>
-  <p class="contact"><b>AI and Humanity</b> · ISEC 102, 805 Columbus Avenue, Boston · Thursdays in term, 4:00–5:15 pm ET</p>'''))
+  <p class="contact"><b>AI and Humanity</b> · HCXAI Lab, Northeastern University · Online, every week</p>'''))
 
 pages = "\n".join(f'''<section class="page">
   <img class="bgimg" src="assets/{bg}" alt="">   <!-- a real image, so it always prints -->
@@ -169,6 +169,7 @@ html = f'''<!doctype html>
   .pno {{ font-weight:600; color:var(--ink); }}
 
   /* headings and text */
+  .page:is(:nth-child(2),:nth-child(3),:nth-child(5)) .ht {{ right:auto; background:#FFFFFF; border-radius:12px; padding:10px 18px 12px; margin-left:-18px; }}
   .ht {{ position:absolute; left:56px; right:56px; top:104px; margin:0; font:500 34px/1.08 var(--title); letter-spacing:-.03em; }}
   .h-sm {{ margin:0 0 10px; font:500 21px/1.1 var(--title); letter-spacing:-.02em; }}
   .cols {{ column-count:2; column-gap:30px; font:400 12.6px/1.58 var(--body); }}
@@ -187,7 +188,7 @@ html = f'''<!doctype html>
   .deck {{ margin:18px 0 14px; font:italic 400 18px/1.42 var(--body); }}
   .by {{ margin:0; font:500 13px/1.3 var(--title); }}
   .takeaways {{ position:absolute; right:56px; width:204px; top:548px; }}
-  .takeaways .det {{ display:block; background:rgba(247,248,244,.42); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-radius:4px; padding:14px 14px 4px; }}
+  .takeaways .det {{ display:block; background:#FFFFFF; border-radius:4px; padding:14px 14px 4px; }}
   .takeaways ul {{ list-style:none; margin:0; padding:0; font:400 12px/1.45 var(--body); }}
   .takeaways li {{ padding:0 0 10px; margin:0 0 10px; border-bottom:1px dashed rgba(14,26,16,.25); }}
   .takeaways li:last-child {{ border:0; margin:0; }}
@@ -195,7 +196,7 @@ html = f'''<!doctype html>
   .cover-lead b {{ font-weight:600; }}
 
   /* 2 · the problem */
-  .page:nth-child(2) .cols {{ position:relative; margin:0 56px;  }}
+  .page:nth-child(2) .cols {{ position:relative; margin:0 56px; background:#FFFFFF; border-radius:14px; padding:18px 22px 8px; box-sizing:border-box; }}
   .page:nth-child(2) .cols:first-of-type {{ margin-top:170px; }}
   .quote {{ margin:26px 112px 30px; }}
   .quote .det {{ display:block; background:#173B12; color:#F7F8F4; border-radius:4px; padding:22px 26px; }}
@@ -203,30 +204,30 @@ html = f'''<!doctype html>
 
   /* 3 · the gap */
   .stats {{ position:absolute; left:56px; right:56px; top:234px; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }}
-  .stat {{ background:rgba(247,248,244,.42); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-radius:16px; padding:34px 18px 16px; }}
+  .stat {{ background:#FFFFFF; border-radius:16px; padding:34px 18px 16px; }}
   .stat .det {{ display:block; margin:0 6px; }}
   .stat .det b {{ display:block; font:500 64px/1 var(--card); letter-spacing:-.04em; padding:6px 8px; }}
   .stat p {{ margin:14px 6px 0; font:400 12px/1.4 var(--body); }}
-  .gap-text {{ position:absolute; left:56px; right:56px; top:574px;  }}
+  .gap-text {{ position:absolute; left:56px; right:56px; top:574px; background:#FFFFFF; border-radius:14px; padding:18px 22px 8px; box-sizing:border-box; }}
 
   /* 4 · recommendations */
   .rec-h {{ top:236px; }}
   .intro {{ position:absolute; left:56px; width:520px; top:290px; margin:0; font:italic 400 15px/1.45 var(--body); }}
   .recs {{ position:absolute; left:56px; right:56px; top:368px; display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }}
   .rec:nth-child(2) {{ background:#173B12 !important; color:#F7F8F4; }}
-  .rec {{ background:rgba(247,248,244,.45); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-radius:18px; padding:16px 16px 18px; position:relative; }}
+  .rec {{ background:#FFFFFF; border-radius:18px; padding:16px 16px 18px; position:relative; }}
   .rec .rtab {{ display:none; }}
   .rec .det {{ display:block; margin:30px 8px 14px; }}
   .rec h3 {{ margin:0; padding:6px 4px 4px; font:500 23px/1.12 var(--card); letter-spacing:-.025em; }}
   .rec h3 .script {{ --k:1.25; }}
   .rec p {{ margin:0 2px; font:400 12px/1.5 var(--body); }}
-  .after-recs {{ position:absolute; left:56px; right:56px; top:690px;  }}
+  .after-recs {{ position:absolute; left:56px; right:56px; top:690px; background:#FFFFFF; border-radius:14px; padding:18px 22px 8px; box-sizing:border-box; }}
 
   /* 5 · conclusion */
-  .concl {{ position:absolute; left:56px; width:560px; top:166px; font:400 15px/1.55 var(--body);  }}
+  .concl {{ position:absolute; left:56px; width:560px; top:166px; font:400 15px/1.55 var(--body); background:#FFFFFF; border-radius:14px; padding:18px 22px 8px; box-sizing:border-box; }}
   .about {{ position:absolute; left:56px; right:56px; top:470px; display:grid; grid-template-columns:1fr 1fr; gap:28px; }}
-  .about .det {{ display:block; background:rgba(247,248,244,.42); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-radius:4px; padding:16px 16px 6px; margin-top:28px; font:400 12.5px/1.5 var(--body); }}
-  .contact {{ position:absolute; left:56px; right:56px; top:740px; margin:0; font:400 12px/1.4 var(--title); }} .contact b {{ font-weight:600; }}
+  .about .det {{ display:block; background:#FFFFFF; border-radius:4px; padding:16px 16px 6px; margin-top:28px; font:400 12.5px/1.5 var(--body); }}
+  .contact {{ position:absolute; left:56px; right:auto; top:740px; margin:0; background:#FFFFFF; border-radius:10px; padding:10px 16px; font:400 12px/1.4 var(--title); }} .contact b {{ font-weight:600; }}
 
   /* detection-box captions a touch smaller on paper */
   .det::after {{ font-size:12px; }}

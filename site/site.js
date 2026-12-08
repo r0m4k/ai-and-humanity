@@ -54,19 +54,13 @@
       c.dataset.kind = past ? "past" : "up"; c.dataset.t = start;
       c.classList.toggle("past", past); c.classList.toggle("upcoming", !past);
       d.dataset.label = past ? "Past talk" : "Upcoming talk"; d.dataset.class = past ? "blue" : "lime";
-      /* the card's button: "Sign up" (to registration) while upcoming; once past, "Read" (opens the card) */
-      var cue = c.querySelector(".cue");
-      if (past) { cue.textContent = "Read"; cue.removeAttribute("href"); cue.setAttribute("aria-hidden", "true"); }
-      else { cue.textContent = "Sign up"; cue.setAttribute("href", cue.dataset.href); cue.removeAttribute("aria-hidden"); }
+      /* the card's buttons: "Sign up" (to registration) and "Read" (opens the card) while upcoming; once past, only "Read" */
+      var su = c.querySelector(".cue.signup"); if (su) su.hidden = past;
     });
   }
-  function order() {
-    cards.sort(function (a, b) {
-      var ua = a.dataset.kind === "up", ub = b.dataset.kind === "up";
-      if (ua !== ub) return ua ? -1 : 1;
-      return ua ? a.dataset.t - b.dataset.t : b.dataset.t - a.dataset.t;
-    }).forEach(function (c) { wall.appendChild(c); });
-  }
+  /* the wall keeps the order it is written in (build_site.py): talk, article, talk, article */
+  var seq = cards.slice();
+  function order() { seq.forEach(function (c) { wall.appendChild(c); }); }
   var MATCH = { all: function () { return true; },
     up: function (c) { return c.dataset.type === "talk" && c.dataset.kind === "up"; },
     past: function (c) { return c.dataset.type === "talk" && c.dataset.kind === "past"; },
@@ -121,18 +115,22 @@
   /* ---- a card opened: the whole card is clickable; the title is the keyboard button ---- */
   var sheet = document.getElementById("sheet"), sin = document.getElementById("sheet-in");
   function openCard(c) {
+    current = c;
     sin.innerHTML = "";
     var media = c.querySelector(".ph");
-    if (media) { var m = media.cloneNode(true); m.classList.remove("art"); var fc = m.querySelector("figcaption"); if (fc) fc.remove(); sin.appendChild(m); }
+    /* the opened sheet is text only: no photograph */
     var dt = c.querySelector(".cbody>.det"), tab = document.createElement("span");   /* the card's box label, as a tag */
+    sheet.dataset.c = dt.dataset.class;   /* the sheet's buttons take the card's colour: lime upcoming, blue past, magenta article */
     tab.className = "tab " + dt.dataset.class; tab.textContent = dt.dataset.label; tab.style.margin = "0"; tab.style.borderRadius = "8px"; sin.appendChild(tab);
     var h = document.createElement("h2"); h.id = "sheet-title"; h.innerHTML = c.querySelector("h3 .open").innerHTML; sin.appendChild(h);
     ["who", "when", "meta"].forEach(function (k) { var e = c.querySelector("." + k); if (e) sin.appendChild(e.cloneNode(true)); });
     var d = document.createElement("p"); d.textContent = c.querySelector(".ds").textContent; sin.appendChild(d);
     [].slice.call(c.querySelector(".more").children).forEach(function (e) { if (e.classList.contains("act-up") && c.dataset.kind === "past") return; sin.appendChild(e.cloneNode(true)); });
-    if (media && media.querySelector("figcaption")) { var cr = document.createElement("p"); cr.className = "meta"; cr.textContent = "Picture: " + media.querySelector("figcaption").textContent; sin.appendChild(cr); }
+    if (false && media && media.querySelector("figcaption")) { var cr = document.createElement("p"); cr.className = "meta"; cr.textContent = "Picture: " + media.querySelector("figcaption").textContent; sin.appendChild(cr); }
     [].forEach.call(sin.querySelectorAll("[data-close]"), function (a) { a.addEventListener("click", function () { sheet.close(); }); });
     if (sheet.showModal) sheet.showModal(); else sheet.setAttribute("open", "");
+    /* focus the text, not the first button, so no button looks pressed when a card opens */
+    sin.setAttribute("tabindex", "-1"); sin.focus({ preventScroll: true });
     sheet.scrollTop = 0;
   }
   cards.forEach(function (c) { c.addEventListener("click", function (e) { if (!e.target.closest("a[href]")) openCard(c); }); });
@@ -142,22 +140,86 @@
     var c = cards.filter(function (x) { return x.dataset.start === nextEl.dataset.start; })[0]; if (c) openCard(c); });
   sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.close(); });
 
+  /* ---- sign-up: every "Sign up" for an upcoming talk opens a short form with a reminder of the talk ---- */
+  var su = document.getElementById("signup"), suForm = document.getElementById("su-form"), suDone = document.getElementById("su-done"),
+      suErr = document.getElementById("su-err"), current = null;
+  function talkInfo(c) {
+    var nm = c.querySelector(".who .nm"), when = c.querySelector(".when span"), day = c.querySelector(".when time");
+    return { title: c.querySelector("h3 .open").innerHTML, speaker: nm ? nm.textContent : "", day: day ? day.textContent : "",
+             when: when ? when.innerHTML.split("<br>").map(function (t) { return t.trim(); }).join(" · ") : "" };
+  }
+  function openSignup(c) {
+    if (!c) return; var t = talkInfo(c);
+    document.getElementById("su-title").innerHTML = t.title;
+    document.getElementById("su-talk").textContent = t.speaker + " · " + t.day + " · " + t.when;
+    document.getElementById("su-when").textContent = "See you online on " + t.day + ".";
+    suForm.hidden = false; suDone.hidden = true; suErr.hidden = true; su.classList.remove("done");
+    if (sheet.open) sheet.close();
+    if (su.showModal) su.showModal(); else su.setAttribute("open", "");
+    suForm.querySelector("input").focus({ preventScroll: true });
+  }
+  /* DRAFT: the details are not saved or sent anywhere yet. Connect a form service here (e.g. a Google Form, Formspree,
+     or the HCXAI Lab's own endpoint) and only show the check once it confirms. */
+  function submitSignup(data) { return Promise.resolve(data); }
+  suForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!suForm.checkValidity()) { suErr.hidden = false; var bad = suForm.querySelector(":invalid"); if (bad) bad.focus(); return; }
+    suErr.hidden = true;
+    submitSignup(Object.fromEntries(new FormData(suForm))).then(function () {
+      suForm.hidden = true; suDone.hidden = false; requestAnimationFrame(function () { su.classList.add("done"); });
+      suForm.reset();
+    });
+  });
+  suForm.querySelector(".su-cancel").addEventListener("click", function () { su.close(); });
+  su.addEventListener("click", function (e) { if (e.target === su) su.close(); });
+  /* ---- "Become a part": every button opens a "Work in progress" notice, in the colour of its card ---- */
+  var wip = document.getElementById("wip");
+  document.querySelectorAll(".ways .way a.btn").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      var way = a.closest(".way"), cls = way.dataset.class, det = way.querySelector(".det");
+      var tab = document.getElementById("wip-tab"); tab.className = "tab " + cls; tab.textContent = det ? det.dataset.label : "";
+      document.getElementById("wip-text").textContent = "“" + a.textContent.trim() + "” is still being set up. Check back soon.";
+      wip.dataset.c = cls;
+      if (wip.showModal) wip.showModal(); else wip.setAttribute("open", "");
+      wip.querySelector(".wip-in").setAttribute("tabindex", "-1"); wip.querySelector(".wip-in").focus({ preventScroll: true });
+    });
+  });
+  wip.addEventListener("click", function (e) { if (e.target === wip) wip.close(); });
+  function cardFor(start) { return cards.filter(function (x) { return x.dataset.start === start; })[0]; }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest(".cue.signup, .next .btn.cue, #sheet .act-up a"); if (!a) return;
+    e.preventDefault(); e.stopPropagation();
+    var c = a.closest(".card") || (a.closest(".next") ? cardFor(nextEl.dataset.start) : current);
+    openSignup(c);
+  }, true);
+
   /* ---- loop ---- */
   var raf = 0;
   addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; globe(); header(); }); }, { passive: true });
   /* on wide screens the globe sits under the "AI and Humanity" lock-up: its centre lines up with the lock-up's centre,
      but it never goes past the page gutter */
   var lock = document.querySelector(".head .lock");
-  function alignGlobe() {
+  /* Always measured against the lock-up at its full (unscrolled) size: once you scroll, the lock-up shrinks into the
+     slim bar, and aligning to that smaller size moved the globe left. The width is scaled back up from the current font
+     size, so the globe's place depends only on the window width and never shifts while scrolling. */
+  var alignedFor = 0;
+  function alignGlobe(force) {
+    if (!force && innerWidth === alignedFor) return;      /* height-only resizes (phone toolbars, our own resize events) change nothing */
+    alignedFor = innerWidth;
     stage.style.translate = "";
     if (innerWidth < 861 || !lock) return;
     var l = lock.getBoundingClientRect(), r = stage.getBoundingClientRect();
-    var dx = (l.left + l.width / 2) - (r.left + r.width / 2);
+    var fsNow = parseFloat(getComputedStyle(lock).fontSize) || 1, fsFull = Math.min(46, Math.max(30, innerWidth * .034));
+    var rule = lock.querySelector(".lk-rule"), partW = rule ? rule.getBoundingClientRect().left - l.left : l.width;   /* centre under "AI and Humanity", not the university's name beside it */
+    var fullWidth = partW * fsFull / fsNow;
+    var dx = (l.left + fullWidth / 2) - (r.left + r.width / 2);
     dx = Math.max(dx, 16 - r.left);                       /* keep the left edge on screen */
     stage.style.translate = Math.round(dx) + "px 0";
   }
-  alignGlobe();
-  addEventListener("load", alignGlobe);
+  alignGlobe(true);
+  addEventListener("load", function () { alignGlobe(true); });
+  if (document.fonts) document.fonts.ready.then(function () { alignGlobe(true); });   /* the lock-up's width changes once its font has loaded */
   addEventListener("resize", function () { requestAnimationFrame(function () { alignGlobe(); globe(); sizeCards(); }); });
   addEventListener("load", sizeCards);   /* once the fonts and images have settled */
   globe(); setFilter("all");

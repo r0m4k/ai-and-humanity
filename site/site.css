@@ -106,16 +106,17 @@ html{background:#c9dcb8}
 .meta{font-size:14px;font-weight:600;opacity:.8}
 /* "Read more": a button that plays its line-to-box animation while the card is hovered, in the card's caption colour */
 .card{--c:var(--det-lime)}.card.past{--c:var(--det-blue)}.card.post{--c:var(--det-magenta)}
+.sheet[data-c=lime]{--c:var(--det-lime)}.sheet[data-c=blue]{--c:var(--det-blue)}.sheet[data-c=magenta]{--c:var(--det-magenta)}
 .btn.cue{align-self:flex-start;margin-top:auto;margin-left:12px;font-size:16px;font-weight:600;color:inherit}
+.cues{display:flex;align-items:center;gap:30px;margin-top:auto}.cues .btn.cue{margin-top:0}.cues [hidden]{display:none}   /* Sign up and Read side by side; hovering the card animates Read, Sign up animates on its own */
 .mail{font-weight:600}
 
 /* ---- the sheet: a card opened ---- */
-.sheet{width:min(760px,94vw);max-height:90vh;border:0;border-radius:24px;padding:0;background:var(--surface);color:var(--ink);overflow:auto}
+.sheet{width:min(760px,94vw);max-height:90vh;border:0;border-radius:24px;padding:0;background:var(--surface);color:var(--ink);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}   /* scrolls up and down only */
+.sheet-in{min-width:0;overflow-wrap:anywhere}.sheet-in>*{max-width:100%}
+.sheet:focus,.sheet-in:focus{outline:none}   /* the hover frame of Close stays inside the sheet, so nothing pokes out sideways */
 .sheet::backdrop{background:rgba(11,26,7,.45)}
 /* a Close that stays at the top while the sheet scrolls; the page behind does not scroll */
-.sheet-top{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;height:0;overflow:visible}
-.sheet-top .sheet-x{margin:12px 14px 0 0;padding:7px 14px 12px;font-size:15px;font-weight:600;background:var(--surface);border-radius:10px}
-.sheet-top .sheet-x::after{left:14px;right:14px;bottom:4px}
 html:has(.sheet[open]){overflow:hidden}
 .sheet-in{padding:clamp(20px,3vw,36px);display:grid;gap:16px}
 .sheet-in .ph{aspect-ratio:16/9;overflow:hidden;border-radius:14px}
@@ -214,9 +215,9 @@ body::after{display:none}   /* the ground draws its own fine, still grain */
   /* leaving: handles go, the top opens, the sides sink; then the line narrows, turns black and rises */
   transition:--bx-h .1s ease 0s,--bx-x .14s ease .06s,--bx-y .18s ease .2s}
 /* hover: 1 drop (black, same width) → 2 widen and colour → 3 sides → 4 top → handles */
-:is(.btn,.filters button,.empty button):is(:hover,:focus-visible,:active,[aria-pressed="true"])::after,.det.on>.btn::after,.card:is(:hover,:focus-within) .btn.cue::after,.way:is(:hover,:focus-within) .btn.cue::after,.next:is(:hover,:focus-within) .btn.cue::after{bottom:0;left:-12px;right:-12px;height:2px;background:var(--c,var(--det-blue));
+:is(.btn,.filters button,.empty button):is(:hover,:focus-visible,:active,[aria-pressed="true"])::after,.det.on>.btn::after,.card:is(:hover,:focus-within):not(:has(.signup:hover)) .btn.cue:not(.signup)::after,.way:is(:hover,:focus-within) .btn.cue::after,.next:is(:hover,:focus-within) .btn.cue::after{bottom:0;left:-12px;right:-12px;height:2px;background:var(--c,var(--det-blue));
   transition:bottom .15s var(--ease) 0s,left .18s var(--ease) .15s,right .18s var(--ease) .15s,background-color .18s ease .15s,height .18s ease .15s}
-:is(.btn,.filters button,.empty button):is(:hover,:focus-visible,:active,[aria-pressed="true"])::before,.det.on>.btn::before,.card:is(:hover,:focus-within) .btn.cue::before,.way:is(:hover,:focus-within) .btn.cue::before,.next:is(:hover,:focus-within) .btn.cue::before{--bx-y:1;--bx-x:1;--bx-h:8px;
+:is(.btn,.filters button,.empty button):is(:hover,:focus-visible,:active,[aria-pressed="true"])::before,.det.on>.btn::before,.card:is(:hover,:focus-within):not(:has(.signup:hover)) .btn.cue:not(.signup)::before,.way:is(:hover,:focus-within) .btn.cue::before,.next:is(:hover,:focus-within) .btn.cue::before{--bx-y:1;--bx-x:1;--bx-h:8px;
   transition:--bx-y .2s ease .33s,--bx-x .18s ease .53s,--bx-h .14s ease .71s}
 :is(.btn,.filters button,.empty button):focus-visible{outline:none}
 /* a button inside a .det: the det's own box, handles and caption step aside; a button shows only its own box */
@@ -261,3 +262,40 @@ html[data-caps-ui] .btn,html[data-caps-ui] .filters button{text-transform:upperc
 .filters button[data-f=all]::after{left:13px;right:13px}
 .filters button[data-f=all]:is(:hover,:focus-visible,:active,[aria-pressed="true"])::after{left:1px;right:1px}
 .filters button[data-f=all]::before{inset:-4px -3px}
+
+/* ---- sign-up (site.js): a small sheet with a talk reminder; success draws a lime detection box with a check ---- */
+dialog.signup{width:min(460px,94vw)}   /* dialog only: the card buttons also carry .signup */
+.su-form,.su-done{padding:clamp(22px,3vw,32px);display:grid;gap:14px}
+.su-form[hidden],.su-done[hidden],.su-err[hidden]{display:none}
+.su-form h2,.su-done h2{margin:0;font:500 clamp(26px,3vw,32px)/1.1 var(--sans);letter-spacing:-.03em}
+.su-talk{margin:0;font-size:15px;line-height:1.45;color:#33463a}
+.su-form label{display:grid;gap:6px;font:600 14px/1.2 var(--sans)}
+.su-form input{font:400 16px/1.3 var(--sans);padding:12px 14px;border:1.5px solid rgba(14,26,16,.22);border-radius:10px;background:#fff;color:var(--ink);width:100%;box-sizing:border-box}
+.su-form input:focus{outline:2px solid var(--det-lime);outline-offset:1px;border-color:transparent}
+.su-form input::placeholder{color:#8a978e}
+.su-err{margin:0;font-size:14px;color:#b4261c}
+.su-actions{display:flex;gap:30px;align-items:center;margin-top:6px;padding-left:12px}
+dialog.signup{--c:var(--det-lime)}
+.su-done{justify-items:start}
+.su-check{padding:34px 14px 14px}
+.su-check .det{width:72px;height:72px;display:block}
+.su-check svg{width:72px;height:72px;display:block}
+.su-check path{fill:none;stroke:var(--det-lime);stroke-width:7;stroke-linecap:square;stroke-linejoin:miter;stroke-dasharray:60;stroke-dashoffset:60}
+dialog.signup.done .su-check path{transition:stroke-dashoffset .45s var(--ease) .55s;stroke-dashoffset:0}
+.su-check .det::before{clip-path:inset(0 100% 100% 0)}.su-check .det::after,.su-check .det>.h{opacity:0}
+dialog.signup.done .su-check .det::before{clip-path:inset(0 0 0 0)}dialog.signup.done .su-check .det::after,dialog.signup.done .su-check .det>.h{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.su-check path,.su-check .det::before{transition:none}}
+
+/* ---- "Work in progress" notice for the Become a part buttons (site.js) ---- */
+dialog.wip{width:min(420px,92vw)}
+.wip-in{padding:clamp(22px,3vw,30px);display:grid;gap:12px;justify-items:start}.wip-in:focus{outline:none}
+.wip-in h2{margin:0;font:500 clamp(26px,3vw,32px)/1.1 var(--sans);letter-spacing:-.03em}
+.wip-in p{margin:0;font-size:16px;line-height:1.5}
+.wip-in form{margin-top:6px;padding-left:12px}
+.tab.red{background:var(--det-red)}
+dialog.wip[data-c=lime]{--c:var(--det-lime)}dialog.wip[data-c=blue]{--c:var(--det-blue)}dialog.wip[data-c=magenta]{--c:var(--det-magenta)}dialog.wip[data-c=red]{--c:var(--det-red)}
+
+/* the lock-up: AI and Humanity | Northeastern University (stand-in serif until the official wordmark is approved) */
+.lk-rule{display:inline-block;width:max(1px,.03em);height:1.5em;background:rgba(14,26,16,.45);margin:0 .42em 0 .36em;vertical-align:-.42em}
+
+.lk-neu{display:inline-block;vertical-align:-.12em;text-align:left;font-family:"EB Garamond",Garamond,Georgia,serif;font-weight:600;font-size:.4em;line-height:1.08;letter-spacing:.005em;color:#141414;white-space:nowrap}
