@@ -159,7 +159,7 @@
   var LOGOS = [["kaushan", "95 · Kaushan Script"], ["yellowtail", "97 · Yellowtail"], ["dafoe", "102 · Mr Dafoe"], ["arizonia", "105 · Arizonia"],
                ["bungee", "112 · Bungee Shade"], ["codystar", "130 · Codystar"], ["tron", "Tron"], ["rocket", "Rocket Rinder"]];
   var LOGO_FAM = { kaushan: "Kaushan Script", yellowtail: "Yellowtail", dafoe: "Mr Dafoe", arizonia: "Arizonia", bungee: "Bungee Shade", codystar: "Codystar", tron: "Tron", rocket: "Rocket Rinder" };
-  var logo = "rocket"; try { logo = localStorage.getItem("aih-logo") || logo; } catch (e) {}
+  var logo = "rocket"; try { logo = localStorage.getItem("aih-logo2") || logo; } catch (e) {}
   if (!LOGOS.some(function (l) { return l[0] === logo; })) logo = "rocket";
   var lg = seg(row(po, "Humanity in the logo"), LOGOS, function (k) { logo = k; applyLogo(); }, "logo");
   lg.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:4px";
@@ -169,8 +169,8 @@
     b.innerHTML = '<span style="display:block;font:400 24px/1.1 \'' + fam + '\',cursive">Humanity</span><span style="display:block;font-size:11px;opacity:.75;margin-top:4px">' + label + '</span>';
     b.style.textAlign = "left"; b.style.padding = "9px 12px";
   });
-  function applyLogo() {
-    try { localStorage.setItem("aih-logo", logo); } catch (e) {}
+  function applyLogo(fallback) {
+    if (!fallback) try { localStorage.setItem("aih-logo2", logo); } catch (e) {}   /* a fallback is not saved as a choice */
     document.documentElement.setAttribute("data-logo", logo);
     lg.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === logo); });
     /* the logo's width changes with the font: once it has loaded, the globe re-centres under the lock-up */
@@ -180,7 +180,7 @@
   /* Rocket Rinder is not deployed (its licence forbids serving it publicly): where its file is missing, hide its button */
   function noRocket() {
     var b = lg.querySelector('button[data-k="rocket"]'); if (b) b.remove();
-    if (logo === "rocket") { logo = "kaushan"; applyLogo(); }
+    if (logo === "rocket") { logo = "kaushan"; applyLogo(true); }
   }
   /* a missing file makes the load reject (not resolve empty), so both outcomes are handled */
   if (document.fonts) document.fonts.load('24px "Rocket Rinder"', "Humanity").then(function (f) { if (!(f && f.length)) noRocket(); }, noRocket);

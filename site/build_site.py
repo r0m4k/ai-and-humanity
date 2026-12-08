@@ -208,7 +208,7 @@ html = f'''<!doctype html>
 <link rel="stylesheet" href="kit/aih.css?v={VER}">
 <link rel="stylesheet" href="site.css?v={VER}">
 <link rel="stylesheet" href="header.css?v={VER}">
-<script>document.documentElement.classList.add("js");try{{document.documentElement.setAttribute("data-logo",localStorage.getItem("aih-logo")||"rocket");document.documentElement.setAttribute("data-join",localStorage.getItem("aih-join")||"plus");document.documentElement.style.setProperty("--lk-main",localStorage.getItem("aih-lkmain")||"1.25")}}catch(e){{document.documentElement.setAttribute("data-logo","rocket")}}</script>
+<script>document.documentElement.classList.add("js");try{{document.documentElement.setAttribute("data-logo",localStorage.getItem("aih-logo2")||"rocket");document.documentElement.setAttribute("data-join",localStorage.getItem("aih-join")||"plus");document.documentElement.style.setProperty("--lk-main",localStorage.getItem("aih-lkmain")||"1.25")}}catch(e){{document.documentElement.setAttribute("data-logo","rocket")}}</script>
 </head>
 <body>
 <div class="grounds" aria-hidden="true"><canvas id="ground"></canvas><div class="scrim"></div><div class="grain" id="grain"></div></div>
