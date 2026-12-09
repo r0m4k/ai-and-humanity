@@ -95,7 +95,7 @@ INCIDENTS = [
 
 # ---- talks (sample content) ----
 TALKS = [
-    dict(id="t11", name="Dean Elizabeth Mynatt", aff="Dean, Khoury College of Computer Sciences, Northeastern University", img="speaker-elizabeth-mynatt.webp", pos="50% 22%",
+    dict(id="t11", name="Elizabeth Mynatt", aff="Dean, Khoury College of Computer Sciences, Northeastern University", img="speaker-elizabeth-mynatt.webp", pos="50% 22%",
          day="10 Dec", iso="2026-12-10T16:00:00-05:00", topic="older adults",
          title=("What counts as ", ("", "success?"), ""), plain="What counts as success?",
          desc="Voice assistants for older adults have gone from rigid commands to open conversation. How should we judge whether they actually help?",
@@ -103,7 +103,7 @@ TALKS = [
                "Dean Elizabeth Mynatt looks back on more than eight years of field research with over 100 older adults, across two completed studies with pre-LLM assistants and one ongoing study with an LLM-powered one, to trace how the team’s own idea of “success” has changed. The talk ends with open questions for anyone building or studying these systems: what should success mean when an assistant can do almost anything, and how do we measure it in the messiness of real homes?"],
          paper=("Measuring “Success” in the Transition from Pre- to Post-LLM Conversational Agents through the Lens of Interaction & Explanations for Older Adults", "Tamara Zubatiy, Niharika Mathur, Reina Chan, Srijan Pokharel, Rosemarie Santa González, Agata Rozga, Xiang Zhi Tan, Elizabeth D. Mynatt", "GROUP Companion ’27 (arXiv, 2026)", "https://arxiv.org/abs/2611.02088"),
          bio="Elizabeth Mynatt is the Dean of Khoury College of Computer Sciences at Northeastern University, which she joined in 2022 after 23 years at Georgia Tech, where she was Regents’ and Distinguished Professor. An expert in ubiquitous computing and assistive technology, she is co-PI of the NSF AI-CARING Institute, which builds AI to support older adults and their care networks. She is a member of the American Academy of Arts and Sciences and a Fellow of the ACM and AAAS."),
-    dict(id="t02", name="Professor Upol Ehsan", aff="Northeastern University", img="speaker-upol-ehsan.webp", pos="50% 3%",
+    dict(id="t02", name="Upol Ehsan", aff="Professor, Northeastern University", img="speaker-upol-ehsan.webp", pos="50% 3%",
          day="3 Dec", iso="2026-12-03T16:00:00-05:00", topic="explainability",
          title=("Explainable to ", ("script-whom", "whom?"), ""), plain="Explainable to whom?",
          desc="Opening the black box matters, but who opens it matters just as much, if not more. An introduction to human-centered explainable AI.",
