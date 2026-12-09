@@ -263,7 +263,7 @@ def post_card(p):
 
 # the lock-up: "AI and Humanity" | Northeastern University (side by side, after a thin vertical rule).
 # The university's name is set in EB Garamond as a STAND-IN for Northeastern's wordmark; use the official file once approved.
-LOCKUP = f'<span class="lk-main">AI <span class="lk-plus"><span class="j-plus">+</span><span class="j-x">×</span></span> <span class="hum">Humanity</span></span><span class="lk-neu"><span class="lk-nu">Northeastern University</span><span class="lk-kh">Khoury College of Computer Sciences</span></span>'
+LOCKUP = f'<span class="lk-main">AI <span class="lk-plus"><span class="j-plus">+</span><span class="j-x">×</span></span> <span class="hum">Humanity</span></span><span class="lk-neu"><span class="lk-nu"><span class="nu-n">N</span>ortheastern University</span><span class="lk-kh">Khoury College of Computer Sciences</span></span>'
 
 nxt = TALKS[0]
 nxt_title = nxt["title"][0] + (word(*nxt["title"][1]) if nxt["title"][1] else "") + nxt["title"][2]
