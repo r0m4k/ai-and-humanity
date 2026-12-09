@@ -39,6 +39,33 @@ def det(cls, label, inner, on=False, nolabel=False, attrs=""):
     return f'<span class="{c}" data-class="{cls}" data-label="{label}"{attrs}>{XH}{inner}</span>'
 
 
+# ---- the fields diagram: five fields on a regular pentagon round one aim ----
+# every position comes from one centre and one radius, so it mirrors exactly; the box is FW x FH units (FW = 100 = its width)
+FIELDS = [("Engineering", "What can we build?"), ("Policy &amp; Governance", "How should we govern it?"),
+          ("Responsible AI", "How do we get it right?"), ("Humanities &amp; Society", "What matters to us?"),
+          ("Design &amp; HCI", "How should we live with it?")]
+
+
+def fields_fig(FH=92, CY=49, BOX=30, HUB=14):
+    from math import cos, sin, radians
+    R = (50 - BOX / 2) / cos(radians(18))          # the side boxes sit flush with the edges
+    pts = [(50 + R * cos(radians(-90 + 72 * i)), CY + R * sin(radians(-90 + 72 * i))) for i in range(5)]
+    at = lambda x, y, k: (50 + k * (x - 50) / R, CY + k * (y - CY) / R)
+    lines = dots = lis = ""
+    for (x, y), (a, q) in zip(pts, FIELDS):
+        x0, y0 = at(x, y, HUB + 1.6)
+        lines += f'<line x1="{x0:.2f}" y1="{y0:.2f}" x2="{x:.2f}" y2="{y:.2f}"/>'
+        dots += f'<circle cx="{x0:.2f}" cy="{y0:.2f}" r=".8"/>'
+        lis += f'<li style="left:{x:.2f}%;top:{100 * y / FH:.2f}%;width:{BOX}%"><b>{a}</b><span>{q}</span></li>'
+    return (f'<figure class="fields" style="aspect-ratio:100/{FH}" aria-label="Five fields, Engineering, Policy and Governance, Responsible AI, Humanities and Society, Design and HCI, working toward a more humane future">'
+            f'<svg viewBox="0 0 100 {FH}" aria-hidden="true"><circle class="orbit" cx="50" cy="{CY}" r="{R:.2f}"/><g class="spokes">{lines}</g><g class="dots">{dots}</g></svg>'
+            f'<p class="hub" style="left:50%;top:{100 * CY / FH:.2f}%;width:{2 * HUB}%"><span class="cap">A more</span><span class="hw"><span class="hum">humane</span></span><span class="cap">future</span></p>'
+            f'<ul>{lis}</ul></figure>')
+
+
+FIELDS_FIG = fields_fig()
+
+
 # registration (sample link until the real form exists; the "Sign up" buttons go here)
 REGISTER = "https://example.org/aih-series/register"
 
@@ -315,9 +342,23 @@ html = f'''<!doctype html>
       </div>
     </div>
     <div class="gcol">
-      <div class="stage" id="stage">
-        <canvas id="globe" aria-hidden="true"></canvas>
-        <script type="application/json" id="incidents">{json.dumps(INCIDENTS)}</script>
+      <!-- a two-slide carousel: the globe of AI incidents, then the fields diagram -->
+      <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="The globe and the fields">
+        <div class="slides">
+          <div class="slide on" id="slide-0" role="group" aria-roledescription="slide" aria-label="1 of 2: AI incidents around the world">
+            <div class="stage" id="stage">
+              <canvas id="globe" aria-hidden="true"></canvas>
+              <script type="application/json" id="incidents">{json.dumps(INCIDENTS)}</script>
+            </div>
+          </div>
+          <div class="slide" id="slide-1" role="group" aria-roledescription="slide" aria-label="2 of 2: five fields toward a more humane future" inert>
+            {FIELDS_FIG}
+          </div>
+        </div>
+        <div class="car-nav">
+          <button type="button" class="car-dot" data-go="0" aria-label="Show the globe" aria-current="true"></button>
+          <button type="button" class="car-dot" data-go="1" aria-label="Show the fields diagram"></button>
+        </div>
       </div>
     </div>
   </div>

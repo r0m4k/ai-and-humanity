@@ -233,16 +233,55 @@
   function alignGlobe(force) {
     if (!force && innerWidth === alignedFor) return;      /* height-only resizes (phone toolbars, our own resize events) change nothing */
     alignedFor = innerWidth;
-    stage.style.translate = "";
+    var mover = document.getElementById("car") || stage;   /* the whole carousel moves, so both slides line up */
+    mover.style.translate = "";
     if (innerWidth < 861 || !lock) return;
     /* the globe sits midway between the window's left edge and the text: equal space on both sides of the disc */
-    var r = stage.getBoundingClientRect(), intro = document.querySelector(".first-in .intro");
+    var r = mover.getBoundingClientRect(), intro = document.querySelector(".first-in .intro");
     if (!intro) return;
     var D = r.width * 0.86, T = intro.getBoundingClientRect().left;   /* 0.86 = the disc's share of the canvas (globe.js "fill") */
     var dx = (T - D) / 2 - (r.left + (r.width - D) / 2);
-    stage.style.translate = Math.round(dx) + "px 0";
+    mover.style.translate = Math.round(dx) + "px 0";
   }
   alignGlobe(true);
+
+  /* ---- the carousel: globe and diagram; arrows, dots, arrow keys and a swipe ---- */
+  (function () {
+    var car = document.getElementById("car"); if (!car) return;
+    var slides = car.querySelectorAll(".slide"), dots = car.querySelectorAll(".car-dot"), cur = 0;
+    function go(i) {
+      i = (i + slides.length) % slides.length; if (i === cur) return;
+      slides.forEach(function (s, k) {
+        s.classList.toggle("on", k === i); s.classList.toggle("left", k < i);
+        if (k === i) s.removeAttribute("inert"); else s.setAttribute("inert", "");
+      });
+      dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); });
+      cur = i;
+    }
+    /* turns on its own every 10 seconds; holds while the pointer or focus is on it; picking a slide restarts the 10 seconds */
+    var timer = null, held = false;
+    function tick() { clearInterval(timer); if (!still) timer = setInterval(function () { if (!held && !document.hidden) go(cur + 1); }, 10000); }
+    car.addEventListener("pointerenter", function () { held = true; });
+    car.addEventListener("pointerleave", function () { held = false; });
+    car.addEventListener("focusin", function () { held = true; });
+    car.addEventListener("focusout", function () { held = false; });
+    function pick(i) { go(i); tick(); }
+    tick();
+    car.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.go != null) pick(+b.dataset.go);
+    });
+    car.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { pick(cur + 1); e.preventDefault(); }
+      if (e.key === "ArrowLeft") { pick(cur - 1); e.preventDefault(); }
+    });
+    var x0 = null, box = car.querySelector(".slides");
+    box.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    box.addEventListener("pointerup", function (e) {
+      if (x0 == null) return; var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) pick(cur + (dx < 0 ? 1 : -1));
+    });
+  })();
   window.AIHAlignGlobe = function () { alignGlobe(true); };   /* the Logo menu changes the lock-up's width */
   addEventListener("load", function () { alignGlobe(true); });
   if (document.fonts) document.fonts.ready.then(function () { alignGlobe(true); });   /* the lock-up's width changes once its font has loaded */

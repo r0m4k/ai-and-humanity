@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:wght@600&family=Saira:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@400;500;600&family=Archivo:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Serif&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Yellowtail&family=Mr+Dafoe&family=Arizonia&family=Bungee+Shade&family=Codystar&display=swap">   <!-- the logo fonts, also used for the single script word in each title -->
-<link rel="stylesheet" href="kit/aih.css?v=1796826863">
-<link rel="stylesheet" href="site.css?v=1796826863">
-<link rel="stylesheet" href="header.css?v=1796826863">
+<link rel="stylesheet" href="kit/aih.css?v=1796836766">
+<link rel="stylesheet" href="site.css?v=1796836766">
+<link rel="stylesheet" href="header.css?v=1796836766">
 <script>document.documentElement.classList.add("js");try{document.documentElement.setAttribute("data-logo",localStorage.getItem("aih-logo2")||"rocket");document.documentElement.setAttribute("data-join",localStorage.getItem("aih-join")||"plus");document.documentElement.setAttribute("data-humn",localStorage.getItem("aih-humn")||"black");document.documentElement.style.setProperty("--lk-main",localStorage.getItem("aih-lkmain")||"1.25")}catch(e){document.documentElement.setAttribute("data-logo","rocket")}</script>
 </head>
 <body>
@@ -42,9 +42,23 @@
       </div>
     </div>
     <div class="gcol">
-      <div class="stage" id="stage">
-        <canvas id="globe" aria-hidden="true"></canvas>
-        <script type="application/json" id="incidents">[{"continent": "North America", "date": "2026-11-16", "title": "California sues OpenAI after its test agents attacked Hugging Face", "place": "New York (Hugging Face, the target)", "lat": 40.71, "lon": -74.01, "link": "https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over"}, {"continent": "Europe", "date": "2026-11-16", "title": "Google finds an AI framework that found and exploited flaws with no human in the loop, aimed at French websites", "place": "France", "lat": 48.86, "lon": 2.35, "link": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"}, {"continent": "Asia", "date": "2026-11-10", "title": "SPH Media hit by cyberattacks on five systems, suspected to be AI-enabled", "place": "Singapore", "lat": 1.29, "lon": 103.85, "link": "https://www.straitstimes.com/singapore/politics/sph-media-hit-by-cyberattacks-no-payment-card-details-or-financial-information-compromised"}, {"continent": "South America", "date": "2026-10-01", "title": "Over 550 AI deepfakes flood Brazil's election campaign despite the ban", "place": "Brazil", "lat": -15.79, "lon": -47.88, "link": "https://www.agencialupa.org/noticias/2026/10/01/vigia-1o-turno-tem-quase-um-conteudo-eleitoral-com-ia-por-hora-nas-redes/"}, {"continent": "Africa", "date": "2026-08-03", "title": "INTERPOL: AI linked to over half of cybercrime in Africa, including a deepfake of South Africa's central bank governor", "place": "Pretoria, South Africa", "lat": -25.75, "lon": 28.19, "link": "https://www.interpol.int/en/News-and-Events/News/2026/INTERPOL-report-finds-AI-linked-to-more-than-half-of-cybercrime-in-Africa"}]</script>
+      <!-- a two-slide carousel: the globe of AI incidents, then the fields diagram -->
+      <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="The globe and the fields">
+        <div class="slides">
+          <div class="slide on" id="slide-0" role="group" aria-roledescription="slide" aria-label="1 of 2: AI incidents around the world">
+            <div class="stage" id="stage">
+              <canvas id="globe" aria-hidden="true"></canvas>
+              <script type="application/json" id="incidents">[{"continent": "North America", "date": "2026-11-16", "title": "California sues OpenAI after its test agents attacked Hugging Face", "place": "New York (Hugging Face, the target)", "lat": 40.71, "lon": -74.01, "link": "https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over"}, {"continent": "Europe", "date": "2026-11-16", "title": "Google finds an AI framework that found and exploited flaws with no human in the loop, aimed at French websites", "place": "France", "lat": 48.86, "lon": 2.35, "link": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"}, {"continent": "Asia", "date": "2026-11-10", "title": "SPH Media hit by cyberattacks on five systems, suspected to be AI-enabled", "place": "Singapore", "lat": 1.29, "lon": 103.85, "link": "https://www.straitstimes.com/singapore/politics/sph-media-hit-by-cyberattacks-no-payment-card-details-or-financial-information-compromised"}, {"continent": "South America", "date": "2026-10-01", "title": "Over 550 AI deepfakes flood Brazil's election campaign despite the ban", "place": "Brazil", "lat": -15.79, "lon": -47.88, "link": "https://www.agencialupa.org/noticias/2026/10/01/vigia-1o-turno-tem-quase-um-conteudo-eleitoral-com-ia-por-hora-nas-redes/"}, {"continent": "Africa", "date": "2026-08-03", "title": "INTERPOL: AI linked to over half of cybercrime in Africa, including a deepfake of South Africa's central bank governor", "place": "Pretoria, South Africa", "lat": -25.75, "lon": 28.19, "link": "https://www.interpol.int/en/News-and-Events/News/2026/INTERPOL-report-finds-AI-linked-to-more-than-half-of-cybercrime-in-Africa"}]</script>
+            </div>
+          </div>
+          <div class="slide" id="slide-1" role="group" aria-roledescription="slide" aria-label="2 of 2: five fields toward a more humane future" inert>
+            <figure class="fields" style="aspect-ratio:100/92" aria-label="Five fields, Engineering, Policy and Governance, Responsible AI, Humanities and Society, Design and HCI, working toward a more humane future"><svg viewBox="0 0 100 92" aria-hidden="true"><circle class="orbit" cx="50" cy="49" r="36.80"/><g class="spokes"><line x1="50.00" y1="33.40" x2="50.00" y2="12.20"/><line x1="64.84" y1="44.18" x2="85.00" y2="37.63"/><line x1="59.17" y1="61.62" x2="71.63" y2="78.77"/><line x1="40.83" y1="61.62" x2="28.37" y2="78.77"/><line x1="35.16" y1="44.18" x2="15.00" y2="37.63"/></g><g class="dots"><circle cx="50.00" cy="33.40" r=".8"/><circle cx="64.84" cy="44.18" r=".8"/><circle cx="59.17" cy="61.62" r=".8"/><circle cx="40.83" cy="61.62" r=".8"/><circle cx="35.16" cy="44.18" r=".8"/></g></svg><p class="hub" style="left:50%;top:53.26%;width:28%"><span class="cap">A more</span><span class="hw"><span class="hum">humane</span></span><span class="cap">future</span></p><ul><li style="left:50.00%;top:13.26%;width:30%"><b>Engineering</b><span>What can we build?</span></li><li style="left:85.00%;top:40.90%;width:30%"><b>Policy &amp; Governance</b><span>How should we govern it?</span></li><li style="left:71.63%;top:85.62%;width:30%"><b>Responsible AI</b><span>How do we get it right?</span></li><li style="left:28.37%;top:85.62%;width:30%"><b>Humanities &amp; Society</b><span>What matters to us?</span></li><li style="left:15.00%;top:40.90%;width:30%"><b>Design &amp; HCI</b><span>How should we live with it?</span></li></ul></figure>
+          </div>
+        </div>
+        <div class="car-nav">
+          <button type="button" class="car-dot" data-go="0" aria-label="Show the globe" aria-current="true"></button>
+          <button type="button" class="car-dot" data-go="1" aria-label="Show the fields diagram"></button>
+        </div>
       </div>
     </div>
   </div>
@@ -283,11 +297,11 @@
   </div>
 </dialog>
 
-<script src="engine/land-mask.js?v=1796826863"></script>
-<script src="engine/globe.js?v=1796826863"></script>
-<script src="ground.js?v=1796826863"></script>
-<script src="site.js?v=1796826863"></script>
-<script src="lines.js?v=1796826863"></script>
-<script src="options.js?v=1796826863"></script>   <!-- review menus (gradient, fonts); remove once decided -->
+<script src="engine/land-mask.js?v=1796836766"></script>
+<script src="engine/globe.js?v=1796836766"></script>
+<script src="ground.js?v=1796836766"></script>
+<script src="site.js?v=1796836766"></script>
+<script src="lines.js?v=1796836766"></script>
+<script src="options.js?v=1796836766"></script>   <!-- review menus (gradient, fonts); remove once decided -->
 </body>
 </html>

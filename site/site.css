@@ -339,3 +339,38 @@ html[data-logo=tron] .hum{font-family:"Tron",sans-serif;font-size:1em;letter-spa
 html[data-logo=rocket] .hum{font-family:"Rocket Rinder","Kaushan Script",cursive;font-size:1em}   /* Kaushan shows where the Rocket Rinder file is not deployed */
 .lk-nu .nu-n{color:#D41B2C}   /* the "N" of Northeastern in Northeastern red */
 html[data-humn=red] .hum-n{color:#D41B2C}   /* option (Logo menu): the N of Humanity in Northeastern red too; off by default */
+
+/* ---- the fields diagram: a band of its own before "Talks and articles" ---- */
+.fields{position:relative;margin:0;width:100%;container-type:inline-size}
+.fields svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fields .orbit{fill:none;stroke:var(--ink);stroke-opacity:.2;stroke-width:1.2;stroke-dasharray:1.5 6;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.fields .spokes line{stroke:var(--ink);stroke-opacity:.45;stroke-width:1.4;stroke-dasharray:4 5;vector-effect:non-scaling-stroke}
+.fields .dots circle{fill:var(--ink)}
+.fields .hub{position:absolute;aspect-ratio:1;translate:-50% -50%;margin:0;box-sizing:border-box;z-index:1;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:50%;
+  background:var(--surface);border:2px solid var(--ink);box-shadow:0 0 0 max(4px,1.6cqw) rgba(247,248,244,.45);text-align:center}
+.fields .cap{font:500 max(8px,2.5cqw)/1 var(--sans);letter-spacing:.14em;margin-right:-.14em;text-transform:uppercase}
+.fields .hw{font:500 max(15px,4.6cqw)/1 var(--sans);margin:.22em 0 .18em}
+.fields .hw .hum{margin:0;line-height:1}
+.fields ul{list-style:none;margin:0;padding:0}
+.fields li{position:absolute;translate:-50% -50%;box-sizing:border-box;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:.3em;padding:max(8px,2.4cqw) max(5px,1.6cqw);text-align:center;
+  background:var(--surface);border:1.5px solid rgba(14,26,16,.14);border-radius:max(10px,3.6cqw)}
+.fields li b{font:600 max(13px,3.5cqw)/1.12 var(--sans);letter-spacing:-.015em}
+.fields li span{font:400 max(11.5px,2.8cqw)/1.25 var(--sans);opacity:.72}
+/* ---- the carousel in the globe column: globe, then the diagram, stacked in one cell ---- */
+.car{width:100%;max-width:720px;display:grid;justify-items:center;gap:6px}
+.slides{display:grid;width:100%;touch-action:pan-y}
+.slide{grid-area:1/1;display:grid;place-items:center;width:100%;opacity:0;visibility:hidden;transform:translateX(24px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s linear .5s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s}
+.slide.left{transform:translateX(-24px)}
+.slide .stage{max-width:none}
+.slide .fields{width:88%;max-width:600px}
+.car-nav{display:flex;align-items:center;gap:4px}
+.car-dot{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}   /* a 22px target round a small mark */
+.car-dot::before{content:"";width:6px;height:6px;border-radius:3px;background:var(--ink);opacity:.25;transition:width .35s var(--ease),opacity .2s}
+.car-dot:hover::before{opacity:.5}
+.car-dot[aria-current=true]::before{width:18px;opacity:.8}
+.car button:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none;transform:none}}
