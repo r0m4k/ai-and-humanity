@@ -17,15 +17,14 @@
   }
 
   /* ---- AI incidents: a curated list (build_site.py, INCIDENTS) drawn as red detection boxes on the globe.
-     Each box says only "AI incident" and links to the original source; the title shows on hover. ---- */
+     Each box says only "AI incident" and is not a link; the title shows on hover. ---- */
   var incs = [];
   try { incs = JSON.parse(document.getElementById("incidents").textContent); } catch (e) {}
   incs = incs.map(function (d) {
-    var a = document.createElement("a");
+    var a = document.createElement("span");
     a.className = "det on"; a.dataset.class = "red"; a.dataset.label = "AI incident";
-    a.href = d.link; a.target = "_blank"; a.rel = "noopener";
-    a.title = d.title; a.setAttribute("aria-label", "AI incident: " + d.title + " (opens the original source)");
-    a.style.position = "absolute"; a.style.opacity = 0; a.style.pointerEvents = "none"; a.tabIndex = -1;   /* hidden until placed on the globe */
+    a.title = d.title; a.setAttribute("role", "img"); a.setAttribute("aria-label", "AI incident: " + d.title);
+    a.style.position = "absolute"; a.style.opacity = 0; a.style.pointerEvents = "none";   /* hidden until placed on the globe */
     a.innerHTML = '<i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i>';
     stage.appendChild(a); return { d: d, el: a };
   });
@@ -34,8 +33,8 @@
     incs.forEach(function (o) {
       var el = o.el, p = g.project(o.d.lat, o.d.lon);
       /* only on the face of the globe: a box fades out well before the edge, so it never hangs off the sphere */
-      if (!p || p.z < 0.62) { el.style.opacity = 0; el.style.pointerEvents = "none"; el.tabIndex = -1; return; }
-      el.style.opacity = Math.min(1, (p.z - 0.62) / 0.12); el.style.pointerEvents = ""; el.tabIndex = 0;
+      if (!p || p.z < 0.62) { el.style.opacity = 0; el.style.pointerEvents = "none"; return; }
+      el.style.opacity = Math.min(1, (p.z - 0.62) / 0.12); el.style.pointerEvents = "";
       el.style.left = (p.x - s / 2) + "px"; el.style.top = (p.y - s / 2) + "px"; el.style.width = el.style.height = s + "px";
     });
   }
@@ -83,6 +82,19 @@
     var h = head.getBoundingClientRect().height;
     if (was) { head.classList.add("scrolled"); void head.offsetHeight; bar.style.transition = lock.style.transition = ""; }
     firstIn.style.paddingTop = Math.round(h + 32) + "px";
+  }
+  /* ---- burger menu (≤860px): opens the sections on demand; closes on a link, Escape, a tap outside, or a wider window ---- */
+  var burger = head.querySelector(".burger");
+  function setMenu(open) {
+    head.classList.toggle("menu-open", open);
+    if (burger) { burger.setAttribute("aria-expanded", open ? "true" : "false"); burger.setAttribute("aria-label", open ? "Close menu" : "Menu"); }
+  }
+  if (burger) {
+    burger.addEventListener("click", function (e) { e.stopPropagation(); setMenu(!head.classList.contains("menu-open")); });
+    head.querySelectorAll("nav a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("click", function (e) { if (head.classList.contains("menu-open") && !e.target.closest("#menu")) setMenu(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && head.classList.contains("menu-open")) { setMenu(false); burger.focus(); } });
+    addEventListener("resize", function () { if (innerWidth > 860) setMenu(false); });
   }
   window.AIHHeadRoom = headRoom;
   headRoom();

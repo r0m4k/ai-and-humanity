@@ -139,6 +139,17 @@
     if (window.AIHAlignGlobe) AIHAlignGlobe();   /* the two glyphs differ slightly in width */
   }
   applyJoin();
+  /* the "N" of Humanity: black (default) or Northeastern red, like the N of Northeastern */
+  var humn = "black"; try { humn = localStorage.getItem("aih-humn") || humn; } catch (e) {}
+  if (humn !== "red") humn = "black";
+  var hn = seg(row(po, "N in Humanity"), [["black", "Black"], ["red", "Red"]], function (k) { humn = k; applyHumn(); }, "humn");
+  hn.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:4px";
+  function applyHumn() {
+    try { localStorage.setItem("aih-humn", humn); } catch (e) {}
+    document.documentElement.setAttribute("data-humn", humn);
+    hn.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === humn); });
+  }
+  applyHumn();
   /* size of "AI + Humanity" in the lock-up: a slider, 1× to 2.5× (default 1.25×) */
   var lkm = 1.25; try { lkm = parseFloat(localStorage.getItem("aih-lkmain")) || lkm; } catch (e) {}
   var sr = row(po, "Size of AI + Humanity"), sl = document.createElement("input"), out = document.createElement("output");

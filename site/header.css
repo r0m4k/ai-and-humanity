@@ -28,16 +28,29 @@
 /* nav links are buttons (site.css): a black underline that turns into a detection box on hover, focus or click */
 .head nav a.btn{font-size:20px;padding:6px 0;white-space:nowrap}
 
+/* ---- burger menu (tablets and phones): the sections open on demand in a white panel under the bar ---- */
+.burger{display:none}
+@media (max-width:860px){
+  .head .bar,.head:not(.scrolled) .bar{flex-wrap:nowrap;align-items:flex-start;padding-right:max(clamp(16px,4vw,56px),env(safe-area-inset-right))}
+  .burger{display:inline-flex;flex-direction:column;justify-content:center;gap:6px;width:46px;height:46px;margin:-4px -9px 0 auto;padding:0 10px;
+    background:none;border:0;border-radius:10px;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .burger i{display:block;height:2.5px;width:100%;background:currentColor;border-radius:2px;transition:transform .3s var(--ease),opacity .2s ease}
+  .burger:focus-visible{outline:2px solid var(--det-blue);outline-offset:2px}
+  .head.menu-open .burger i:nth-child(1){transform:translateY(8.5px) rotate(45deg)}
+  .head.menu-open .burger i:nth-child(2){opacity:0}
+  .head.menu-open .burger i:nth-child(3){transform:translateY(-8.5px) rotate(-45deg)}
+  .head nav,.head.scrolled nav,.head:not(.scrolled) nav{position:absolute;top:calc(100% + 6px);right:max(clamp(16px,4vw,56px),env(safe-area-inset-right));
+    margin:0;min-width:240px;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(11,26,7,.16);padding:10px 22px 12px;
+    opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .22s ease,transform .3s var(--ease),visibility 0s linear .3s}
+  .head.menu-open nav{opacity:1;visibility:visible;transform:none;transition:opacity .22s ease,transform .3s var(--ease),visibility 0s}
+  .head nav ul{flex-direction:column;align-items:flex-start;gap:2px;padding:0}
+  .head nav a.btn{font-size:20px;padding:12px 0}
+}
 @media (max-width:640px){
-  .head .bar{height:66px;gap:10px}
-  .head:not(.scrolled) .bar{height:72px}
+  .head .bar,.head:not(.scrolled) .bar{height:auto;padding-block:12px 10px}
   .head{--lock-fs:22px}
   .head:not(.scrolled){--lock-fs:23px}
-  .head nav ul{gap:16px}.head nav a.btn{font-size:15px;padding:9px 0;white-space:nowrap}
-  /* phones: the links take a second row under the lock-up, so all three fit at a readable size */
-  .head .bar,.head:not(.scrolled) .bar{flex-wrap:wrap;height:auto;row-gap:2px;padding-block:12px 7px}
-  .head nav,.head.scrolled nav,.head:not(.scrolled) nav{flex-basis:100%;margin-top:0}
-  .head nav ul{justify-content:flex-start;padding-left:12px;padding-right:0}
+  .head nav,.head.scrolled nav,.head:not(.scrolled) nav{left:max(16px,env(safe-area-inset-left));right:max(16px,env(safe-area-inset-right))}
+  .head nav a.btn{font-size:22px}
 }
 @media (max-width:640px){.head .lk-neu{font-size:.52em}}   /* phones: the institution lines stay readable under the small lock-up */
-@media (max-width:360px){.head nav ul{gap:10px}}

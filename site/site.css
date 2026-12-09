@@ -61,8 +61,7 @@ html{background:#c9dcb8}
 /* the globe column */
 .gcol{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 @media (min-width:861px){.gcol{order:-1}}   /* globe on the left, text on the right; on phones the text still comes first */
-.stage a.det{color:inherit;text-decoration:none;cursor:pointer}
-.stage a.det:focus-visible{outline:2px solid var(--det-red);outline-offset:14px}
+.stage span.det{cursor:default}   /* AI incidents: a label with a hover title, not a link */
 
 /* ---- the wall: talks and posts ---- */
 .wallsec{padding-block:clamp(24px,3vw,40px) clamp(48px,5vw,72px);position:relative}
@@ -338,3 +337,4 @@ html[data-logo=codystar] .hum{font-family:"Codystar",sans-serif;font-size:1em;le
 html[data-logo=tron] .hum{font-family:"Tron",sans-serif;font-size:1em;letter-spacing:.02em}
 html[data-logo=rocket] .hum{font-family:"Rocket Rinder","Kaushan Script",cursive;font-size:1em}   /* Kaushan shows where the Rocket Rinder file is not deployed */
 .lk-nu .nu-n{color:#D41B2C}   /* the "N" of Northeastern in Northeastern red */
+html[data-humn=red] .hum-n{color:#D41B2C}   /* option (Logo menu): the N of Humanity in Northeastern red too; off by default */

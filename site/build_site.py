@@ -263,7 +263,7 @@ def post_card(p):
 
 # the lock-up: "AI and Humanity" | Northeastern University (side by side, after a thin vertical rule).
 # The university's name is set in EB Garamond as a STAND-IN for Northeastern's wordmark; use the official file once approved.
-LOCKUP = f'<span class="lk-main">AI <span class="lk-plus"><span class="j-plus">+</span><span class="j-x">×</span></span> <span class="hum">Humanity</span></span><span class="lk-neu"><span class="lk-nu"><span class="nu-n">N</span>ortheastern University</span><span class="lk-kh">Khoury College of Computer Sciences</span></span>'
+LOCKUP = f'<span class="lk-main">AI <span class="lk-plus"><span class="j-plus">+</span><span class="j-x">×</span></span> <span class="hum">Huma<span class="hum-n">n</span>ity</span></span><span class="lk-neu"><span class="lk-nu"><span class="nu-n">N</span>ortheastern University</span><span class="lk-kh">Khoury College of Computer Sciences</span></span>'
 
 nxt = TALKS[0]
 nxt_title = nxt["title"][0] + (word(*nxt["title"][1]) if nxt["title"][1] else "") + nxt["title"][2]
@@ -284,7 +284,7 @@ html = f'''<!doctype html>
 <link rel="stylesheet" href="kit/aih.css?v={VER}">
 <link rel="stylesheet" href="site.css?v={VER}">
 <link rel="stylesheet" href="header.css?v={VER}">
-<script>document.documentElement.classList.add("js");try{{document.documentElement.setAttribute("data-logo",localStorage.getItem("aih-logo2")||"rocket");document.documentElement.setAttribute("data-join",localStorage.getItem("aih-join")||"plus");document.documentElement.style.setProperty("--lk-main",localStorage.getItem("aih-lkmain")||"1.25")}}catch(e){{document.documentElement.setAttribute("data-logo","rocket")}}</script>
+<script>document.documentElement.classList.add("js");try{{document.documentElement.setAttribute("data-logo",localStorage.getItem("aih-logo2")||"rocket");document.documentElement.setAttribute("data-join",localStorage.getItem("aih-join")||"plus");document.documentElement.setAttribute("data-humn",localStorage.getItem("aih-humn")||"black");document.documentElement.style.setProperty("--lk-main",localStorage.getItem("aih-lkmain")||"1.25")}}catch(e){{document.documentElement.setAttribute("data-logo","rocket")}}</script>
 </head>
 <body>
 <div class="grounds" aria-hidden="true"><canvas id="ground"></canvas><div class="scrim"></div><div class="grain" id="grain"></div></div>
@@ -293,7 +293,8 @@ html = f'''<!doctype html>
 <header class="head" id="head">
   <div class="bar">
     <a class="lock" href="#top" aria-label="AI and Humanity, Northeastern University, Khoury College of Computer Sciences, back to top">{LOCKUP}</a>
-    <nav aria-label="Main"><ul>{nav}</ul></nav>
+    <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i><i></i></button>
+    <nav id="menu" aria-label="Main"><ul>{nav}</ul></nav>
   </div>
 </header>
 
@@ -303,7 +304,7 @@ html = f'''<!doctype html>
     <div class="intro">
       <h1 id="h-first" class="vh">AI and Humanity, a speaker series at Northeastern University</h1>
       <div class="desc rise">
-        <p><span class="lk-inline">AI <span class="lk-plus"><span class="j-plus">+</span><span class="j-x">×</span></span> <span class="hum">Humanity</span></span> is a speaker series and paper club from the Human-Centered Explainable AI (HCXAI) Lab at Northeastern University. It works in the space between people and AI: how to make AI systems explainable, accountable and responsible, so that people who aren’t at the table do not end up on the menu.</p>
+        <p><span class="lk-inline">AI <span class="lk-plus"><span class="j-plus">+</span><span class="j-x">×</span></span> <span class="hum">Huma<span class="hum-n">n</span>ity</span></span> is a speaker series and paper club from the Human-Centered Explainable AI (HCXAI) Lab at Northeastern University. It works in the space between people and AI: how to make AI systems explainable, accountable and responsible, so that people who aren’t at the table do not end up on the menu.</p>
         <p>Talks and the paper club run online every week. Each session brings one researcher or practitioner to argue a single question in the open, followed by questions from everyone taking part. Every session is free and open to all.</p>
       </div>
       <!-- the next session: one line, in the upcoming-talk card's style (light card, lime box and caption round the photo) -->
