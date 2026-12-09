@@ -95,13 +95,21 @@ INCIDENTS = [
 
 # ---- talks (sample content) ----
 TALKS = [
+    dict(id="t11", name="Dean Elizabeth Mynatt", aff="Dean, Khoury College of Computer Sciences, Northeastern University", img="speaker-elizabeth-mynatt.webp", pos="50% 22%",
+         day="10 Dec", iso="2026-12-10T16:00:00-05:00", topic="older adults",
+         title=("What counts as ", ("", "success?"), ""), plain="What counts as success?",
+         desc="Voice assistants for older adults have gone from rigid commands to open conversation. How should we judge whether they actually help?",
+         more=["The first voice assistants built for older adults, early smart speakers, worked on rigid commands: an interaction “succeeded” if a spoken request matched one of a fixed set of templates. Today’s assistants, built on large language models, hold open-ended conversations over many turns, adapt to the person and can start conversations themselves.",
+               "Dean Elizabeth Mynatt looks back on more than eight years of field research with over 100 older adults, across two completed studies with pre-LLM assistants and one ongoing study with an LLM-powered one, to trace how the team’s own idea of “success” has changed. The talk ends with open questions for anyone building or studying these systems: what should success mean when an assistant can do almost anything, and how do we measure it in the messiness of real homes?"],
+         paper=("Measuring “Success” in the Transition from Pre- to Post-LLM Conversational Agents through the Lens of Interaction & Explanations for Older Adults", "Tamara Zubatiy, Niharika Mathur, Reina Chan, Srijan Pokharel, Rosemarie Santa González, Agata Rozga, Xiang Zhi Tan, Elizabeth D. Mynatt", "GROUP Companion ’27 (arXiv, 2026)", "https://arxiv.org/abs/2611.02088"),
+         bio="Elizabeth Mynatt is the Dean of Khoury College of Computer Sciences at Northeastern University, which she joined in 2022 after 23 years at Georgia Tech, where she was Regents’ and Distinguished Professor. An expert in ubiquitous computing and assistive technology, she is co-PI of the NSF AI-CARING Institute, which builds AI to support older adults and their care networks. She is a member of the American Academy of Arts and Sciences and a Fellow of the ACM and AAAS."),
     dict(id="t02", name="Professor Upol Ehsan", aff="Northeastern University", img="speaker-upol-ehsan.webp", pos="50% 3%",
-         day="10 Dec", iso="2026-12-10T16:00:00-05:00", topic="explainability",
+         day="3 Dec", iso="2026-12-03T16:00:00-05:00", topic="explainability",
          title=("Explainable to ", ("script-whom", "whom?"), ""), plain="Explainable to whom?",
          desc="Opening the black box matters, but who opens it matters just as much, if not more. An introduction to human-centered explainable AI.",
          more=["Most work on explainable AI asks how to open the black box: which features drove a decision, which parts of a model fired. Human-centered explainable AI (HCXAI) adds a second question that is just as important: who is looking inside, and what do they need in order to understand, question and act?",
-               "Professor Upol Ehsan walks through the ideas behind that shift: the people looking at an explanation, whose background changes what they take from it; social transparency, which shows how others have used and questioned the same system; and seamful design, which makes the gaps between a model and the world visible instead of hiding them. Much of what makes AI explainable sits outside the black box.",
-               "The talk ends with a question for everyone building or buying AI: who is not at the table when a system is designed, and how do we make sure they do not end up on the menu?"],
+               "Professor Upol Ehsan walked through the ideas behind that shift: the people looking at an explanation, whose background changes what they take from it; social transparency, which shows how others have used and questioned the same system; and seamful design, which makes the gaps between a model and the world visible instead of hiding them. Much of what makes AI explainable sits outside the black box.",
+               "The talk ended with a question for everyone building or buying AI: who is not at the table when a system is designed, and how do we make sure they do not end up on the menu?"],
          bio="Upol Ehsan is a computer science professor at Northeastern University and a Faculty Associate and Fellow at Harvard's Berkman Klein Center. Ehsan coined the term human-centered explainable AI and founded the HCXAI workshop at CHI, which has brought together more than 300 researchers from over 18 countries."),
     dict(id="t01", name="Roman Dolgopolyi", aff="PhD student at Northeastern University", img="speaker-roman-dolgopolyi.webp", pos="50% 34%",
          day="12 Nov", iso="2026-11-12T16:00:00-05:00", topic="evaluation",
@@ -111,6 +119,71 @@ TALKS = [
                "The talk set out three gaps in agent evaluation: tests run in clean sandboxes that look little like real deployments; scores count successful outcomes but ignore harmful side effects along the way; and few evaluations check whether a person could have seen a mistake coming and stopped it in time.",
                "Recap: the discussion turned to who should run these tests. Participants agreed that evaluations of agents used by the public should be repeatable, published and run by someone other than the company that built the agent."],
          bio="Roman Dolgopolyi is a PhD student at Northeastern University researching how to evaluate AI agents: how to test systems that act on people's behalf, and how to make those tests trustworthy."),
+    # ---- past talks, autumn 2026 (sample sessions, each built on the speaker's latest paper; checked Dec 2026)
+    dict(id="t09", name="Yann LeCun", aff="Executive Chairman, AMI Labs · Professor, NYU", img="speaker-yann-lecun.webp", pos="50% 24%",
+         day="22 Oct", iso="2026-10-22T16:00:00-04:00", topic="world models",
+         title=("Models of the ", ("", "world"), ""), plain="Models of the world",
+         desc="A cat can plan its way out of a room; a chatbot cannot. Why bigger language models will not, on their own, bring the next leap in AI.",
+         more=["Large language models predict the next word, and making them bigger has made them remarkably fluent. Yann LeCun argued that fluency is not understanding. A house cat can plan, because it has a working picture of the physical world and can predict what its actions will do. Today’s chatbots have neither.",
+               "The talk laid out the alternative LeCun has championed: world models, learned internal representations that predict the results of actions and make planning possible. He also argued that such models must reach beyond physics, to people’s beliefs, goals and social context, if AI is to work well alongside humans."],
+         paper=("World models: Enabling the next AI revolution", "Yann LeCun, Pascale Fung", "AI Magazine, 2026", "https://doi.org/10.1002/aaai.70110"),
+         bio="Yann LeCun pioneered convolutional neural networks and shared the 2018 ACM Turing Award with Geoffrey Hinton and Yoshua Bengio. After more than a decade at Meta, latterly as Chief AI Scientist, he co-founded AMI Labs in Paris to build world models. He is a professor at NYU."),
+    dict(id="t08", name="Saiph Savage", aff="Director, Civic AI Lab, Northeastern University", img="speaker-saiph-savage.webp", pos="52% 30%",
+         day="15 Oct", iso="2026-10-15T16:00:00-04:00", topic="design",
+         title=("Design ", ("", "theater"), ""), plain="Design theater",
+         desc="AI design tools explain every choice they make. A quarter of those explanations describe things the tools never built.",
+         more=["Generative UI tools turn a text prompt into a working interface, and they narrate their reasoning as they go: this button is large for accessibility, this layout keeps the form short. Saiph Savage asked a simple question: do the explanations match what was actually built?",
+               "Her team calls the gap “design theater”. Across 120 interfaces made by five tools for 24 design tasks, about a quarter of the stated design reasons were never implemented, rising to a third for functional requirements. The talk asked what this means for designers, and for anyone who trusts an AI’s account of its own work."],
+         paper=("Design Theater: Evaluating the Gap Between User-Facing Design Reasoning and Implementation in Generative UI Tools", "Kashif Imteyaz, Kaif Imteyaz, Nakul Rajpal, Kaif Shaikh, Michael J. Muller, Saiph Savage", "AIES, 2026", "https://doi.org/10.1609/aies.v9i2.43227"),
+         bio="Saiph Savage is an assistant professor at Northeastern’s Khoury College, where she directs the Civic AI Lab and builds civic technology for collective action, including tools that help gig and rural workers find better jobs. She was named one of MIT Technology Review’s 35 Innovators Under 35."),
+    dict(id="t07", name="Dakuo Wang", aff="Associate Professor, Northeastern University", img="speaker-dakuo-wang.webp", pos="51% 30%",
+         day="8 Oct", iso="2026-10-08T16:00:00-04:00", topic="care",
+         title=("Designing for final ", ("", "warmth"), ""), plain="Designing for final warmth",
+         desc="What should a digital companion offer someone at the end of life, and where should it stop?",
+         more=["Dakuo Wang’s team spoke with fourteen terminally ill people living with long-term loneliness about how technology might keep them company. They wanted help telling their life stories, a sense of control and comfort, and meaning beyond their illness.",
+               "Early prototypes drew a clear line. Tools that supported meaning and dignity were welcomed; tools that imitated irreplaceable human closeness sometimes left people lonelier. The talk asked what that boundary means for the growing market in AI companions."],
+         paper=("Hospice Care in HCI: Designing for Final Warmth and Presence", "Yibo Meng, Lyumanshan Ye, Kexin Nie, Xiaolan Ding, Dakuo Wang", "International Journal of Human-Computer Interaction, 2026", "https://doi.org/10.1080/10447318.2026.2753954"),
+         bio="Dakuo Wang is an associate professor at Northeastern, jointly in Khoury College and the College of Arts, Media and Design, working where human-computer interaction meets AI. Before Northeastern he was at IBM Research and a principal investigator at the MIT-IBM Watson AI Lab."),
+    dict(id="t06", name="danah boyd", aff="Professor of Communication, Cornell University", img="speaker-danah-boyd.webp", pos="62% 30%",
+         day="1 Oct", iso="2026-10-01T16:00:00-04:00", topic="accountability",
+         title=("The ", ("", "decoys"), " of AI accountability"), plain="The decoys of AI accountability",
+         desc="Some critiques of AI look like accountability but end up helping build the future the industry wants. How do we tell the difference?",
+         more=["danah boyd described AI not as a single technology but as a world-building project, run by the people who fund and build it and sustained by networks of power and money.",
+               "Within that project, she argued, sit “decoys”: lines of critique that look like accountability while drawing attention away from where the power lies. The talk walked through five of them and made the case that real fairness and accountability start with AI’s material political economy: who pays, who profits and who decides."],
+         paper=("Reckoning with the Political Economy of AI: Avoiding Decoys in Pursuit of Accountability", "Janet Vertesi, danah boyd, Alex S. Taylor, Benjamin Shestakofsky", "FAccT, 2026", "https://doi.org/10.1145/3805689.3806739"),
+         bio="danah boyd is the Geri Gay Professor of Communication at Cornell University and the founder of the research institute Data & Society. Her book Data Are Made, Not Found is an ethnography of the 2020 US Census."),
+    dict(id="t05", name="Samir Passi", aff="Microsoft AETHER · Data &amp; Society", img="speaker-samir-passi.webp", pos="50% 26%",
+         day="24 Sep", iso="2026-09-24T16:00:00-04:00", topic="oversight",
+         title=("The oversight ", ("", "fallacy"), ""), plain="The oversight fallacy",
+         desc="Putting a person in charge of an AI agent is not the same as overseeing it. What does real oversight take?",
+         more=["Drawing on fieldwork in a computational biology lab, Samir Passi asked what human oversight of AI agents involves in practice, rather than on paper.",
+               "He set out four things it needs: knowing what the system can and cannot do, being able to see what it is doing, having real control over it, and being able to step in before a failure does harm. The talk argued that oversight should be shared with the people who build and deploy agents, not left as a burden on individual users."],
+         paper=("The Oversight Fallacy: Why AI Agents Require More than Humans-in-the-Loop", "Samir Passi, Ranjit Singh", "Data & Society, 2026", "https://doi.org/10.69985/vwck1626"),
+         bio="Samir Passi is a social scientist who studies how people judge whether increasingly autonomous AI systems behave well. He works with Microsoft’s AETHER team and is an affiliate of Data & Society. He holds a PhD in Information Science from Cornell."),
+    dict(id="t04", name="Alan Mislove", aff="Professor, Northeastern University", img="speaker-alan-mislove.webp", pos="50% 27%",
+         day="17 Sep", iso="2026-09-17T16:00:00-04:00", topic="algorithms",
+         title=("Is “For You” for ", ("", "you"), "?"), plain="Is “For You” for you?",
+         desc="TikTok says its feed listens to you. How much control do users really have over what it shows them?",
+         more=["Alan Mislove’s team built new ways to run controlled experiments on the TikTok app, sending the feed both explicit signals, such as the “Not Interested” button, and implicit ones, such as scrolling past.",
+               "The algorithm responds to both, but the most effective tool for getting rid of unwanted content is buried deep in the interface, and once accounts stop signalling, many feeds fill up with the same content again. The talk asked what real user agency over recommendation systems should look like, and who should be able to check it."],
+         paper=("When ‘For You’ Isn’t for You: Measuring User Agency in TikTok’s Algorithmic Feed", "Levi Kaplan, Devin Patel, Nicole Gerzon, Alan Mislove, Piotr Sapieżyński", "ICWSM, 2026", "https://doi.org/10.1609/icwsm.v20i1.42688"),
+         bio="Alan Mislove is a professor and senior associate dean at Northeastern’s Khoury College, where he audits real-world algorithms for discrimination, fairness and privacy problems. From 2023 to 2024 he served at the White House Office of Science and Technology Policy, latterly as Deputy US Chief Technology Officer for Privacy."),
+    dict(id="t03", name="Jacob Metcalf", aff="Data &amp; Society", img="speaker-jake-metcalf.webp", pos="50% 18%",
+         day="10 Sep", iso="2026-09-10T16:00:00-04:00", topic="evaluation",
+         title=("Experimental ", ("", "publics"), ""), plain="Experimental publics",
+         desc="Companies now invite the public to red-team their AI. Is that democratic oversight, or free product testing?",
+         more=["AI companies and governments increasingly ask members of the public to probe generative AI for harms. Based on interviews with 28 red-teaming practitioners, Jacob Metcalf argued that these exercises create “experimental publics”: temporary groups gathered around testing a system.",
+               "Returning to the century-old Lippmann–Dewey debate about democracy and expertise, the talk separated feedback that only improves a product from feedback that gives the public real oversight, and asked what it would take for public evaluation to live up to its democratic promise."],
+         paper=("Experimental Publics: Democracy and the Role of Publics in GenAI Evaluation", "Jacob Metcalf, Ranjit Singh, Borhane Blili-Hamelin", "Knight First Amendment Institute, 2025", "https://knightcolumbia.org/content/experimental-publics-democracy-and-the-role-of-publics-in-genai-evaluation"),
+         bio="Jacob Metcalf studies AI accountability, especially how affected communities can gain power over how AI harms are measured. At Data & Society he led the AI on the Ground program and founded the Algorithmic Impact Methods Lab. He holds a PhD in philosophy from UC Santa Cruz."),
+    dict(id="t00", name="Gary Marcus", aff="Professor Emeritus, New York University", img="speaker-gary-marcus.webp", pos="45% 22%",
+         day="3 Sep", iso="2026-09-03T16:00:00-04:00", topic="intelligence",
+         title=("Beyond human ", ("", "likeness"), ""), plain="Beyond human likeness",
+         desc="Language models are said to pass the Turing test. Is sounding human the right goal for AI at all?",
+         more=["Claims that large language models “pass the Turing test” judge only whether their output looks human, not how it was produced. Gary Marcus argued that imitation is not intelligence: similar answers can hide very different reasoning, and very different abilities to generalise.",
+               "He also questioned whether human likeness should guide AI at all, since it can copy human biases, make manipulation easier and favour replacing people over helping them. The alternative: build AI that strengthens human abilities, and judge it by evidence of its effect on people’s lives."],
+         paper=("Human likeness is a misplaced benchmark for artificial intelligence", "Valerio Capraro, Gary Marcus, Walter Quattrociocchi", "PsyArXiv, 2026", "https://doi.org/10.31234/osf.io/zn5u9_v1"),
+         bio="Gary Marcus is a cognitive scientist, Professor Emeritus of Psychology and Neural Science at NYU, and a prominent critic of deep-learning-only approaches to AI. He founded Geometric Intelligence, acquired by Uber, and his books include Rebooting AI and Taming Silicon Valley."),
 ]
 
 POSTS = [
@@ -158,6 +231,9 @@ def talk_card(t):
     more = "".join(f"<p>{escape(p)}</p>" for p in t["more"])
     act = f'<p class="act-up"><a class="btn dark" href="{REGISTER}">Sign up</a></p>'
     photo = f'<figure class="ph"><img src="assets/{t["img"]}" alt="Portrait of {t["name"]}" style="object-position:{t["pos"]}" loading="lazy"></figure>'
+    if t.get("paper"):
+        pt, pa, pv, pu = t["paper"]
+        more += f'<p class="paper"><b>The paper.</b> <a href="{pu}" target="_blank" rel="noopener">{escape(pt)}</a>. {escape(pa)}. <i>{escape(pv)}</i>.</p>'
     return f'''      <li class="card talk {status}" data-type="talk" data-kind="{"up" if status == "upcoming" else "past"}" data-start="{t["iso"]}">
         <div class="cbody">
           {det(cls, "Upcoming talk" if status == "upcoming" else "Past talk", photo, on=True)}
@@ -193,7 +269,7 @@ nxt = TALKS[0]
 nxt_title = nxt["title"][0] + (word(*nxt["title"][1]) if nxt["title"][1] else "") + nxt["title"][2]
 NAV = [("about", "#top", "About", "lime"), ("events", "#events", "Talks and articles", "blue"), ("join", "#join", "Become a part", "magenta")]
 nav = "".join("<li>" + det(c, "section", f'<a class="btn" href="{h}">{t}</a>', attrs=f' data-nav="{k}"') + "</li>" for k, h, t, c in NAV)
-cards = [talk_card(TALKS[0]), post_card(POSTS[0])] + [talk_card(t) for t in TALKS[1:]] + [post_card(POSTS[1])]
+cards = [talk_card(TALKS[0]), talk_card(TALKS[1]), post_card(POSTS[0]), talk_card(TALKS[2]), post_card(POSTS[1])] + [talk_card(t) for t in TALKS[3:]]   # then the past talks, newest first
 
 html = f'''<!doctype html>
 <html lang="en">

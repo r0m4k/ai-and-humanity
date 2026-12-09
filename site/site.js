@@ -223,12 +223,11 @@
     alignedFor = innerWidth;
     stage.style.translate = "";
     if (innerWidth < 861 || !lock) return;
-    var l = lock.getBoundingClientRect(), r = stage.getBoundingClientRect();
-    var fsNow = parseFloat(getComputedStyle(lock).fontSize) || 1, fsFull = Math.min(55, Math.max(39, innerWidth * .039));
-    var main = lock.querySelector(".lk-main"), partW = main ? main.getBoundingClientRect().width : l.width;   /* centre under "AI + Humanity", the widest line of the stacked lock-up */
-    var fullWidth = partW * fsFull / fsNow;
-    var dx = (l.left + fullWidth / 2) - (r.left + r.width / 2);
-    dx = Math.max(dx, 16 - r.left);                       /* keep the left edge on screen */
+    /* the globe sits midway between the window's left edge and the text: equal space on both sides of the disc */
+    var r = stage.getBoundingClientRect(), intro = document.querySelector(".first-in .intro");
+    if (!intro) return;
+    var D = r.width * 0.86, T = intro.getBoundingClientRect().left;   /* 0.86 = the disc's share of the canvas (globe.js "fill") */
+    var dx = (T - D) / 2 - (r.left + (r.width - D) / 2);
     stage.style.translate = Math.round(dx) + "px 0";
   }
   alignGlobe(true);
