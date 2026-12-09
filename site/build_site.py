@@ -304,8 +304,8 @@ html = f'''<!doctype html>
     <div class="intro">
       <h1 id="h-first" class="vh">AI and Humanity, a speaker series at Northeastern University</h1>
       <div class="desc rise">
-        <p><span class="lk-inline">AI <span class="lk-plus"><span class="j-plus">+</span><span class="j-x">×</span></span> <span class="hum">Huma<span class="hum-n">n</span>ity</span></span> is a speaker series and paper club from the Human-Centered Explainable AI (HCXAI) Lab at Northeastern University. It works in the space between people and AI: how to make AI systems explainable, accountable and responsible, so that people who aren’t at the table do not end up on the menu.</p>
-        <p>Talks and the paper club run online every week. Each session brings one researcher or practitioner to argue a single question in the open, followed by questions from everyone taking part. Every session is free and open to all.</p>
+        <p>At <span class="lk-inline">AI <span class="lk-plus"><span class="j-plus">+</span><span class="j-x">×</span></span> <span class="hum">Huma<span class="hum-n">n</span>ity</span></span>, we want more from AI than more AI. This is an interdisciplinary initiative that brings together people who build AI, govern it, study it, and live with its consequences.</p>
+        <p>We create space for critical and constructive discourse on how AI can contribute to human flourishing.</p>
       </div>
       <!-- the next session: one line, in the upcoming-talk card's style (light card, lime box and caption round the photo) -->
       <div class="next rise" id="next" data-start="{nxt["iso"]}">
@@ -356,7 +356,7 @@ html = f'''<!doctype html>
 <footer class="foot">
   <div class="fline wrap">
     <a class="lock sm" href="#top" aria-label="AI and Humanity, Northeastern University, Khoury College of Computer Sciences, back to top">{LOCKUP}</a>
-    <span>Organised by the HCXAI Lab at Northeastern University · Online, every week</span>
+    <span>Initiative led by Prof. Upol Ehsan and the Human-Centered XAI Lab at Northeastern.</span>
   </div>
 </footer>
 

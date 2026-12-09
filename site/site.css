@@ -129,6 +129,7 @@ html:has(.sheet[open]){overflow:hidden}
 .fline{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:20px 28px;font-size:15px}
 .fline .lock{text-decoration:none}
 .foot,.foot *{font-family:var(--sans)}   /* the footer is always Inter Tight, whatever the Fonts menu sets */
+.foot .hum *{font-family:inherit}   /* but the logo keeps its own font, so the n in "Humanity" matches the rest of the word */
 .credits{padding-block:6px 26px;font-size:14px;color:#33463a}
 
 /* ---- motion ---- */
