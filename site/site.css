@@ -363,7 +363,7 @@ html[data-humn=red] .hum-n{color:#C8102E}   /* option (Logo menu): the N of Huma
 .car{width:100%;max-width:720px;display:grid;justify-items:center;gap:6px}
 /* wide but short windows (laptops at 1280×720, 1366×768): the square globe / diagram also fits the window's height,
    below the header, so it is never cut off at the bottom or pushed up under the logo */
-@media (min-width:861px){.car{max-width:min(720px,calc(100vh - clamp(160px,13.5vw,196px) - 44px));max-width:min(720px,calc(100svh - clamp(160px,13.5vw,196px) - 44px))}}
+@media (min-width:861px){.car{max-width:min(720px,calc(100vh - clamp(160px,13.5vw,196px) - 24px));max-width:min(720px,calc(100svh - clamp(160px,13.5vw,196px) - 24px))}}
 .slides{display:grid;width:100%;touch-action:pan-y}
 .slide{grid-area:1/1;display:grid;place-items:center;width:100%;opacity:0;visibility:hidden;transform:translateX(24px);
   transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s linear .5s}
@@ -371,11 +371,6 @@ html[data-humn=red] .hum-n{color:#C8102E}   /* option (Logo menu): the N of Huma
 .slide.left{transform:translateX(-24px)}
 .slide .stage{max-width:none}
 .slide .fields{width:88%;max-width:600px}
-.car-nav{display:flex;align-items:center;gap:4px}
-.car-dot{width:22px;height:22px;padding:0;border:0;background:transparent;cursor:pointer;display:grid;place-items:center}   /* a 22px target round a small mark */
-.car-dot::before{content:"";width:6px;height:6px;border-radius:3px;background:var(--ink);opacity:.25;transition:width .35s var(--ease),opacity .2s}
-.car-dot:hover::before{opacity:.5}
-.car-dot[aria-current=true]::before{width:18px;opacity:.8}
 .car button:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none;transform:none}}
 

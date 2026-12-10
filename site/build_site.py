@@ -362,10 +362,6 @@ html = f'''<!doctype html>
           </div>
         </div>
         <span class="xmark xm-car" aria-hidden="true"></span>
-        <div class="car-nav">
-          <button type="button" class="car-dot" data-go="0" aria-label="Show the globe" aria-current="true"></button>
-          <button type="button" class="car-dot" data-go="1" aria-label="Show the fields diagram"></button>
-        </div>
       </div>
     </div>
   </div>

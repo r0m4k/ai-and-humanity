@@ -271,10 +271,10 @@
   }
   alignGlobe(true);
 
-  /* ---- the carousel: globe and diagram; arrows, dots, arrow keys and a swipe ---- */
+  /* ---- the first screen: globe and diagram, morphed by scroll (or, in carousel mode, by a timer, arrow keys and a swipe) ---- */
   (function () {
     var car = document.getElementById("car"); if (!car) return;
-    var slides = car.querySelectorAll(".slide"), dots = car.querySelectorAll(".car-dot"), cur = 0;
+    var slides = car.querySelectorAll(".slide"), cur = 0;   /* the transition (Assemble / Satellites) is chosen in the settings menu */
     var morph = MORPH !== "carousel", anim = 0, MS = 2600;
     if (morph) {   /* one canvas: the diagram slide stays in the page for screen readers only */
       car.classList.add("morph"); slides[1].removeAttribute("inert"); slides[1].classList.add("vh");
@@ -293,21 +293,6 @@
       layout(); onScroll();
       addEventListener("scroll", onScroll, { passive: true });
       addEventListener("resize", function () { layout(); onScroll(); });
-      /* the two dots: which morph, Assemble (a) or Satellites (d); remembered with the settings menu's choice */
-      var M = ["a", "d"], NAMES = ["Assemble: the globe's pixels fly into the diagram", "Satellites: the orbits carry the boxes into place"];
-      dots.forEach(function (d, k) {
-        d.removeAttribute("data-go"); d.dataset.mode = M[k]; d.setAttribute("aria-label", "Transition: " + NAMES[k]); d.title = NAMES[k].split(":")[0];
-        d.setAttribute("aria-current", M[k] === MORPH ? "true" : "false");
-      });
-      car.querySelector(".car-nav").setAttribute("aria-label", "Choose how the globe turns into the diagram");
-      car.querySelector(".car-nav").setAttribute("role", "group");
-      car.addEventListener("click", function (e) {
-        var b = e.target.closest(".car-dot"); if (!b) return;
-        MORPH = b.dataset.mode; g.setMode(MORPH);
-        try { localStorage.setItem("aih-morph", MORPH); } catch (er) {}
-        document.documentElement.setAttribute("data-morph", MORPH);
-        dots.forEach(function (d) { d.setAttribute("aria-current", d === b ? "true" : "false"); });
-      });
       return;   /* no timer, no swipe: scrolling is the control */
     }
     function morphTo(i) {   /* run the canvas from where it is now to 0 (globe) or 1 (diagram) */
@@ -322,12 +307,11 @@
     }
     function go(i) {
       i = (i + slides.length) % slides.length; if (i === cur) return;
-      if (morph) { morphTo(i); dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); }); cur = i; return; }
+      if (morph) { morphTo(i); cur = i; return; }
       slides.forEach(function (s, k) {
         s.classList.toggle("on", k === i); s.classList.toggle("left", k < i);
         if (k === i) s.removeAttribute("inert"); else s.setAttribute("inert", "");
       });
-      dots.forEach(function (d, k) { d.setAttribute("aria-current", k === i ? "true" : "false"); });
       cur = i;
     }
     /* turns on its own every 10 seconds; holds while the pointer or focus is on it; picking a slide restarts the 10 seconds */
