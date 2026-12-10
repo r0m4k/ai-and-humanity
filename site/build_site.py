@@ -298,11 +298,16 @@ NAV = [("about", "#top", "About", "lime"), ("events", "#events", "Talks and arti
 nav = "".join("<li>" + det(c, "section", f'<a class="btn" href="{h}">{t}</a>', attrs=f' data-nav="{k}"') + "</li>" for k, h, t, c in NAV)
 cards = [talk_card(TALKS[0]), talk_card(TALKS[1]), post_card(POSTS[0]), talk_card(TALKS[2]), post_card(POSTS[1])] + [talk_card(t) for t in TALKS[3:]]   # then the past talks, newest first
 
+# the empty slots at the end of the wall's last row: a sparse field of crosshair marks (site.js sizes it to the slots left, and hides it when the row is full)
+FILL = '      <li class="wall-fill" aria-hidden="true"><span class="xmark" style="left:26%;top:34%;--xm:84px"></span><span class="xmark" style="left:74%;top:64%;--xm:64px"></span></li>'
+
+
 html = f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1a10'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <title>AI and Humanity · Speaker Series</title>
 <meta name="description" content="A weekly online speaker series and paper club from the HCXAI Lab at Northeastern University, on making AI explainable, accountable and responsible. Free and open to all.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -311,7 +316,7 @@ html = f'''<!doctype html>
 <link rel="stylesheet" href="kit/aih.css?v={VER}">
 <link rel="stylesheet" href="site.css?v={VER}">
 <link rel="stylesheet" href="header.css?v={VER}">
-<script>document.documentElement.classList.add("js");try{{document.documentElement.setAttribute("data-logo",localStorage.getItem("aih-logo2")||"rocket");document.documentElement.setAttribute("data-join",localStorage.getItem("aih-join")||"plus");document.documentElement.setAttribute("data-humn",localStorage.getItem("aih-humn")||"black");document.documentElement.style.setProperty("--lk-main",localStorage.getItem("aih-lkmain")||"1.25")}}catch(e){{document.documentElement.setAttribute("data-logo","rocket")}}</script>
+<script>document.documentElement.classList.add("js");try{{document.documentElement.setAttribute("data-logo",localStorage.getItem("aih-logo2")||"rocket");document.documentElement.setAttribute("data-join",localStorage.getItem("aih-join")||"plus");document.documentElement.setAttribute("data-humn",localStorage.getItem("aih-humn")||"black");document.documentElement.setAttribute("data-morph",localStorage.getItem("aih-morph")||"a");document.documentElement.style.setProperty("--lk-main",localStorage.getItem("aih-lkmain")||"1.25")}}catch(e){{document.documentElement.setAttribute("data-logo","rocket")}}</script>
 </head>
 <body>
 <div class="grounds" aria-hidden="true"><canvas id="ground"></canvas><div class="scrim"></div><div class="grain" id="grain"></div></div>
@@ -328,6 +333,7 @@ html = f'''<!doctype html>
 <main id="main">
 <section class="first" id="top" aria-labelledby="h-first">
   <div class="first-in">
+    <span class="xmark xm-hero" aria-hidden="true"></span>
     <div class="intro">
       <h1 id="h-first" class="vh">AI and Humanity, a speaker series at Northeastern University</h1>
       <div class="desc rise">
@@ -355,6 +361,7 @@ html = f'''<!doctype html>
             {FIELDS_FIG}
           </div>
         </div>
+        <span class="xmark xm-car" aria-hidden="true"></span>
         <div class="car-nav">
           <button type="button" class="car-dot" data-go="0" aria-label="Show the globe" aria-current="true"></button>
           <button type="button" class="car-dot" data-go="1" aria-label="Show the fields diagram"></button>
@@ -366,6 +373,7 @@ html = f'''<!doctype html>
 
 <section class="wallsec" id="events" aria-labelledby="h-wall">
   <div class="wrap">
+    <span class="xmark xm-wall" aria-hidden="true"></span>
     <h2 id="h-wall" class="rise">Talks and articles</h2>
     <div class="tools rise">
       <!-- filter: one choice; the v2 logic, with the three kinds side by side -->
@@ -377,8 +385,11 @@ html = f'''<!doctype html>
         <p class="vh" id="wall-count" aria-live="polite"></p>
       </div>
     </div>
+    <span class="xmark xm-wall2" aria-hidden="true"></span>
+    <span class="xmark xm-wall3" aria-hidden="true"></span>
     <ol class="wall" id="wall" aria-label="Talks and articles">
 {chr(10).join(cards)}
+{FILL}
     </ol>
     <p class="empty" id="wall-empty" hidden>Nothing on this yet. <button type="button" class="btn" data-reset>Show everything</button></p>
   </div>
@@ -386,6 +397,7 @@ html = f'''<!doctype html>
 
 <section class="joinsec" id="join" aria-labelledby="h-join">
   <div class="wrap">
+    <span class="xmark xm-join" aria-hidden="true"></span>
     <h2 id="h-join" class="rise">Become a part</h2>
     <ol class="ways">
 {chr(10).join(way(w) for w in WAYS)}
@@ -397,6 +409,7 @@ html = f'''<!doctype html>
 <footer class="foot">
   <div class="fline wrap">
     <a class="lock sm" href="#top" aria-label="AI and Humanity, Northeastern University, Khoury College of Computer Sciences, back to top">{LOCKUP}</a>
+    <span class="xmark xm-foot" aria-hidden="true"></span>
     <span>Initiative led by Prof. Upol Ehsan and the Human-Centered XAI Lab at Northeastern.</span>
   </div>
 </footer>
@@ -440,6 +453,7 @@ html = f'''<!doctype html>
 
 <script src="engine/land-mask.js?v={VER}"></script>
 <script src="engine/globe.js?v={VER}"></script>
+<script src="morph.js?v={VER}"></script>   <!-- globe ↔ fields diagram on one canvas (options a and d) -->
 <script src="ground.js?v={VER}"></script>
 <script src="site.js?v={VER}"></script>
 <script src="lines.js?v={VER}"></script>

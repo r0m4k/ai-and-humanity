@@ -136,7 +136,7 @@ html = f'''<!doctype html>
   .lk-neu {{ display:block; margin-left:.04em; font:600 .4em/1.08 var(--neu); letter-spacing:.005em; color:#141414; }}
   .lk-nu, .lk-kh {{ display:block; }}
   .lk-nu {{ font-size:1.24em; line-height:1; }}
-  .nu-n {{ color:#D41B2C; }}
+  .nu-n {{ color:#C8102E; }}
   .lk-kh {{ font-family:var(--title); font-weight:700; font-size:.94em; line-height:1.1; letter-spacing:-.015em; margin-top:.04em; }}
   .lk-inline {{ font-family:var(--title); font-weight:500; font-size:1.3em; line-height:0; letter-spacing:-.03em; white-space:nowrap; }}
   .lk-inline .hum, .lk-inline .lk-plus {{ line-height:0; }}

@@ -2,7 +2,7 @@
 
 The Northeastern parts here are STAND-INS, not the university's artwork:
   · the wordmark is set in EB Garamond, a free serif close to Northeastern's wordmark;
-  · the "N" monogram is a serif capital N in Northeastern red (#D41B2C).
+  · the "N" monogram is a serif capital N in Northeastern red (#C8102E).
 For anything public, replace them with the official files from Northeastern's brand team, and check the brand rules:
 universities usually do not allow their marks to be altered or merged into another logo (versions 7–9 and 10).
 
@@ -96,7 +96,7 @@ html = f'''<!doctype html>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=EB+Garamond:wght@500;600&display=swap">
 <link rel="stylesheet" href="../kit/aih.css">
 <style>
-  :root {{ --neu-red:#D41B2C; --neu:"EB Garamond",Garamond,Georgia,serif; }}
+  :root {{ --neu-red:#C8102E; --neu:"EB Garamond",Garamond,Georgia,serif; }}
   body {{ margin:0; font-family:var(--sans); color:var(--ink); background:linear-gradient(160deg,#f3e8f1,#eef5e6 45%,#f8ead8); min-height:100vh; }}
   body::after {{ display:none; }}
   header {{ max-width:1180px; margin:0 auto; padding:48px 32px 8px; }}

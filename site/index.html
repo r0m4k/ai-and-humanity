@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230e1a10'/%3E%3Cpath d='M16 8v16M8 16h16' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
 <title>AI and Humanity · Speaker Series</title>
 <meta name="description" content="A weekly online speaker series and paper club from the HCXAI Lab at Northeastern University, on making AI explainable, accountable and responsible. Free and open to all.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:wght@600&family=Saira:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@400;500;600&family=Archivo:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Serif&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Yellowtail&family=Mr+Dafoe&family=Arizonia&family=Bungee+Shade&family=Codystar&display=swap">   <!-- the logo fonts, also used for the single script word in each title -->
-<link rel="stylesheet" href="kit/aih.css?v=1796836766">
-<link rel="stylesheet" href="site.css?v=1796836766">
-<link rel="stylesheet" href="header.css?v=1796836766">
-<script>document.documentElement.classList.add("js");try{document.documentElement.setAttribute("data-logo",localStorage.getItem("aih-logo2")||"rocket");document.documentElement.setAttribute("data-join",localStorage.getItem("aih-join")||"plus");document.documentElement.setAttribute("data-humn",localStorage.getItem("aih-humn")||"black");document.documentElement.style.setProperty("--lk-main",localStorage.getItem("aih-lkmain")||"1.25")}catch(e){document.documentElement.setAttribute("data-logo","rocket")}</script>
+<link rel="stylesheet" href="kit/aih.css?v=1796933860">
+<link rel="stylesheet" href="site.css?v=1796933860">
+<link rel="stylesheet" href="header.css?v=1796933860">
+<script>document.documentElement.classList.add("js");try{document.documentElement.setAttribute("data-logo",localStorage.getItem("aih-logo2")||"rocket");document.documentElement.setAttribute("data-join",localStorage.getItem("aih-join")||"plus");document.documentElement.setAttribute("data-humn",localStorage.getItem("aih-humn")||"black");document.documentElement.setAttribute("data-morph",localStorage.getItem("aih-morph")||"a");document.documentElement.style.setProperty("--lk-main",localStorage.getItem("aih-lkmain")||"1.25")}catch(e){document.documentElement.setAttribute("data-logo","rocket")}</script>
 </head>
 <body>
 <div class="grounds" aria-hidden="true"><canvas id="ground"></canvas><div class="scrim"></div><div class="grain" id="grain"></div></div>
@@ -28,6 +29,7 @@
 <main id="main">
 <section class="first" id="top" aria-labelledby="h-first">
   <div class="first-in">
+    <span class="xmark xm-hero" aria-hidden="true"></span>
     <div class="intro">
       <h1 id="h-first" class="vh">AI and Humanity, a speaker series at Northeastern University</h1>
       <div class="desc rise">
@@ -55,6 +57,7 @@
             <figure class="fields" style="aspect-ratio:100/92" aria-label="Five fields, Engineering, Policy and Governance, Responsible AI, Humanities and Society, Design and HCI, working toward a more humane future"><svg viewBox="0 0 100 92" aria-hidden="true"><circle class="orbit" cx="50" cy="49" r="36.80"/><g class="spokes"><line x1="50.00" y1="33.40" x2="50.00" y2="12.20"/><line x1="64.84" y1="44.18" x2="85.00" y2="37.63"/><line x1="59.17" y1="61.62" x2="71.63" y2="78.77"/><line x1="40.83" y1="61.62" x2="28.37" y2="78.77"/><line x1="35.16" y1="44.18" x2="15.00" y2="37.63"/></g><g class="dots"><circle cx="50.00" cy="33.40" r=".8"/><circle cx="64.84" cy="44.18" r=".8"/><circle cx="59.17" cy="61.62" r=".8"/><circle cx="40.83" cy="61.62" r=".8"/><circle cx="35.16" cy="44.18" r=".8"/></g></svg><p class="hub" style="left:50%;top:53.26%;width:28%"><span class="cap">A more</span><span class="hw"><span class="hum">humane</span></span><span class="cap">future</span></p><ul><li style="left:50.00%;top:13.26%;width:30%"><b>Engineering</b><span>What can we build?</span></li><li style="left:85.00%;top:40.90%;width:30%"><b>Policy &amp; Governance</b><span>How should we govern it?</span></li><li style="left:71.63%;top:85.62%;width:30%"><b>Responsible AI</b><span>How do we get it right?</span></li><li style="left:28.37%;top:85.62%;width:30%"><b>Humanities &amp; Society</b><span>What matters to us?</span></li><li style="left:15.00%;top:40.90%;width:30%"><b>Design &amp; HCI</b><span>How should we live with it?</span></li></ul></figure>
           </div>
         </div>
+        <span class="xmark xm-car" aria-hidden="true"></span>
         <div class="car-nav">
           <button type="button" class="car-dot" data-go="0" aria-label="Show the globe" aria-current="true"></button>
           <button type="button" class="car-dot" data-go="1" aria-label="Show the fields diagram"></button>
@@ -66,6 +69,7 @@
 
 <section class="wallsec" id="events" aria-labelledby="h-wall">
   <div class="wrap">
+    <span class="xmark xm-wall" aria-hidden="true"></span>
     <h2 id="h-wall" class="rise">Talks and articles</h2>
     <div class="tools rise">
       <!-- filter: one choice; the v2 logic, with the three kinds side by side -->
@@ -77,6 +81,8 @@
         <p class="vh" id="wall-count" aria-live="polite"></p>
       </div>
     </div>
+    <span class="xmark xm-wall2" aria-hidden="true"></span>
+    <span class="xmark xm-wall3" aria-hidden="true"></span>
     <ol class="wall" id="wall" aria-label="Talks and articles">
       <li class="card talk upcoming" data-type="talk" data-kind="up" data-start="2026-12-10T16:00:00-05:00">
         <div class="cbody">
@@ -219,6 +225,7 @@
         </div>
         <div class="more" hidden><p>Claims that large language models “pass the Turing test” judge only whether their output looks human, not how it was produced. Gary Marcus argued that imitation is not intelligence: similar answers can hide very different reasoning, and very different abilities to generalise.</p><p>He also questioned whether human likeness should guide AI at all, since it can copy human biases, make manipulation easier and favour replacing people over helping them. The alternative: build AI that strengthens human abilities, and judge it by evidence of its effect on people’s lives.</p><p class="paper"><b>The paper.</b> <a href="https://doi.org/10.31234/osf.io/zn5u9_v1" target="_blank" rel="noopener">Human likeness is a misplaced benchmark for artificial intelligence</a>. Valerio Capraro, Gary Marcus, Walter Quattrociocchi. <i>PsyArXiv, 2026</i>.</p><p class="bio"><b>About the speaker.</b> Gary Marcus is a cognitive scientist, Professor Emeritus of Psychology and Neural Science at NYU, and a prominent critic of deep-learning-only approaches to AI. He founded Geometric Intelligence, acquired by Uber, and his books include Rebooting AI and Taming Silicon Valley.</p><p class="act-up"><a class="btn dark" href="https://example.org/aih-series/register">Sign up</a></p></div>
       </li>
+      <li class="wall-fill" aria-hidden="true"><span class="xmark" style="left:26%;top:34%;--xm:84px"></span><span class="xmark" style="left:74%;top:64%;--xm:64px"></span></li>
     </ol>
     <p class="empty" id="wall-empty" hidden>Nothing on this yet. <button type="button" class="btn" data-reset>Show everything</button></p>
   </div>
@@ -226,6 +233,7 @@
 
 <section class="joinsec" id="join" aria-labelledby="h-join">
   <div class="wrap">
+    <span class="xmark xm-join" aria-hidden="true"></span>
     <h2 id="h-join" class="rise">Become a part</h2>
     <ol class="ways">
       <li class="way rise" data-class="lime">
@@ -256,6 +264,7 @@
 <footer class="foot">
   <div class="fline wrap">
     <a class="lock sm" href="#top" aria-label="AI and Humanity, Northeastern University, Khoury College of Computer Sciences, back to top"><span class="lk-main">AI <span class="lk-plus"><span class="j-plus">+</span><span class="j-x">×</span></span> <span class="hum">Huma<span class="hum-n">n</span>ity</span></span><span class="lk-neu"><span class="lk-nu"><span class="nu-n">N</span>ortheastern University</span><span class="lk-kh">Khoury College of Computer Sciences</span></span></a>
+    <span class="xmark xm-foot" aria-hidden="true"></span>
     <span>Initiative led by Prof. Upol Ehsan and the Human-Centered XAI Lab at Northeastern.</span>
   </div>
 </footer>
@@ -297,11 +306,12 @@
   </div>
 </dialog>
 
-<script src="engine/land-mask.js?v=1796836766"></script>
-<script src="engine/globe.js?v=1796836766"></script>
-<script src="ground.js?v=1796836766"></script>
-<script src="site.js?v=1796836766"></script>
-<script src="lines.js?v=1796836766"></script>
-<script src="options.js?v=1796836766"></script>   <!-- review menus (gradient, fonts); remove once decided -->
+<script src="engine/land-mask.js?v=1796933860"></script>
+<script src="engine/globe.js?v=1796933860"></script>
+<script src="morph.js?v=1796933860"></script>   <!-- globe ↔ fields diagram on one canvas (options a and d) -->
+<script src="ground.js?v=1796933860"></script>
+<script src="site.js?v=1796933860"></script>
+<script src="lines.js?v=1796933860"></script>
+<script src="options.js?v=1796933860"></script>   <!-- review menus (gradient, fonts); remove once decided -->
 </body>
 </html>

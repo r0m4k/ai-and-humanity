@@ -56,8 +56,8 @@
   /* a little more colour: coloured fields (not the near-white ones) a touch stronger */
   ["bTop", "bMid", "bEnd"].forEach(function (n) { SCENES[n].f.forEach(function (f) { if (Math.min(f[4][0], f[4][1], f[4][2]) < .93) f[3] = Math.min(1, f[3] * 1.15); }); });
 
-  /* Northeastern red: every pink or lilac field turned into a pale Northeastern red (#D41B2C) of the same lightness */
-  var NEU = hex("#d41b2c"), NEU_L = .299 * NEU[0] + .587 * NEU[1] + .114 * NEU[2];
+  /* Northeastern red: every pink or lilac field turned into a pale Northeastern red (#C8102E) of the same lightness */
+  var NEU = hex("#c8102e"), NEU_L = .299 * NEU[0] + .587 * NEU[1] + .114 * NEU[2];
   function toRed(src) {
     return { bg: src.bg.slice(), warp: src.warp, streak: 0, f: src.f.map(function (f) {
       var c = f[4], g = f.slice();

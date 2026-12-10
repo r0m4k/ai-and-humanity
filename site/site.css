@@ -127,6 +127,7 @@ html:has(.sheet[open]){overflow:hidden}
 
 /* ---- footer F6 ---- */
 .fline{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding-block:20px 28px;font-size:15px}
+@media (max-width:1199px){.fline{padding-bottom:68px}}   /* narrow margins: the last line clears the settings button in the lower left corner */
 .fline .lock{text-decoration:none}
 .foot,.foot *{font-family:var(--sans)}   /* the footer is always Inter Tight, whatever the Fonts menu sets */
 .foot .hum *{font-family:inherit}   /* but the logo keeps its own font, so the n in "Humanity" matches the rest of the word */
@@ -337,8 +338,8 @@ html[data-logo=bungee] .hum{font-family:"Bungee Shade",sans-serif;font-size:.86e
 html[data-logo=codystar] .hum{font-family:"Codystar",sans-serif;font-size:1em;letter-spacing:0}
 html[data-logo=tron] .hum{font-family:"Tron",sans-serif;font-size:1em;letter-spacing:.02em}
 html[data-logo=rocket] .hum{font-family:"Rocket Rinder","Kaushan Script",cursive;font-size:1em}   /* Kaushan shows where the Rocket Rinder file is not deployed */
-.lk-nu .nu-n{color:#D41B2C}   /* the "N" of Northeastern in Northeastern red */
-html[data-humn=red] .hum-n{color:#D41B2C}   /* option (Logo menu): the N of Humanity in Northeastern red too; off by default */
+.lk-nu .nu-n{color:#C8102E}   /* the "N" of Northeastern in Northeastern red */
+html[data-humn=red] .hum-n{color:#C8102E}   /* option (Logo menu): the N of Humanity in Northeastern red too; off by default */
 
 /* ---- the fields diagram: a band of its own before "Talks and articles" ---- */
 .fields{position:relative;margin:0;width:100%;container-type:inline-size}
@@ -360,6 +361,9 @@ html[data-humn=red] .hum-n{color:#D41B2C}   /* option (Logo menu): the N of Huma
 .fields li span{font:400 max(11.5px,2.8cqw)/1.25 var(--sans);opacity:.72}
 /* ---- the carousel in the globe column: globe, then the diagram, stacked in one cell ---- */
 .car{width:100%;max-width:720px;display:grid;justify-items:center;gap:6px}
+/* wide but short windows (laptops at 1280×720, 1366×768): the square globe / diagram also fits the window's height,
+   below the header, so it is never cut off at the bottom or pushed up under the logo */
+@media (min-width:861px){.car{max-width:min(720px,calc(100vh - clamp(160px,13.5vw,196px) - 44px));max-width:min(720px,calc(100svh - clamp(160px,13.5vw,196px) - 44px))}}
 .slides{display:grid;width:100%;touch-action:pan-y}
 .slide{grid-area:1/1;display:grid;place-items:center;width:100%;opacity:0;visibility:hidden;transform:translateX(24px);
   transition:opacity .5s var(--ease),transform .5s var(--ease),visibility 0s linear .5s}
@@ -374,3 +378,34 @@ html[data-humn=red] .hum-n{color:#D41B2C}   /* option (Logo menu): the N of Huma
 .car-dot[aria-current=true]::before{width:18px;opacity:.8}
 .car button:focus-visible{outline:2px solid var(--ink);outline-offset:1px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none;transform:none}}
+
+/* ---- crosshair marks (after Khoury's pages): a hairline "+" off the corner of a few blocks, like a printer's registration mark ---- */
+.xmark{position:absolute;width:var(--xm,84px);height:var(--xm,84px);pointer-events:none;z-index:0}
+.xmark::before,.xmark::after{content:"";position:absolute;background:var(--ink);opacity:.32}
+.xmark::before{left:0;right:0;top:50%;height:1px}
+.xmark::after{top:0;bottom:0;left:50%;width:1px}
+.car,.wallsec .wrap,.joinsec .wrap{position:relative}
+.xm-car{right:4%;bottom:34px}                                      /* off the lower right of the globe / diagram */
+.xm-wall{right:clamp(16px,4vw,56px);top:-6px;--xm:64px}            /* level with "Talks and articles", at the far edge of the cards */
+.xm-join{left:calc(clamp(16px,4vw,56px) - 42px);bottom:-30px}      /* off the lower left corner of the "Become a part" cards */
+@media (max-width:640px){.xmark{--xm:52px}.xm-car{right:2%;bottom:28px}.xm-join{left:-10px}}
+/* more marks: the top of the first screen, both margins of the wall, the footer */
+.first-in,.fline{position:relative}
+.xm-hero{left:calc(50% + 2px);top:clamp(96px,9vw,128px);--xm:56px}           /* above the text column, in the open ground under the menu */
+.xm-wall2{left:calc(clamp(16px,4vw,56px) - 98px);top:38%}                     /* in the left margin, beside the cards */
+.xm-wall3{right:calc(clamp(16px,4vw,56px) - 98px);top:72%}                    /* in the right margin, lower down */
+.xm-foot{right:0;top:-38px;--xm:56px}                                          /* over the footer credit */
+@media (max-width:1499px){.xm-wall2,.xm-wall3{display:none}}                  /* no margin to sit in (the content runs to 1280px) */
+@media (max-width:860px){.xm-hero{display:none}}
+
+/* ---- the empty slots at the end of the wall: crosshair marks instead of blank ground ---- */
+.wall-fill{position:relative;min-width:0;list-style:none}
+.wall-fill[hidden]{display:none}
+.wall-fill .xmark{translate:-50% -50%}
+
+
+/* morph mode: one canvas; the diagram slide is kept only for screen readers */
+.car.morph .slide.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;opacity:1;visibility:visible}
+/* scroll-driven morph on wide screens: the first screen stays put while the globe turns into the diagram */
+.first.scrolly{display:block;height:calc(100vh + 110vh);min-height:0}
+.first.scrolly .first-in{position:sticky;top:0;min-height:100vh;min-height:100svh;align-content:center}

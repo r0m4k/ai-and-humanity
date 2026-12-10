@@ -150,6 +150,12 @@
     hn.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === humn); });
   }
   applyHumn();
+  /* the globe and the diagram: morph a (particle assembly), morph d (satellites), or the two-slide carousel; reloads the page */
+  var mph = document.documentElement.getAttribute("data-morph") || "a";
+  var mp = seg(row(po, "Globe and diagram"), [["a", "Assemble"], ["d", "Satellites"], ["carousel", "Carousel"]], function (k) {
+    try { localStorage.setItem("aih-morph", k); } catch (e) {} location.reload(); }, "morph");
+  mp.style.cssText = "display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px";
+  mp.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === mph); });
   /* size of "AI + Humanity" in the lock-up: a slider, 1× to 2.5× (default 1.25×) */
   var lkm = 1.25; try { lkm = parseFloat(localStorage.getItem("aih-lkmain")) || lkm; } catch (e) {}
   var sr = row(po, "Size of AI + Humanity"), sl = document.createElement("input"), out = document.createElement("output");
