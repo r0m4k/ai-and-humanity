@@ -286,8 +286,8 @@
 
     function draw() {
       raf = 0; if (!dirty) return;
-      var tnow = performance.now();   /* minFrame: at most one redraw per minFrame ms (phones: 30 a second) */
-      if (MINF && tnow - lastDraw < MINF - 2) { raf = requestAnimationFrame(draw); return; }
+      var tnow = performance.now();   /* minFrame: while the globe only spins, at most one redraw per minFrame ms (phones: 30 a second) */
+      if (MINF && p <= 0 && tnow - lastDraw < MINF - 2) { raf = requestAnimationFrame(draw); return; }   /* only while it just spins: the morph itself runs at full rate */
       lastDraw = tnow; dirty = false;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       if (p <= 0) plainGlobe(lon);

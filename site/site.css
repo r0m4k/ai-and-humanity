@@ -407,3 +407,8 @@ html[data-humn=red] .hum-n{color:#C8102E}   /* option (Logo menu): the N of Huma
 /* scroll-driven morph on wide screens: the first screen stays put while the globe turns into the diagram */
 .first.scrolly{display:block;height:calc(100vh + 110vh);min-height:0}
 .first.scrolly .first-in{position:sticky;top:0;min-height:100vh;min-height:100svh;align-content:center}
+/* phones and tablets: the globe itself is pinned (sticky) under the header for a screen's height of scrolling while it
+   turns into the diagram, then scrolls on; sizes come from site.js (--carh, --mtop, --mrun) */
+.first.mpin .gcol{display:block;height:calc(var(--carh,100vw) + var(--mrun,100vh))}
+.first.mpin .car{position:sticky;top:var(--mtop,90px)}
+.svh-probe{position:fixed;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none}

@@ -440,13 +440,25 @@
          globe turns into the diagram, then lets go. Phones: the morph follows the globe as it crosses the screen. */
       var first = document.getElementById("top");
       function pinned() { return innerWidth >= 861; }
-      function layout() { first.classList.toggle("scrolly", pinned()); }
+      /* phones and tablets: the globe is pinned in the middle of the screen, under the header, for MRUN px of scroll while
+         the morph plays; sized from the small viewport height (svh), so Safari's toolbar coming and going moves nothing */
+      var gcol = car.parentNode, probe = document.createElement("div"), head = document.querySelector(".head"), MTOP = 0, MRUN = 0, sizedFor = 0;
+      probe.className = "svh-probe"; document.body.appendChild(probe);
+      function sizePin() {
+        if (sizedFor === innerWidth) return; sizedFor = innerWidth;
+        var vh = probe.offsetHeight || innerHeight, hh = head ? head.offsetHeight : 80, ch = car.offsetHeight;
+        MTOP = Math.round(hh + Math.max(8, (vh - hh - ch) / 2)); MRUN = Math.round(vh);
+        first.style.setProperty("--carh", ch + "px"); first.style.setProperty("--mtop", MTOP + "px"); first.style.setProperty("--mrun", MRUN + "px");
+      }
+      function layout() {
+        first.classList.toggle("scrolly", pinned()); first.classList.toggle("mpin", !pinned());
+        if (!pinned()) sizePin(); else sizedFor = 0;
+      }
       function onScroll() {
         var q;
         if (pinned()) { var r = first.getBoundingClientRect(), run = first.offsetHeight - innerHeight; q = run > 0 ? -r.top / run : 0; q = (q - 0.1) / 0.75; }
-        /* phones and tablets: the globe (and its campus network) is whole on screen before the morph starts, once its top
-           is 40% down the screen; the diagram is complete while it is still all in view (top 5% down) */
-        else { var b = stage.getBoundingClientRect(); q = (innerHeight * 0.4 - b.top) / (innerHeight * 0.35); }
+        /* phones: how far the page has scrolled since the globe stuck; the morph runs over the middle 80% of the pin */
+        else { var stuck = MTOP - gcol.getBoundingClientRect().top; q = (stuck - MRUN * 0.1) / (MRUN * 0.8); }
         q = Math.max(0, Math.min(1, q));
         if (q !== g.getProgress()) { g.setProgress(q); placeNet(); }
       }
