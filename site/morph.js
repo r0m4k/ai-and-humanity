@@ -102,18 +102,19 @@
     }
     /* each pixel eases towards its new size and strength instead of snapping to it (time constant TAU),
        which halves the frame-to-frame "jiggle" of the turning lattice; used by every state, so it never changes */
-    var TAU = 300, FIXED = opts.frameMs || 0, unsettled = false;   /* frameMs: a fixed step per drawn frame (for recording) */
+    var TAU = 300, FIXED = opts.frameMs || 0, unsettled = false, MINF = opts.minFrame || 0, lastDraw = 0;   /* frameMs: a fixed step per drawn frame (for recording) */
     function calm(list) {
       var now = performance.now(), sm = cache.sm;
       if (!sm || sm.n !== list.length) { sm = cache.sm = { n: list.length, r: new Float32Array(list.length), a: new Float32Array(list.length), t: 0 }; for (var i = 0; i < list.length; i++) { sm.r[i] = list[i].r || 0; sm.a[i] = list[i].a; } }
-      var dt = FIXED || (sm.t ? Math.min(60, now - sm.t) : 0), k = dt > 0 ? 1 - Math.exp(-dt / TAU) : 0, out = new Array(list.length), left = false;
+      if (!sm.out || sm.out.length !== list.length) sm.out = list.map(function () { return {}; });   /* reused every frame: no garbage */
+      var dt = FIXED || (sm.t ? Math.min(60, now - sm.t) : 0), k = dt > 0 ? 1 - Math.exp(-dt / TAU) : 0, out = sm.out, left = false;
       sm.t = now;
       for (var j = 0; j < list.length; j++) {
         var q = list[j], tr = q.r || 0, ta = q.a || sm.a[j];
         sm.r[j] += (tr - sm.r[j]) * k; sm.a[j] += (ta - sm.a[j]) * k;
         if (Math.abs(tr - sm.r[j]) > 0.15) left = true;
         var r = sm.r[j];
-        out[j] = { x: q.x, y: q.y, rr: q.rr, a: sm.a[j], s: r < 0.07 * G.c * 1.9 ? 0 : Math.max(1, Math.round(r * dpr)) / dpr };
+        var o = out[j]; o.x = q.x; o.y = q.y; o.rr = q.rr; o.a = sm.a[j]; o.s = r < 0.07 * G.c * 1.9 ? 0 : Math.max(1, Math.round(r * dpr)) / dpr;
       }
       unsettled = left; return out;
     }
@@ -284,7 +285,10 @@
     }
 
     function draw() {
-      raf = 0; if (!dirty) return; dirty = false;
+      raf = 0; if (!dirty) return;
+      var tnow = performance.now();   /* minFrame: at most one redraw per minFrame ms (phones: 30 a second) */
+      if (MINF && tnow - lastDraw < MINF - 2) { raf = requestAnimationFrame(draw); return; }
+      lastDraw = tnow; dirty = false;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
       if (p <= 0) plainGlobe(lon);
       else if (p >= 1) drawDiagram(1);

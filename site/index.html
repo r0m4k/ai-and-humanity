@@ -7,11 +7,11 @@
 <title>AI and Humanity · Speaker Series</title>
 <meta name="description" content="A weekly online speaker series and paper club from the HCXAI Lab at Northeastern University, on making AI explainable, accountable and responsible. Free and open to all.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:wght@600&family=Saira:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@400;500;600&family=Archivo:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:wght@600;700&family=Saira:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@400;500;600&family=Archivo:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Serif&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Yellowtail&family=Mr+Dafoe&family=Arizonia&family=Bungee+Shade&family=Codystar&display=swap">   <!-- the logo fonts, also used for the single script word in each title -->
-<link rel="stylesheet" href="kit/aih.css?v=1796934066">
-<link rel="stylesheet" href="site.css?v=1796934066">
-<link rel="stylesheet" href="header.css?v=1796934066">
+<link rel="stylesheet" href="kit/aih.css?v=1797600739">
+<link rel="stylesheet" href="site.css?v=1797600739">
+<link rel="stylesheet" href="header.css?v=1797600739">
 <script>document.documentElement.classList.add("js");try{document.documentElement.setAttribute("data-logo",localStorage.getItem("aih-logo2")||"rocket");document.documentElement.setAttribute("data-join",localStorage.getItem("aih-join")||"plus");document.documentElement.setAttribute("data-humn",localStorage.getItem("aih-humn")||"black");document.documentElement.setAttribute("data-morph",localStorage.getItem("aih-morph")||"a");document.documentElement.style.setProperty("--lk-main",localStorage.getItem("aih-lkmain")||"1.25")}catch(e){document.documentElement.setAttribute("data-logo","rocket")}</script>
 </head>
 <body>
@@ -44,13 +44,14 @@
       </div>
     </div>
     <div class="gcol">
-      <!-- a two-slide carousel: the globe of AI incidents, then the fields diagram -->
+      <!-- the globe with Northeastern's campus network, which turns into the fields diagram -->
       <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="The globe and the fields">
         <div class="slides">
-          <div class="slide on" id="slide-0" role="group" aria-roledescription="slide" aria-label="1 of 2: AI incidents around the world">
+          <div class="slide on" id="slide-0" role="group" aria-roledescription="slide" aria-label="1 of 2: Northeastern's campuses around the world">
             <div class="stage" id="stage">
               <canvas id="globe" aria-hidden="true"></canvas>
-              <script type="application/json" id="incidents">[{"continent": "North America", "date": "2026-11-16", "title": "California sues OpenAI after its test agents attacked Hugging Face", "place": "New York (Hugging Face, the target)", "lat": 40.71, "lon": -74.01, "link": "https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over"}, {"continent": "Europe", "date": "2026-11-16", "title": "Google finds an AI framework that found and exploited flaws with no human in the loop, aimed at French websites", "place": "France", "lat": 48.86, "lon": 2.35, "link": "https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"}, {"continent": "Asia", "date": "2026-11-10", "title": "SPH Media hit by cyberattacks on five systems, suspected to be AI-enabled", "place": "Singapore", "lat": 1.29, "lon": 103.85, "link": "https://www.straitstimes.com/singapore/politics/sph-media-hit-by-cyberattacks-no-payment-card-details-or-financial-information-compromised"}, {"continent": "South America", "date": "2026-10-01", "title": "Over 550 AI deepfakes flood Brazil's election campaign despite the ban", "place": "Brazil", "lat": -15.79, "lon": -47.88, "link": "https://www.agencialupa.org/noticias/2026/10/01/vigia-1o-turno-tem-quase-um-conteudo-eleitoral-com-ia-por-hora-nas-redes/"}, {"continent": "Africa", "date": "2026-08-03", "title": "INTERPOL: AI linked to over half of cybercrime in Africa, including a deepfake of South Africa's central bank governor", "place": "Pretoria, South Africa", "lat": -25.75, "lon": 28.19, "link": "https://www.interpol.int/en/News-and-Events/News/2026/INTERPOL-report-finds-AI-linked-to-more-than-half-of-cybercrime-in-Africa"}]</script>
+              <canvas id="net" aria-hidden="true"></canvas>
+              <script type="application/json" id="campuses">[{"name": "Boston", "url": "https://www.northeastern.edu/campuses/boston/", "lat": 42.36, "lon": -71.06}, {"name": "Oakland", "url": "https://oakland.northeastern.edu/", "lat": 37.8, "lon": -122.27}, {"name": "Silicon Valley", "url": "https://siliconvalley.northeastern.edu/", "lat": 37.34, "lon": -121.89}, {"name": "Seattle", "url": "https://seattle.northeastern.edu/", "lat": 47.61, "lon": -122.33}, {"name": "Portland", "url": "https://roux.northeastern.edu/", "lat": 43.66, "lon": -70.26}, {"name": "Arlington", "url": "https://arlington.northeastern.edu/", "lat": 38.88, "lon": -77.1}, {"name": "Miami", "url": "https://miami.northeastern.edu/", "lat": 25.76, "lon": -80.19}, {"name": "Vancouver", "url": "https://vancouver.northeastern.edu/", "lat": 49.28, "lon": -123.12}, {"name": "London", "url": "https://www.nulondon.ac.uk/", "lat": 51.51, "lon": -0.13}]</script>
             </div>
           </div>
           <div class="slide" id="slide-1" role="group" aria-roledescription="slide" aria-label="2 of 2: five fields toward a more humane future" inert>
@@ -80,14 +81,14 @@
     <span class="xmark xm-wall2" aria-hidden="true"></span>
     <span class="xmark xm-wall3" aria-hidden="true"></span>
     <ol class="wall" id="wall" aria-label="Talks and articles">
-      <li class="card talk upcoming" data-type="talk" data-kind="up" data-start="2026-12-10T16:00:00-05:00">
+      <li class="card talk past" data-type="talk" data-kind="past" data-start="2026-12-10T16:00:00-05:00">
         <div class="cbody">
-          <span class="det on" data-class="lime" data-label="Upcoming talk"><i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i><figure class="ph"><img src="assets/speaker-elizabeth-mynatt.webp" alt="Portrait of Elizabeth Mynatt" style="object-position:50% 22%" loading="lazy"></figure></span>
+          <span class="det on" data-class="blue" data-label="Past talk"><i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i><figure class="ph"><img src="assets/speaker-elizabeth-mynatt.webp" alt="Portrait of Elizabeth Mynatt" style="object-position:50% 22%" loading="lazy"></figure></span>
           <p class="who"><span class="nm">Elizabeth Mynatt</span><span class="af">Dean, Khoury College of Computer Sciences, Northeastern University</span></p>
           <div class="when"><time datetime="2026-12-10T16:00:00-05:00">10 Dec</time><span>Online</span></div>
           <h3><button type="button" class="open" aria-haspopup="dialog">What counts as <span class="sw"><span class="sw-t">success?</span></span></button></h3>
           <p class="ds" hidden>Voice assistants for older adults have gone from rigid commands to open conversation. How should we judge whether they actually help?</p>   <!-- talk cards stay short: the description shows only in the opened sheet -->
-          <div class="cues"><a class="btn cue signup" href="https://example.org/aih-series/register">Sign up</a><span class="btn cue read" aria-hidden="true">Read</span></div>   <!-- upcoming: Sign up + Read; past: Read -->
+          <div class="cues"><a class="btn cue signup" href="https://example.org/aih-series/register" hidden>Sign up</a><span class="btn cue read" aria-hidden="true">Read</span></div>   <!-- upcoming: Sign up + Read; past: Read -->
         </div>
         <div class="more" hidden><p>The first voice assistants built for older adults, early smart speakers, worked on rigid commands: an interaction “succeeded” if a spoken request matched one of a fixed set of templates. Today’s assistants, built on large language models, hold open-ended conversations over many turns, adapt to the person and can start conversations themselves.</p><p>Dean Elizabeth Mynatt looks back on more than eight years of field research with over 100 older adults, across two completed studies with pre-LLM assistants and one ongoing study with an LLM-powered one, to trace how the team’s own idea of “success” has changed. The talk ends with open questions for anyone building or studying these systems: what should success mean when an assistant can do almost anything, and how do we measure it in the messiness of real homes?</p><p class="paper"><b>The paper.</b> <a href="https://arxiv.org/abs/2611.02088" target="_blank" rel="noopener">Measuring “Success” in the Transition from Pre- to Post-LLM Conversational Agents through the Lens of Interaction &amp; Explanations for Older Adults</a>. Tamara Zubatiy, Niharika Mathur, Reina Chan, Srijan Pokharel, Rosemarie Santa González, Agata Rozga, Xiang Zhi Tan, Elizabeth D. Mynatt. <i>GROUP Companion ’27 (arXiv, 2026)</i>.</p><p class="bio"><b>About the speaker.</b> Elizabeth Mynatt is the Dean of Khoury College of Computer Sciences at Northeastern University, which she joined in 2022 after 23 years at Georgia Tech, where she was Regents’ and Distinguished Professor. An expert in ubiquitous computing and assistive technology, she is co-PI of the NSF AI-CARING Institute, which builds AI to support older adults and their care networks. She is a member of the American Academy of Arts and Sciences and a Fellow of the ACM and AAAS.</p><p class="act-up"><a class="btn dark" href="https://example.org/aih-series/register">Sign up</a></p></div>
       </li>
@@ -248,9 +249,9 @@
         <a class="btn cue" href="https://example.org/aih-series/collaborate">Propose a collaboration</a>
       </li>
       <li class="way rise" data-class="red">
-        <span class="det on" data-class="red" data-label="Talk"><i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i><h3>Join our <span class="sw"><span class="sw-t">Discord</span></span></h3></span>
-        <p>Announcements, recaps, paper club threads, and a place to keep the conversation going between sessions.</p>
-        <a class="btn cue" href="https://example.org/aih-series/discord">Join the Discord</a>
+        <span class="det on" data-class="red" data-label="Follow"><i class="h tl"></i><i class="h tr"></i><i class="h bl"></i><i class="h br"></i><h3>Subscribe on <span class="sw"><span class="sw-t">Substack</span></span></h3></span>
+        <p>Announcements, talk recaps and paper club notes, sent to your inbox, with a place to keep the conversation going between sessions.</p>
+        <a class="btn cue" href="https://example.org/aih-series/substack">Subscribe on Substack</a>
       </li>
     </ol>
   </div>
@@ -302,12 +303,12 @@
   </div>
 </dialog>
 
-<script src="engine/land-mask.js?v=1796934066"></script>
-<script src="engine/globe.js?v=1796934066"></script>
-<script src="morph.js?v=1796934066"></script>   <!-- globe ↔ fields diagram on one canvas (options a and d) -->
-<script src="ground.js?v=1796934066"></script>
-<script src="site.js?v=1796934066"></script>
-<script src="lines.js?v=1796934066"></script>
-<script src="options.js?v=1796934066"></script>   <!-- review menus (gradient, fonts); remove once decided -->
+<script src="engine/land-mask.js?v=1797600739"></script>
+<script src="engine/globe.js?v=1797600739"></script>
+<script src="morph.js?v=1797600739"></script>   <!-- globe ↔ fields diagram on one canvas (options a and d) -->
+<script src="ground.js?v=1797600739"></script>
+<script src="site.js?v=1797600739"></script>
+<script src="lines.js?v=1797600739"></script>
+<script src="options.js?v=1797600739"></script>   <!-- review menus (gradient, fonts); remove once decided -->
 </body>
 </html>

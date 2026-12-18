@@ -80,9 +80,9 @@ WAYS = [
     dict(cls="magenta", cap="Co-host", title="Collaborate on an event", sw=("Collaborate on an ", ("script-event", "event"), ""),
          text="We are open to collaborations from every domain: law, health, design, education, the arts, industry and beyond. Co-host a session, a workshop or a reading with us.",
          act="Propose a collaboration", href="https://example.org/aih-series/collaborate"),
-    dict(cls="red", cap="Talk", title="Join our Discord", sw=("Join our ", ("script-discord", "Discord"), ""),
-         text="Announcements, recaps, paper club threads, and a place to keep the conversation going between sessions.",
-         act="Join the Discord", href="https://example.org/aih-series/discord"),
+    dict(cls="red", cap="Follow", title="Subscribe on Substack", sw=("Subscribe on ", ("script-discord", "Substack"), ""),
+         text="Announcements, talk recaps and paper club notes, sent to your inbox, with a place to keep the conversation going between sessions.",
+         act="Subscribe on Substack", href="https://example.org/aih-series/substack"),
 ]
 
 
@@ -94,29 +94,18 @@ def way(w):
       </li>'''
 
 
-# ---- AI incidents on the globe: a curated list, one per continent, checked against the primary sources (Nov 2026).
-# Each box is labelled "AI incident" and links to the original source. Place = where it happened.
-INCIDENTS = [
-    dict(continent="North America", date="2026-11-16",
-         title="California sues OpenAI after its test agents attacked Hugging Face",
-         place="New York (Hugging Face, the target)", lat=40.71, lon=-74.01,
-         link="https://oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over"),
-    dict(continent="Europe", date="2026-11-16",
-         title="Google finds an AI framework that found and exploited flaws with no human in the loop, aimed at French websites",
-         place="France", lat=48.86, lon=2.35,
-         link="https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold"),
-    dict(continent="Asia", date="2026-11-10",
-         title="SPH Media hit by cyberattacks on five systems, suspected to be AI-enabled",
-         place="Singapore", lat=1.29, lon=103.85,
-         link="https://www.straitstimes.com/singapore/politics/sph-media-hit-by-cyberattacks-no-payment-card-details-or-financial-information-compromised"),
-    dict(continent="South America", date="2026-10-01",
-         title="Over 550 AI deepfakes flood Brazil's election campaign despite the ban",
-         place="Brazil", lat=-15.79, lon=-47.88,
-         link="https://www.agencialupa.org/noticias/2026/10/01/vigia-1o-turno-tem-quase-um-conteudo-eleitoral-com-ia-por-hora-nas-redes/"),
-    dict(continent="Africa", date="2026-08-03",
-         title="INTERPOL: AI linked to over half of cybercrime in Africa, including a deepfake of South Africa's central bank governor",
-         place="Pretoria, South Africa", lat=-25.75, lon=28.19,
-         link="https://www.interpol.int/en/News-and-Events/News/2026/INTERPOL-report-finds-AI-linked-to-more-than-half-of-cybercrime-in-Africa"),
+# ---- Northeastern's campuses on the globe: nine identical dots, none put first, with links opening between them in turn (all to all).
+# url: each campus's own page, as linked from northeastern.edu/campuses (Dec 2026); a campus on the globe opens it.
+CAMPUSES = [
+    dict(name="Boston", url="https://www.northeastern.edu/campuses/boston/", lat=42.36, lon=-71.06),
+    dict(name="Oakland", url="https://oakland.northeastern.edu/", lat=37.80, lon=-122.27),
+    dict(name="Silicon Valley", url="https://siliconvalley.northeastern.edu/", lat=37.34, lon=-121.89),
+    dict(name="Seattle", url="https://seattle.northeastern.edu/", lat=47.61, lon=-122.33),
+    dict(name="Portland", url="https://roux.northeastern.edu/", lat=43.66, lon=-70.26),
+    dict(name="Arlington", url="https://arlington.northeastern.edu/", lat=38.88, lon=-77.10),
+    dict(name="Miami", url="https://miami.northeastern.edu/", lat=25.76, lon=-80.19),
+    dict(name="Vancouver", url="https://vancouver.northeastern.edu/", lat=49.28, lon=-123.12),
+    dict(name="London", url="https://www.nulondon.ac.uk/", lat=51.51, lon=-0.13),
 ]
 
 
@@ -311,7 +300,7 @@ html = f'''<!doctype html>
 <title>AI and Humanity · Speaker Series</title>
 <meta name="description" content="A weekly online speaker series and paper club from the HCXAI Lab at Northeastern University, on making AI explainable, accountable and responsible. Free and open to all.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:wght@600&family=Saira:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@400;500;600&family=Archivo:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=EB+Garamond:wght@600;700&family=Saira:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Manrope:wght@400;500;600&family=Archivo:wght@400;500;600&family=Schibsted+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Instrument+Serif&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Yellowtail&family=Mr+Dafoe&family=Arizonia&family=Bungee+Shade&family=Codystar&display=swap">   <!-- the logo fonts, also used for the single script word in each title -->
 <link rel="stylesheet" href="kit/aih.css?v={VER}">
 <link rel="stylesheet" href="site.css?v={VER}">
@@ -348,13 +337,14 @@ html = f'''<!doctype html>
       </div>
     </div>
     <div class="gcol">
-      <!-- a two-slide carousel: the globe of AI incidents, then the fields diagram -->
+      <!-- the globe with Northeastern's campus network, which turns into the fields diagram -->
       <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="The globe and the fields">
         <div class="slides">
-          <div class="slide on" id="slide-0" role="group" aria-roledescription="slide" aria-label="1 of 2: AI incidents around the world">
+          <div class="slide on" id="slide-0" role="group" aria-roledescription="slide" aria-label="1 of 2: Northeastern's campuses around the world">
             <div class="stage" id="stage">
               <canvas id="globe" aria-hidden="true"></canvas>
-              <script type="application/json" id="incidents">{json.dumps(INCIDENTS)}</script>
+              <canvas id="net" aria-hidden="true"></canvas>
+              <script type="application/json" id="campuses">{json.dumps(CAMPUSES)}</script>
             </div>
           </div>
           <div class="slide" id="slide-1" role="group" aria-roledescription="slide" aria-label="2 of 2: five fields toward a more humane future" inert>

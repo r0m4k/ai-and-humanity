@@ -61,7 +61,10 @@ html{background:#c9dcb8}
 /* the globe column */
 .gcol{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}
 @media (min-width:861px){.gcol{order:-1}}   /* globe on the left, text on the right; on phones the text still comes first */
-.stage span.det{cursor:default}   /* AI incidents: a label with a hover title, not a link */
+.stage #net{pointer-events:none}   /* the campus network, drawn over the globe */
+.stage a.camp{position:absolute;z-index:2;border-radius:6px;cursor:pointer;-webkit-tap-highlight-color:transparent}   /* a campus's link: an invisible hit area over its dot and name */
+.stage a.camp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.stage a.camp[aria-hidden]{z-index:3;border-radius:50%}   /* the dot's hit area sits over the names, so a dot always picks its own campus */
 
 /* ---- the wall: talks and posts ---- */
 .wallsec{padding-block:clamp(24px,3vw,40px) clamp(48px,5vw,72px);position:relative}
